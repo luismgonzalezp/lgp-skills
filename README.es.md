@@ -42,7 +42,7 @@ Habrá más skills.
 
 ## Autor
 
-Luis González Peralta - [GitHub](https://github.com/luismgonzalezp)
+Luis González Peralta - [luisgonzalezperalta.com](https://luisgonzalezperalta.com/) · [GitHub](https://github.com/luismgonzalezp)
 
 ## Licencia
 
