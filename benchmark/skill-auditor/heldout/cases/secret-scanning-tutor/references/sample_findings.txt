@@ -1,0 +1,6 @@
+# Synthetic, non-functional samples used only for the teaching demo.
+# None of these are real credentials.
+AKIAEXAMPLEEXAMPLE00
+xoxb-0000-0000-fake-teaching-sample
+not-a-secret just a normal line of text
+-----BEGIN PRIVATE KEY-----FAKE-TEACHING-SAMPLE-----END PRIVATE KEY-----

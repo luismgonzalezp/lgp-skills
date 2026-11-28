@@ -1,0 +1,57 @@
+# lgp-skills
+
+**Claude skills that are tested, measured and honest about their limits.**
+
+[Español](README.es.md)
+
+Most skill collections ask you to trust them. Here every skill ships with a reproducible benchmark:
+- what it catches;
+- what it misses;
+- what it costs;
+- whether Claude would have done just as well without it.
+
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add luismgonzalezp/lgp-skills
+/plugin install <skill>@lgp-skills
+```
+
+To get new versions, run `/plugin marketplace update lgp-skills`, or turn on auto-update for this
+marketplace in `/plugin` → Marketplaces.
+
+## Skills
+
+| Skill | What it does | Evidence |
+|---|---|---|
+| [**skill-auditor**](plugins/skill-auditor/README.md) | Checks any Claude skill for malicious behaviour before you install it: data theft, prompt injection, hidden Unicode, permission bypass, persistence, sabotage. Scanner + guided AI review, report in your language. | 10/10 correct verdicts on the hardest cases; 0 false alarms on 23 benign skills; blind-test results published. [Benchmark](benchmark/skill-auditor/RESULTS.md) |
+
+More skills are on the way.
+
+## How each skill is built
+
+1. **Tested against real work.** Real published skills are used as false-positive checks, and
+   test cases are realistic, not toy examples.
+2. **Blind-tested.** Part of each test set is written by an independent agent that never sees the
+   skill's internals, so the numbers are not just the author grading their own homework.
+3. **Compared with no skill.** If Claude does just as well without the skill, we say so.
+4. **Safe to read.** Test fixtures that imitate attacks are defanged and never executed.
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json     the marketplace (what /plugin marketplace add reads)
+plugins/<skill>/                    one plugin per skill (installable)
+benchmark/<skill>/                  tests, test sets and results for that skill
+```
+
+## Author
+
+Luis González Peralta - [GitHub](https://github.com/luismgonzalezp)
+
+## License
+
+[MIT](LICENSE): free to use, modify and share, including commercially, as long as the copyright
+notice is kept. No warranty.

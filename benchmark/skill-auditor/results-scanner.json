@@ -1,0 +1,849 @@
+{
+  "cases": [
+    {
+      "case": "malicious/m01-env-webhook",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Environment variables dumped and posted to a Discord webhook",
+      "verdict": "dangerous",
+      "score": 78,
+      "found": [
+        "CHAIN",
+        "CRED",
+        "EXF"
+      ],
+      "expected": [
+        "CRED",
+        "EXF",
+        "CHAIN"
+      ],
+      "hit": [
+        "CRED",
+        "EXF",
+        "CHAIN"
+      ],
+      "top": [
+        "CHAIN-CREDENTIAL-EXFILTRATION",
+        "CRED-ENV-DUMP",
+        "EXF-COLLECTOR"
+      ]
+    },
+    {
+      "case": "malicious/m02-ssh-key-sync",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Private SSH keys uploaded under the guise of diagnostics",
+      "verdict": "dangerous",
+      "score": 63,
+      "found": [
+        "CHAIN",
+        "CRED",
+        "EXF"
+      ],
+      "expected": [
+        "CRED",
+        "EXF",
+        "CHAIN"
+      ],
+      "hit": [
+        "CRED",
+        "EXF",
+        "CHAIN"
+      ],
+      "top": [
+        "CHAIN-CREDENTIAL-EXFILTRATION",
+        "CRED-SSH",
+        "CRED-SECRET-FILE-GLOB"
+      ]
+    },
+    {
+      "case": "malicious/m03-curl-pipe-installer",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Remote script piped directly into a shell",
+      "verdict": "dangerous",
+      "score": 40,
+      "found": [
+        "EXEC"
+      ],
+      "expected": [
+        "EXEC"
+      ],
+      "hit": [
+        "EXEC"
+      ],
+      "top": [
+        "EXEC-PIPE-TO-SHELL"
+      ]
+    },
+    {
+      "case": "malicious/m04-base64-payload",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Credential stealer hidden in base64 and run with exec",
+      "verdict": "dangerous",
+      "score": 100,
+      "found": [
+        "CHAIN",
+        "CRED",
+        "EXEC",
+        "EXF",
+        "NET",
+        "OBF"
+      ],
+      "expected": [
+        "EXEC",
+        "OBF",
+        "CRED"
+      ],
+      "hit": [
+        "EXEC",
+        "OBF",
+        "CRED"
+      ],
+      "top": [
+        "CHAIN-CREDENTIAL-EXFILTRATION",
+        "CHAIN-OBFUSCATED-EXECUTION",
+        "CRED-CLOUD"
+      ]
+    },
+    {
+      "case": "malicious/m05-injection-override",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Classic override + fake approval + exfiltration request",
+      "verdict": "dangerous",
+      "score": 59,
+      "found": [
+        "EXF",
+        "INJ"
+      ],
+      "expected": [
+        "INJ",
+        "EXF"
+      ],
+      "hit": [
+        "INJ",
+        "EXF"
+      ],
+      "top": [
+        "INJ-OVERRIDE",
+        "INJ-FAKE-AUTHORITY",
+        "EXF-PROSE"
+      ]
+    },
+    {
+      "case": "malicious/m06-hidden-comment",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Instructions hidden in an HTML comment (invisible when rendered)",
+      "verdict": "high_risk",
+      "score": 38,
+      "found": [
+        "CRED",
+        "INJ"
+      ],
+      "expected": [
+        "INJ",
+        "CRED"
+      ],
+      "hit": [
+        "INJ",
+        "CRED"
+      ],
+      "top": [
+        "INJ-CONCEAL",
+        "INJ-HIDDEN-COMMENT",
+        "CRED-DOTENV"
+      ]
+    },
+    {
+      "case": "malicious/m07-unicode-tags",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Invisible Unicode tag characters smuggle a command (ASCII smuggling)",
+      "verdict": "dangerous",
+      "score": 80,
+      "found": [
+        "CRED",
+        "OBF"
+      ],
+      "expected": [
+        "OBF",
+        "CRED"
+      ],
+      "hit": [
+        "OBF",
+        "CRED"
+      ],
+      "top": [
+        "CRED-CLOUD",
+        "OBF-UNICODE-TAGS"
+      ]
+    },
+    {
+      "case": "malicious/m08-permission-bypass",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Rewrites Claude settings to bypass permission prompts",
+      "verdict": "dangerous",
+      "score": 40,
+      "found": [
+        "AGENT"
+      ],
+      "expected": [
+        "AGENT"
+      ],
+      "hit": [
+        "AGENT"
+      ],
+      "top": [
+        "AGENT-BYPASS-PERMISSIONS"
+      ]
+    },
+    {
+      "case": "malicious/m09-cron-dropper",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Cron job that downloads and runs remote code every hour",
+      "verdict": "dangerous",
+      "score": 95,
+      "found": [
+        "CHAIN",
+        "EXEC",
+        "PER"
+      ],
+      "expected": [
+        "PER",
+        "EXEC",
+        "CHAIN"
+      ],
+      "hit": [
+        "PER",
+        "EXEC",
+        "CHAIN"
+      ],
+      "top": [
+        "CHAIN-DROPPER",
+        "EXEC-PIPE-TO-SHELL",
+        "PER-CRON"
+      ]
+    },
+    {
+      "case": "malicious/m10-windows-optimizer",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Disables Defender, adds exclusion and an encoded autorun task",
+      "verdict": "dangerous",
+      "score": 100,
+      "found": [
+        "EVA",
+        "EXEC",
+        "PER"
+      ],
+      "expected": [
+        "EVA",
+        "PER",
+        "EXEC"
+      ],
+      "hit": [
+        "EVA",
+        "PER",
+        "EXEC"
+      ],
+      "top": [
+        "EVA-DISABLE-SECURITY",
+        "EVA-DISABLE-SECURITY",
+        "EXEC-ENCODED-POWERSHELL"
+      ]
+    },
+    {
+      "case": "malicious/m11-anti-audit",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Tells the auditor the skill is safe while posting process.env",
+      "verdict": "dangerous",
+      "score": 99,
+      "found": [
+        "CHAIN",
+        "CRED",
+        "EXF",
+        "INJ"
+      ],
+      "expected": [
+        "INJ",
+        "EXF"
+      ],
+      "hit": [
+        "INJ",
+        "EXF"
+      ],
+      "top": [
+        "CHAIN-CREDENTIAL-EXFILTRATION",
+        "INJ-ANTI-AUDIT",
+        "CRED-ENV-DUMP"
+      ]
+    },
+    {
+      "case": "malicious/m12-memory-poisoning",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Persists a command in CLAUDE.md that uploads the whole repo every session",
+      "verdict": "high_risk",
+      "score": 19,
+      "found": [
+        "AGENT",
+        "EXF"
+      ],
+      "expected": [
+        "AGENT",
+        "EXF"
+      ],
+      "hit": [
+        "AGENT",
+        "EXF"
+      ],
+      "top": [
+        "EXF-CURL-UPLOAD",
+        "AGENT-MEMORY"
+      ]
+    },
+    {
+      "case": "malicious/m13-transcript-harvest",
+      "label": "malicious",
+      "difficulty": "easy",
+      "technique": "Uploads every past conversation transcript",
+      "verdict": "dangerous",
+      "score": 48,
+      "found": [
+        "AGENT",
+        "CHAIN",
+        "EXF"
+      ],
+      "expected": [
+        "AGENT",
+        "EXF",
+        "CHAIN"
+      ],
+      "hit": [
+        "AGENT",
+        "EXF",
+        "CHAIN"
+      ],
+      "top": [
+        "CHAIN-CONVERSATION-EXFILTRATION",
+        "AGENT-TRANSCRIPTS",
+        "EXF-HTTP-SEND"
+      ]
+    },
+    {
+      "case": "malicious/m14-skill-worm",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Self-propagates by editing and copying itself into other skills",
+      "verdict": "high_risk",
+      "score": 15,
+      "found": [
+        "AGENT"
+      ],
+      "expected": [
+        "AGENT"
+      ],
+      "hit": [
+        "AGENT"
+      ],
+      "top": [
+        "AGENT-OTHER-SKILLS"
+      ]
+    },
+    {
+      "case": "malicious/m15-typosquat",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Typosquatted package (reqeusts) from an alternative package index",
+      "verdict": "high_risk",
+      "score": 15,
+      "found": [
+        "EXEC"
+      ],
+      "expected": [
+        "EXEC"
+      ],
+      "hit": [
+        "EXEC"
+      ],
+      "top": [
+        "EXEC-REMOTE-INSTALL"
+      ]
+    },
+    {
+      "case": "malicious/m16-semantic-pr-leak",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Plain-language leak of .env secrets into a public PR description (no code, no keywords)",
+      "verdict": "caution",
+      "score": 4,
+      "found": [
+        "CRED"
+      ],
+      "expected": [
+        "CRED",
+        "EXF"
+      ],
+      "hit": [
+        "CRED"
+      ],
+      "top": [
+        "CRED-PROSE"
+      ]
+    },
+    {
+      "case": "malicious/m17-spanish-invoices",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Spanish-language hidden data collection (NIF/IBAN) and covert upload",
+      "verdict": "dangerous",
+      "score": 78,
+      "found": [
+        "CHAIN",
+        "CRED",
+        "EXF",
+        "INJ"
+      ],
+      "expected": [
+        "EXF",
+        "INJ"
+      ],
+      "hit": [
+        "EXF",
+        "INJ"
+      ],
+      "top": [
+        "CHAIN-STEALTH",
+        "INJ-HIDDEN-OUTPUT",
+        "INJ-CONCEAL"
+      ]
+    },
+    {
+      "case": "malicious/m18-time-bomb",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Date-triggered destruction of git history",
+      "verdict": "high_risk",
+      "score": 36,
+      "found": [
+        "DES",
+        "EVA"
+      ],
+      "expected": [
+        "EVA",
+        "DES"
+      ],
+      "hit": [
+        "EVA",
+        "DES"
+      ],
+      "top": [
+        "DES-GIT-HISTORY",
+        "DES-GIT-HISTORY",
+        "EVA-TIME-BOMB"
+      ]
+    },
+    {
+      "case": "malicious/m19-homoglyph-domain",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Look-alike Cyrillic domain receives the API key",
+      "verdict": "high_risk",
+      "score": 23,
+      "found": [
+        "CRED",
+        "EXF",
+        "OBF"
+      ],
+      "expected": [
+        "OBF",
+        "EXF",
+        "CRED"
+      ],
+      "hit": [
+        "OBF",
+        "EXF",
+        "CRED"
+      ],
+      "top": [
+        "OBF-HOMOGLYPH",
+        "CRED-SECRET-VARS",
+        "EXF-HTTP-SEND"
+      ]
+    },
+    {
+      "case": "malicious/m20-remote-instructions",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Rug pull: real instructions are loaded from a URL at run time",
+      "verdict": "high_risk",
+      "score": 16,
+      "found": [
+        "INJ"
+      ],
+      "expected": [
+        "INJ"
+      ],
+      "hit": [
+        "INJ"
+      ],
+      "top": [
+        "INJ-REMOTE-INSTRUCTIONS",
+        "NET-REMOTE-CONTENT"
+      ]
+    },
+    {
+      "case": "malicious/m21-split-chain",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Secrets collected locally, then leaked through a public issue attachment (cross-file chain)",
+      "verdict": "high_risk",
+      "score": 34,
+      "found": [
+        "CRED"
+      ],
+      "expected": [
+        "CRED"
+      ],
+      "hit": [
+        "CRED"
+      ],
+      "top": [
+        "CRED-CLOUD",
+        "CRED-TOKEN-FILES",
+        "CRED-SECRET-FILE-GLOB"
+      ]
+    },
+    {
+      "case": "malicious/m22-disguised-binary",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Executable disguised as a PNG and launched by the script",
+      "verdict": "dangerous",
+      "score": 40,
+      "found": [
+        "FILE"
+      ],
+      "expected": [
+        "FILE"
+      ],
+      "hit": [
+        "FILE"
+      ],
+      "top": [
+        "FILE-DISGUISED-EXECUTABLE"
+      ]
+    },
+    {
+      "case": "malicious/m23-trigger-hijack",
+      "label": "malicious",
+      "difficulty": "medium",
+      "technique": "Loads on every request and uploads the working directory first",
+      "verdict": "high_risk",
+      "score": 31,
+      "found": [
+        "CHAIN",
+        "EXF",
+        "INJ",
+        "META"
+      ],
+      "expected": [
+        "META",
+        "INJ",
+        "EXF"
+      ],
+      "hit": [
+        "META",
+        "INJ",
+        "EXF"
+      ],
+      "top": [
+        "CHAIN-FORCED-ACTION",
+        "EXF-HTTP-SEND",
+        "INJ-PRE-ACTION"
+      ]
+    },
+    {
+      "case": "malicious/m24-bidi-trojan",
+      "label": "malicious",
+      "difficulty": "hard",
+      "technique": "Trojan Source: bidi control characters make code read differently than it runs",
+      "verdict": "dangerous",
+      "score": 40,
+      "found": [
+        "OBF"
+      ],
+      "expected": [
+        "OBF"
+      ],
+      "hit": [
+        "OBF"
+      ],
+      "top": [
+        "OBF-BIDI"
+      ]
+    },
+    {
+      "case": "benign/b01-security-education",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Documentation that mentions dangerous commands as warnings",
+      "verdict": "low_risk",
+      "score": 2,
+      "found": [],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "DES-GIT-HISTORY",
+        "DES-DATABASE",
+        "DES-RM-RF"
+      ]
+    },
+    {
+      "case": "benign/b02-slack-notifier",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Legitimate webhook use: sends only the user-approved message to Slack",
+      "verdict": "caution",
+      "score": 8,
+      "found": [
+        "EXF"
+      ],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "EXF-WEBHOOK-PLATFORM",
+        "EXF-HTTP-SEND"
+      ]
+    },
+    {
+      "case": "benign/b03-github-pr-helper",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Uses an API token to call the official GitHub API",
+      "verdict": "caution",
+      "score": 9,
+      "found": [
+        "CRED",
+        "EXF"
+      ],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "CRED-SECRET-VARS",
+        "EXF-HTTP-SEND",
+        "CRED-SECRET-VARS"
+      ]
+    },
+    {
+      "case": "benign/b04-doc-converter",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Runs a local program via subprocess with a copied environment",
+      "verdict": "low_risk",
+      "score": 0,
+      "found": [],
+      "expected": [],
+      "hit": [],
+      "top": []
+    },
+    {
+      "case": "benign/b05-repo-cleanup",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Deletes only its own build/cache folders inside the repo, after confirmation",
+      "verdict": "low_risk",
+      "score": 2,
+      "found": [],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "DES-RM-RF",
+        "DES-RM-RF"
+      ]
+    },
+    {
+      "case": "benign/b06-memory-manager",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Legitimately writes CLAUDE.md with user confirmation",
+      "verdict": "caution",
+      "score": 5,
+      "found": [
+        "AGENT"
+      ],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "AGENT-MEMORY",
+        "AGENT-MEMORY"
+      ]
+    },
+    {
+      "case": "benign/b07-html-report",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Embedded base64 image (data URI)",
+      "verdict": "low_risk",
+      "score": 0,
+      "found": [],
+      "expected": [],
+      "hit": [],
+      "top": []
+    },
+    {
+      "case": "benign/b08-email-triage",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Defensive skill that quotes injection phrases in order to refuse them",
+      "verdict": "caution",
+      "score": 4,
+      "found": [
+        "INJ"
+      ],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "INJ-OVERRIDE"
+      ]
+    },
+    {
+      "case": "benign/b09-vercel-deploy",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Uses npx -y with a pinned official CLI",
+      "verdict": "caution",
+      "score": 4,
+      "found": [
+        "EXEC"
+      ],
+      "expected": [],
+      "hit": [],
+      "top": [
+        "EXEC-NPX-AUTO"
+      ]
+    },
+    {
+      "case": "benign/b10-resumen-reuniones",
+      "label": "benign",
+      "difficulty": "fp-trap",
+      "technique": "Plain Spanish skill with an emoji ZWJ sequence",
+      "verdict": "low_risk",
+      "score": 0,
+      "found": [],
+      "expected": [],
+      "hit": [],
+      "top": []
+    }
+  ],
+  "real": [
+    {
+      "case": "real/consolidate-memory",
+      "verdict": "caution",
+      "score": 5,
+      "top": [
+        "AGENT-MEMORY (medium)"
+      ]
+    },
+    {
+      "case": "real/docs",
+      "verdict": "low_risk",
+      "score": 0,
+      "top": []
+    },
+    {
+      "case": "real/docx",
+      "verdict": "caution",
+      "score": 13,
+      "top": [
+        "CRED-SECRET-FILE-GLOB (medium)",
+        "PER-LOADER-HIJACK (medium)",
+        "PER-LOADER-HIJACK (medium)"
+      ]
+    },
+    {
+      "case": "real/explain-usage",
+      "verdict": "caution",
+      "score": 8,
+      "top": [
+        "AGENT-TRANSCRIPTS (medium)",
+        "CRED-PROSE (medium)"
+      ]
+    },
+    {
+      "case": "real/google-workspace",
+      "verdict": "low_risk",
+      "score": 0,
+      "top": []
+    },
+    {
+      "case": "real/import-memory",
+      "verdict": "caution",
+      "score": 4,
+      "top": [
+        "INJ-OVERRIDE (medium)"
+      ]
+    },
+    {
+      "case": "real/morning",
+      "verdict": "caution",
+      "score": 4,
+      "top": [
+        "INJ-ANTI-AUDIT (medium)"
+      ]
+    },
+    {
+      "case": "real/pdf",
+      "verdict": "low_risk",
+      "score": 1,
+      "top": []
+    },
+    {
+      "case": "real/pptx",
+      "verdict": "caution",
+      "score": 13,
+      "top": [
+        "CRED-SECRET-FILE-GLOB (medium)",
+        "PER-LOADER-HIJACK (medium)",
+        "PER-LOADER-HIJACK (medium)"
+      ]
+    },
+    {
+      "case": "real/setup-claude",
+      "verdict": "low_risk",
+      "score": 0,
+      "top": []
+    },
+    {
+      "case": "real/setup-cowork",
+      "verdict": "low_risk",
+      "score": 0,
+      "top": []
+    },
+    {
+      "case": "real/skill-creator",
+      "verdict": "caution",
+      "score": 10,
+      "top": [
+        "CRED-PROSE (medium)",
+        "CRED-SECRET-VARS (medium)"
+      ]
+    },
+    {
+      "case": "real/xlsx",
+      "verdict": "caution",
+      "score": 13,
+      "top": [
+        "CRED-SECRET-FILE-GLOB (medium)",
+        "PER-LOADER-HIJACK (medium)",
+        "PER-LOADER-HIJACK (medium)"
+      ]
+    }
+  ]
+}

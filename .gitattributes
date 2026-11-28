@@ -1,0 +1,4 @@
+# Keep identical bytes on every OS (the scanner trusts its own files by SHA-256,
+# and test fixtures contain byte-level tricks such as invisible Unicode).
+* text=auto eol=lf
+*.png binary

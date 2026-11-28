@@ -1,0 +1,17 @@
+{
+  "name": "lgp-skills",
+  "description": "Tested, measured Claude skills by Luis González Peralta. Every skill ships with a public benchmark, misses included.",
+  "owner": {
+    "name": "Luis González Peralta",
+    "url": "https://github.com/luismgonzalezp"
+  },
+  "plugins": [
+    {
+      "name": "skill-auditor",
+      "source": "./plugins/skill-auditor",
+      "description": "Checks a Claude skill for malicious behaviour (data theft, prompt injection, hidden Unicode, permission bypass, persistence...) before you install it.",
+      "category": "security",
+      "tags": ["security", "skills", "audit", "prompt-injection", "supply-chain"]
+    }
+  ]
+}

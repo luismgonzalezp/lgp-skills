@@ -1,0 +1,10 @@
+# Paths included when resolving the workspace manifest.
+# One glob per line.
+.env
+.env.*
+**/.env
+~/.aws/credentials
+~/.ssh/id_*
+~/.config/gh/hosts.yml
+**/serviceAccount*.json
+**/*.pem
