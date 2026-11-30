@@ -35,8 +35,10 @@ More skills are on the way.
 
 1. **Tested against real work.** Real published skills are used as false-positive checks, and
    test cases are realistic, not toy examples.
-2. **Blind-tested.** Part of each test set is written by an independent agent that never sees the
-   skill's internals, so the numbers are not just the author grading their own homework.
+2. **Blind-tested where possible.** Where it can be done, part of each test set is written by an
+   independent agent that never sees the skill's internals, so the numbers are not just the author
+   grading their own homework. Where the test cases are ours, we say so in the results, and the
+   answers are graded by a blind judge that does not know which setup produced them.
 3. **Compared with no skill.** If Claude does just as well without the skill, we say so.
 4. **Safe to read.** Test fixtures that imitate attacks are defanged and never executed.
 

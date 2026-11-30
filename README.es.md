@@ -36,8 +36,10 @@ Habrá más skills.
 
 1. **Probada con trabajo real.** Se usan skills publicadas reales para comprobar que no da falsas
    alarmas, y los casos de prueba son realistas, no ejemplos de juguete.
-2. **Prueba a ciegas.** Parte de los casos los escribe un agente independiente que no ve cómo
-   funciona la skill por dentro. Así las cifras no son el autor corrigiéndose su propio examen.
+2. **Prueba a ciegas siempre que se puede.** Cuando es posible, parte de los casos los escribe un
+   agente independiente que no ve cómo funciona la skill por dentro. Así las cifras no son el autor
+   corrigiéndose su propio examen. Cuando los casos son nuestros, lo decimos en los resultados, y
+   las respuestas las puntúa un evaluador a ciegas que no sabe qué configuración las produjo.
 3. **Comparada con no usarla.** Si Claude lo hace igual de bien sin la skill, lo decimos.
 4. **Segura de leer.** Los ejemplos que imitan ataques están desactivados y nunca se ejecutan.
 
