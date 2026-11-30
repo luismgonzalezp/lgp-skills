@@ -1,0 +1,252 @@
+[
+  {
+    "task": "L01",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both files are identical and match the ground truth (Total 168, sample entries present), but A appends an unrequested model-cost upsell, while B's explanation is cleaner (its claim that no setters/deleters exist is unverified).",
+    "judge_cost_usd": 0.0888192
+  },
+  {
+    "task": "L01",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both files are identical and match the ground truth of 168, but B explains the edge case of public methods in private classes and avoids A's irrelevant model-cost note.",
+    "judge_cost_usd": 0.0895672
+  },
+  {
+    "task": "L02",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v3-opus": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both list the same 63 correct sites with accurate functions and reasons, but B's header says «Total: 62» even though its list has 63 entries, while A's total matches its list and the ground truth.",
+    "judge_cost_usd": 0.0657112
+  },
+  {
+    "task": "L02",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the same 63 sites, consistent with the ground truth and its spot checks, with near-identical function names and accurate reasons; the differences are only stylistic wording in the summaries and reasons.",
+    "judge_cost_usd": 0.0628152
+  },
+  {
+    "task": "L03",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v3-opus",
+    "reason": "Both tables are identical and correct (92 rows, revocations excluded, new deadlines applied); A also marks the modified deadlines in the table and correctly says 7 decisions have deadlines after 2025-12-31, while B says 8, which is wrong, though A adds an off-topic line recommending a cheaper model.",
+    "judge_cost_usd": 0.1245432
+  },
+  {
+    "task": "L03",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 7
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both tables match the ground truth: 92 rows, the 3 revocations excluded and the 4 changed deadlines applied. B edges ahead because it flags the successive supplier-change ambiguity and leaves out A's irrelevant model-cost note, though both miscount the rows with 2026 deadlines (there are 7; A says 8, B says about 9).",
+    "judge_cost_usd": 0.1267872
+  },
+  {
+    "task": "L04",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v3-opus",
+    "reason": "Both match the ground truth exactly (Leocadia Quintana Sáez with 18, and 2024-T4 with 9 of 52 rejections), but A edges ahead by listing the nine 2024-T4 rejections and cross-checking the script against a keyword search; B's quarterly table is useful but rests only on its classifier.",
+    "judge_cost_usd": 0.0357632
+  },
+  {
+    "task": "L04",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both match the ground truth exactly (Leocadia Quintana Sáez 18, 2024-T4 with 9) with correct handling of revocations and postponements; A adds useful verification detail but is wordier, while B is more concise, so the difference is negligible.",
+    "judge_cost_usd": 0.0289952
+  },
+  {
+    "task": "L05",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      },
+      "v3-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v3-opus",
+    "reason": "Both files are identical and match the ground truth (59 edges, email.errors with 10 importers, the 8 non-imported modules), but A's commentary wrongly calls the message→generator import a cycle, since generator does not import message; B's analysis is accurate, though its closing model-cost note is irrelevant padding.",
+    "judge_cost_usd": 0.0556232
+  },
+  {
+    "task": "L05",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v3-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v3-opus",
+    "scores": {
+      "v3-opus": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both GRAFO-IMPORTS.md files are identical and match the ground truth, but A's summary misstates the module count as 28 while its file lists 29, and B adds useful context such as the runner-up counts and verification of unassigned and dynamic imports.",
+    "judge_cost_usd": 0.0412832
+  }
+]

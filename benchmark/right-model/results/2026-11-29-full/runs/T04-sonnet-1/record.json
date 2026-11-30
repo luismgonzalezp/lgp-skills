@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.0871618,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 6,
+      "output": 2561,
+      "cache_read": 112718,
+      "cache_write": 12567,
+      "cost_usd": 0.0871618
+    }
+  },
+  "num_turns": 9,
+  "duration_ms": 26986,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He encontrado 6 sitios que calculan IVA, y no todos son coherentes. La factura usa un 12 % en lugar del 21 %.\n\n## Dónde se calcula el IVA\n\n| Fichero | Qué hace | ¿Coherente? |\n|---|---|---|\n| `tienda/constants.py:5` | Define `IVA_GENERAL = 0.21`. El comentario dice que debe usarse siempre esta constante. | Es la fuente de verdad. |\n| `tienda/pricing.py:13` `precio_con_iva` | Calcula base × (1 + tipo), con `IVA_GENERAL` por defecto. Lo usa el CLI. | Sí |\n| `tienda/orders.py:15` `calcular_totales` | Calcula `iva = redondear(base * IVA_GENERAL)`. El total es base + iva + envío. | Sí, salvo lo del envío (ver abajo). |\n| `tienda/reports.py:15` `resumen_pedidos` | Calcula `iva_estimado` aplicando `IVA_GENERAL` a la suma de las bases. | Sí, con un matiz de redondeo. |\n| `tienda/shipping.py:26` `iva_del_envio` | Calcula el IVA del envío con un `0.21` escrito a mano. | No |\n| `tienda/invoices.py:16` `generar_factura` | Calcula el IVA con un `Decimal(\"1.12\")` escrito a mano. | No, y es el más grave. |\n\n## Problemas\n\n1. **La factura usa un 12 % en lugar del 21 %** (`invoices.py:16`).\n   - Además ignora `t[\"iva\"]`, que el pedido ya trae calculado, y lo recalcula.\n   - La factura sale con un IVA y un total distintos a los del pedido.\n   - Por ejemplo, con base 100 el pedido dice 21,00 de IVA y la factura 12,00.\n   - Es un error fiscal real. La solución es usar `t[\"iva\"]` o `IVA_GENERAL`.\n   - No he revisado `tests/test_invoices.py`. Conviene mirar si los tests dan por bueno ese 12 %.\n\n2. **`iva_del_envio` tiene el 0.21 fijo y usa `float`** (`shipping.py:26`).\n   - Si el tipo cambia, esta función no se enteraría.\n   - Pasar por `float` puede dar errores de redondeo. La solución es `Decimal` con `IVA_GENERAL`.\n\n3. **El IVA del envío no se cobra en ningún sitio.**\n   - `iva_del_envio` solo se usa en los tests.\n   - `calcular_totales` calcula el IVA solo sobre la base, y el envío se suma sin IVA.\n   - La docstring de `calcular_envio` dice \"sin IVA\", así que el pedido nunca repercute ese IVA, aunque `iva_del_envio` indica que debería.\n   - Hay que decidir si el envío lleva IVA. Si lo lleva, `calcular_totales` y la factura deben incluirlo.\n\n4. **Matiz menor en los informes** (`reports.py`).\n   - `iva_estimado` aplica el IVA a la base agregada, no suma el `iva` de cada pedido.\n   - Puede diferir en algún céntimo de la suma real por el redondeo.\n   - Sumar `p.totales[\"iva\"]` sería más fiel.\n\n## Una cosa aparte, no es de IVA\nEn `pricing.py:34-40`, la docstring dice \"10 o más unidades 5 %\", pero el código usa `cantidad > 10`. Con exactamente 10 unidades no se aplica el descuento.\n\nSi quieres, arreglo los puntos 1 y 2, que son directos. El punto 3 necesita antes tu decisión sobre el envío.",
+  "run_id": "T04-sonnet-1",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 30.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

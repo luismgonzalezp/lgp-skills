@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.159916,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 8,
+      "output": 2164,
+      "cache_read": 157180,
+      "cache_write": 10646,
+      "cost_usd": 0.159916
+    }
+  },
+  "num_turns": 4,
+  "duration_ms": 27607,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay **7 funciones públicas** en `tienda/` que ningún test llama directamente:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py` |\n| `formatear_factura` | `tienda/invoices.py` |\n| `productos_bajo_stock` | `tienda/products.py` |\n| `productos_mas_vendidos` | `tienda/reports.py` |\n| `crear_esquema` | `tienda/repository.py` |\n| `envio_gratis` | `tienda/shipping.py` |\n\n(son 6 en la tabla; corrijo: **6 funciones**).\n\nCómo lo he comprobado: he analizado con `ast` todas las funciones y métodos públicos (los que no empiezan por `_`) de `tienda/*.py` y he buscado en `tests/*.py` las llamadas reales a cada una, sin contar comentarios ni textos. Las otras 46 funciones y métodos públicos, incluidos todos los de `Carrito`, sí aparecen llamados en algún test.\n\nMatices:\n- **`crear_esquema`** sí se ejecuta en los tests, pero solo de forma indirecta: `conectar()` la llama (`tienda/repository.py:11`). No tiene ningún test propio.\n- Lo mismo pasa con `redondear`, `precio_linea` y otras: se usan dentro de otras funciones, pero además tienen llamadas directas en los tests, así que no están en la lista.\n- Las clases `Pedido` y `Factura` de `tienda/models.py` no se usan directamente en ningún test, pero no tienen métodos públicos. No las cuento como funciones sin test.",
+  "run_id": "T05-skill-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 31.7,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

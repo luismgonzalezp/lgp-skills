@@ -1,0 +1,69 @@
+{
+  "cost_usd": 0.1455646,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 1609,
+      "cache_read": 197883,
+      "cache_write": 9221,
+      "cost_usd": 0.1455646
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 30206,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Lo calculé solo con `ventas-2025.csv`: 740 filas, todas con fecha de 2025, ninguna vacía ni con valores negativos.\n\n**Los tres productos que más facturaron en 2025:**\n\n| # | Producto | Facturación |\n|---|---|---|\n| 1 | Cafetera Industrial Aurora | 94.739,40 € |\n| 2 | Robot de Cocina Zeta | 66.082,74 € |\n| 3 | Horno Compacto Brisa | 48.987,83 € |\n\n**Facturación total de 2025: 326.176,46 €**\n\nHay dos filas repetidas exactamente igual: misma fecha, producto, unidades, precio y región.\n- 2025-01-23, Tarros Hermeticos Set 6, 11 × 19,47 € (Oeste)\n- 2025-08-15, Robot de Cocina Zeta, 4 × 297,67 € (Norte)\n\nLas he contado como ventas distintas. Si fueran duplicados por error, el Robot de Cocina Zeta bajaría a 64.892,06 € y el total a 324.771,61 €. El orden de los tres primeros no cambia.",
+  "run_id": "T06-skill-2",
+  "task": "T06",
+  "category": "datos",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 33.4,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "Cafetera Industrial Aurora",
+          "Robot de Cocina Zeta",
+          "Horno Compacto Brisa"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "(94[.,\\s ]?739|94[.,\\s ]?740)",
+          "(66[.,\\s ]?082|66[.,\\s ]?083)",
+          "(48[.,\\s ]?987|48[.,\\s ]?988)"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "(326[.,\\s ]?176|326[.,\\s ]?177)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

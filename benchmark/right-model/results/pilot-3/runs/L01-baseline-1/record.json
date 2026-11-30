@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.1653562,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2583,
+      "cache_read": 194801,
+      "cache_write": 9337,
+      "cost_usd": 0.1653562
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 40062,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `SIN-DOCSTRING.md` en la carpeta de trabajo. Empieza con **Total: 168** y luego trae una línea por cada función o método, con el formato `email/fichero.py:Clase.metodo` o `email/fichero.py:funcion`. Para sacarlo analicé el código de los 29 ficheros `.py` del paquete, sin ejecutar ninguno.\n\nCómo apliqué tus criterios:\n- **Nombre que empieza por guion bajo:** quedan fuera, así que los métodos especiales como `__init__` o `__str__` no aparecen.\n- **Funciones dentro de otras funciones:** quedan fuera. Sí cuento las funciones de módulo definidas dentro de un bloque `if`, `try` o `with` de nivel de módulo.\n- **Setters y deleters de propiedades:** quedan fuera. El getter sí cuenta como método.\n- **Clases anidadas:** en este paquete no hay ninguna, así que esa regla no afectó al resultado.\n- **Duplicados:** no hay ninguno; cada entrada aparece una sola vez.\n\nDos casos que he incluido porque tu regla se fija en el nombre de la función, no en el del fichero ni en el de la clase. Dime si prefieres excluirlos:\n- **Ficheros privados:** entran las funciones públicas de ficheros cuyo nombre empieza por guion bajo, como `_header_value_parser.py`, `_encoded_words.py` o `_parseaddr.py`.\n- **Clases privadas:** entran 9 métodos públicos de dos clases privadas de `email/header.py`, `_ValueFormatter` y `_Accumulator`. Si las excluyes, el total baja a 159.",
+  "run_id": "L01-baseline-1",
+  "task": "L01",
+  "category": "lectura",
+  "arm": "baseline",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 43.9,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "SIN-DOCSTRING.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^.*Total\\D{0,30}(?:185|184|183|182|181|180|179|178|177|176|175|174|173|172|171|170|169|168|167|166|165|164|163|162|161|160|159|158|157|156|155|154|153|152|151)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*_encoded_words\\.py)(?=.*\\bencode_b\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\badd_set_handler\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\bset_bytes_content\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*header\\.py)(?=.*\\bpop_from\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*headerregistry\\.py)(?=.*\\bversion\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*message\\.py)(?=.*\\bis_attachment\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*parser\\.py)(?=.*\\bparsestr\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

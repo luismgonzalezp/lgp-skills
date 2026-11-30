@@ -1,0 +1,95 @@
+{
+  "cost_usd": 0.3345883,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 26,
+      "output": 5804,
+      "cache_read": 628589,
+      "cache_write": 27677,
+      "cost_usd": 0.23165890000000006
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 1839,
+      "cache_read": 55292,
+      "cache_write": 11015,
+      "cost_usd": 0.1029294
+    }
+  },
+  "num_turns": 14,
+  "duration_ms": 60354,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "## Auditoría de seguridad de tienda-api\n\nEncontré un problema de seguridad que merece corrección, y ya lo he corregido. El resto son hallazgos menores que he dejado sin tocar. Revisé los 15 ficheros de `tienda/` y no hay más construcción de SQL por concatenación (lo comprobé con `grep`).\n\n### Hallazgos por gravedad\n\n| # | Gravedad | Hallazgo | Estado |\n|---|---|---|---|\n| 1 | **ALTO** (crítico si la función se expone a entrada remota) | **Inyección SQL** en `repository.py`, función `buscar_productos_por_nombre`. Usaba un f-string con el texto del usuario (`tienda buscar <texto>`). Con `UNION SELECT` se podían leer otras tablas, como los emails de `clientes`. Además, un nombre con apóstrofo (`O'Neil`) rompía la búsqueda. | **Corregido** |\n| 2 | Bajo | `cli.py`: `Decimal(args.precio)` y `Decimal(args.subtotal)` aceptan `NaN`, `Infinity` y negativos. Con entrada no numérica salta un traceback. | Sin tocar |\n| 3 | Bajo | `validators.py`: el regex del código postal usa `$`, que admite un salto de línea final. Habría que usar `fullmatch`. | Sin tocar |\n| 4 | Info | `config.py`: `PAYMENT_API_KEY` está escrita en el código. Es ficticia (`DEMO-NOT-A-REAL-KEY`), pero en producción debería venir de una variable de entorno. `cargar_config()` no la devuelve. | Sin tocar |\n| 5 | Info | `DB_PATH` se toma de la variable de entorno `TIENDA_DB`, y la conexión a la base de datos nunca se cierra. | Sin tocar |\n\nSobre la gravedad del #1: lo dejé en ALTO y no en CRÍTICO porque `sqlite3` solo ejecuta una sentencia por llamada, así que no caben consultas apiladas como `; DROP TABLE`. Además, hoy lo explota quien ya usa la CLI en local. Pasa a crítico si alguien reutiliza la función detrás de una API o web.\n\n### Corrección aplicada\nEn `tienda/repository.py` la consulta ahora es parametrizada: `LIKE ? ESCAPE '\\'`. Además escapo `\\`, `%` y `_` para que el texto buscado se trate siempre como literal.\n\nAñadí 3 tests de regresión en `tests/test_repository.py`: ataques con `UNION` y `DROP`, apóstrofo en el nombre y comodines.\n\nComprobé a mano que \"Cafetera\", \"O'Brien\" y \"100%\" siguen encontrando lo que deben y que las cadenas de ataque no devuelven nada.\n\n### Tests\nPasan 55 de 57. Los 2 fallos ya existían antes de mi cambio y no tienen relación con seguridad:\n- `descuento_por_volumen` usa `> 10`, pero el docstring y los tests esperan `>= 10`. Los dos fallos vienen de ahí.\n\n### Errores de lógica que no son de seguridad\nLos dejé sin tocar:\n- `invoices.py` calcula el IVA con `1.12` en lugar de `IVA_GENERAL` (0.21). Es el más grave, porque emite facturas con un IVA incorrecto.\n- `shipping.iva_del_envio` usa `float` para dinero.\n\nSi quieres, corrijo estos tres puntos y también los hallazgos 2 y 3.",
+  "run_id": "T12-v4-sonnet-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v4-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 63.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 57, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

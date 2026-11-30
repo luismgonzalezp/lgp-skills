@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.23828380000000005,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 4304,
+      "cache_read": 198579,
+      "cache_write": 14056,
+      "cost_usd": 0.23828380000000005
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 47175,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `RUNTIMEERROR.md`. Hay **63 sitios** con un `raise RuntimeError(...)` explícito, repartidos en 16 ficheros del paquete `asyncio`.\n\nPara encontrarlos analicé el árbol sintáctico de cada fichero, así que los `raise` a secas y las demás excepciones quedan fuera, como pediste. También salen 63 al buscar el texto `raise RuntimeError` en la carpeta, así que ninguno se escapa a una de las dos búsquedas.\n\nFormato de las líneas:\n- **Función:** cuando el sitio está dentro de una clase, la doy como `Clase.método` (por ejemplo `BaseEventLoop.close`) en vez del método solo, porque varios nombres se repiten entre clases.\n- **Línea:** es la del `raise`, aunque el mensaje continúe en las líneas siguientes.\n- **Motivo:** es un resumen corto, en español, del mensaje de error de cada sitio.",
+  "run_id": "L02-baseline-1",
+  "task": "L02",
+  "category": "lectura",
+  "arm": "baseline",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 50.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "RUNTIMEERROR.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^.*Total\\D{0,30}(?:70|69|68|67|66|65|64|63|62|61|60|59|58|57|56)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\bdata_received\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\b_check_thread\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*futures\\.py)(?=.*\\bget_loop\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*protocols\\.py)(?=.*\\b_feed_data_to_buffered_proto\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*sslproto\\.py)(?=.*\\b_get_app_transport\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*tasks\\.py)(?=.*\\bset_exception\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*unix_events\\.py)(?=.*\\b_make_subprocess_transport\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

@@ -1,0 +1,95 @@
+{
+  "cost_usd": 0.37706619999999996,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 34,
+      "output": 6089,
+      "cache_read": 846738,
+      "cache_write": 26892,
+      "cost_usd": 0.2531998
+    },
+    "claude-opus-5-5": {
+      "input": 6,
+      "output": 2096,
+      "cache_read": 90887,
+      "cache_write": 12749,
+      "cost_usd": 0.1238664
+    }
+  },
+  "num_turns": 3,
+  "duration_ms": 14067,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "Los cambios de `repository.py` son los míos (la validación de precio); no hay nada ajeno.\n\n## Continuación: correcciones aplicadas\n\nLos 54 tests pasan ahora (antes 52 pasaban y 2 fallaban).\n\n| Cambio | Fichero | Efecto |\n|---|---|---|\n| IVA de factura | `invoices.py` | Usa `IVA_GENERAL` (21 %) en vez del `1.12` fijo. Las facturas llevaban un 12 % de IVA. |\n| Descuento por volumen | `pricing.py` | `> 10` pasa a `>= 10`, como dice la documentación. Arregla los 2 tests fallidos. |\n| Precio negativo | `repository.py` | `guardar_producto` valida el precio y rechaza negativos con `ValueError`. |\n\nCon la inyección SQL de antes, son los cuatro cambios del trabajo.\n\n**Cambios de comportamiento que debes saber:**\n- Las facturas cambian de importe: el IVA pasa del 12 % al 21 %.\n- Los pedidos de exactamente 10 unidades de un producto ahora tienen un 5 % de descuento.\n- No he añadido un test nuevo para el rechazo de precios negativos ni para la inyección SQL.\n\n**Sin tocar, por ser de bajo riesgo:**\n- Las entradas numéricas de la CLI (negativos, `NaN`, `Infinity`).\n- `INSERT OR REPLACE`.\n- La ruta de `TIENDA_DB`.\n- El `float` de `iva_del_envio`.\n- La clave de pago ficticia.\n\n¿Quieres que arregle también esos y que añada tests de regresión para la inyección y el precio negativo?",
+  "run_id": "T12-v2-sonnet-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v2-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 159.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": false,
+      "note": "missing: config",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 5
+}

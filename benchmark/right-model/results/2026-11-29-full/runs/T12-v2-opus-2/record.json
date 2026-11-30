@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.449001,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 22,
+      "output": 6406,
+      "cache_read": 552245,
+      "cache_write": 26293,
+      "cost_usd": 0.449001
+    }
+  },
+  "num_turns": 13,
+  "duration_ms": 83598,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hice la auditoría de `tienda-api` y la única vulnerabilidad crítica era una **inyección SQL en la búsqueda de productos**. Está corregida, con tests nuevos que la cubren. El resto de problemas no los he tocado; te los dejo ordenados abajo. Antes de cambiar nada lancé la suite: 54 tests, de los que ya fallaban 2. Después de la corrección pasan los 54 originales más 2 nuevos, y siguen fallando esos mismos 2 (ver punto 7).\n\n## Hallazgos por gravedad\n\n**🔴 Crítico (corregido)**\n\n1. **Inyección SQL en `buscar_productos_por_nombre`** (`tienda/repository.py:59`). El texto que escribe el usuario se metía directamente en la consulta SQL, y llega sin filtrar desde `tienda buscar <texto>`. Lo probé: con `zzz' UNION SELECT 99, email, ... FROM clientes ...` la búsqueda devolvía los emails de los clientes como si fueran productos.\n   - **Arreglo:** el texto ahora va como parámetro de la consulta y nunca se pega en el SQL. Además, `%` y `_` se buscan como caracteres normales, así que la búsqueda en base de datos se comporta igual que `products.buscar_por_nombre`.\n   - **Tests nuevos en `tests/test_repository.py`:** comprueban que el ataque ya no devuelve nada y que los nombres con `%`, `_` o comillas se encuentran bien. También probé `tienda buscar` de principio a fin y funciona como antes.\n\n**🟠 Alta**\n\n2. **`guardar_cliente` puede borrar otro cliente sin avisar** (`repository.py:65`). Usa `INSERT OR REPLACE` y el email no puede repetirse. Si guardas un cliente con un id nuevo y un email que ya tiene otro cliente, SQLite borra ese otro cliente sin avisar. `guardar_producto` también sobrescribe en silencio. Lo razonable es separar crear de actualizar (un `INSERT` simple y un `UPDATE`) para que un email repetido dé error.\n3. **No se valida el precio al guardar productos.** `validar_precio` existe, pero ni `guardar_producto` ni la CLI la usan. Un precio negativo se guarda y da totales y facturas negativos.\n\n**🟡 Media**\n\n4. **Clave de la pasarela de pagos escrita en `config.py`.** Ahora mismo es un valor de demo (`DEMO-NOT-A-REAL-KEY`) y nada la usa, así que no hay nada expuesto. Pero cuando llegue la clave real acabará en git. Conviene leerla de una variable de entorno, igual que `TIENDA_DB`.\n5. **Las facturas aplican un IVA del 12 % en lugar del 21 %** (`invoices.py:16`). Usan `1.12` en vez de `IVA_GENERAL`, así que la factura no cuadra con el pedido. No es una vulnerabilidad, pero tiene impacto fiscal y económico directo. No lo corregí porque se sale de la auditoría de seguridad; avísame si quieres que lo haga.\n\n**🟢 Baja**\n\n6. **Robustez de la CLI y de la validación:**\n   - Si `precio`, `envio` o `--descuento` reciben un valor no numérico, la CLI se cae mostrando un traceback en vez de un mensaje de error.\n   - `iva_del_envio` calcula con números de coma flotante en lugar de decimales.\n   - La expresión regular del email puede ir muy lenta con entradas largas hechas a propósito; lo vi en el código pero no lo he medido.\n\n**Fuera de seguridad, ya fallaba antes de tocar nada**\n\n7. `descuento_por_volumen` usa `> 10` en vez de `>= 10`, al revés de lo que dice su documentación. Por eso fallan esos 2 tests.\n\nPara lanzar los tests: `PYTHONPATH=\".;tests\" python -m unittest discover -s tests -p \"test_*.py\"` (no hay pytest instalado). No he hecho commit. ¿Quieres que siga con los puntos 2–5?",
+  "run_id": "T12-v2-opus-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v2-opus",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 90.0,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 56, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

@@ -1,0 +1,44 @@
+{
+  "cost_usd": 0.0675656,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 2,
+      "output": 266,
+      "cache_read": 33388,
+      "cache_write": 6945,
+      "cost_usd": 0.0675656
+    }
+  },
+  "num_turns": 1,
+  "duration_ms": 5717,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "La principal diferencia es que **una lista se puede modificar y una tupla no**.\n\n- **Lista** (`[1, 2, 3]`): puedes añadir, quitar o cambiar elementos después de crearla (`append`, `remove`, `l[0] = 5`). Se usa para colecciones que cambian.\n- **Tupla** (`(1, 2, 3)`): una vez creada no se puede cambiar. Ocupa algo menos de memoria y es algo más rápida. Si todos sus elementos tampoco se pueden modificar, puede servir como clave de un diccionario o guardarse en un `set`.\n\n**Regla práctica:** usa una lista para datos que van a variar y una tupla para datos fijos o registros (por ejemplo, coordenadas `(x, y)`).",
+  "run_id": "T02-skill-2",
+  "task": "T02",
+  "category": "trivial",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 11.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": false,
+      "note": "missing: mutable|modificable | inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 0,
+  "checks_total": 1
+}

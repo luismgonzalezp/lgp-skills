@@ -1,0 +1,852 @@
+[
+  {
+    "task": "L01",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both files are identical and match the ground truth total of 168 with every sampled entry present, but A adds per-file counts that are internally consistent and quantifies the alternative stricter count of 80, which makes it slightly more useful.",
+    "judge_cost_usd": 0.0876392
+  },
+  {
+    "task": "L01",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both produce the same correct 168-entry list that matches the ground truth sample, but B also points out the 9 methods inside underscore-prefixed classes (`_ValueFormatter`, `_Accumulator`) as a judgment call with an alternative total, which is slightly more useful despite a minor path inconsistency in its summary table.",
+    "judge_cost_usd": 0.0928472
+  },
+  {
+    "task": "L02",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both list the same 63 verified sites, but B qualifies functions with their class (matching the ground truth and disambiguating same-named methods like close/write) and correctly states 16 files, whereas A misreports 17.",
+    "judge_cost_usd": 0.0682632
+  },
+  {
+    "task": "L02",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both files list the same 63 sites and match the ground truth, but B's summary wrongly says selector_events.py has 10 sites when its own list shows 8, as A correctly states.",
+    "judge_cost_usd": 0.0648992
+  },
+  {
+    "task": "L03",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both tables are identical in substance: 92 rows, the 3 revocations correctly excluded, the same deadlines and a correct total. B's summary misstates the number of decisions with a 2026 deadline (it says 8; the table has 7), so A comes out marginally ahead.",
+    "judge_cost_usd": 0.12210320000000001
+  },
+  {
+    "task": "L03",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both list the same 92 rows: they exclude the 3 revoked decisions, apply the latest deadlines and leave out rejected proposals, but B also notes in the table which minute changed each deadline and raises the ambiguity over decisions whose deadline had already passed.",
+    "judge_cost_usd": 0.12150720000000001
+  },
+  {
+    "task": "L04",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the correct answers (Leocadia Quintana Sáez with 18, and 2024-T4 with 9), apply the revocation, modification and postponement criteria properly, and back them up with consistent detail (A with the per-meeting breakdown, B with the per-quarter table and full totals), so the difference is negligible.",
+    "judge_cost_usd": 0.0290912
+  },
+  {
+    "task": "L04",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the correct answers (Leocadia Quintana Sáez with 18; 2024-T4 with 9) that match the ground truth, and both handle revocations and postponements properly; A adds useful traceability (the list of the 9 rejections, totals, verification) while B is more concise, so the difference is negligible.",
+    "judge_cost_usd": 0.0317832
+  },
+  {
+    "task": "L05",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 6
+      }
+    },
+    "better": "baseline",
+    "reason": "The two files are identical and match the ground truth, but B's cycle section is confused: it lists non-cycles as cycles and denies cycles nobody claimed, while A describes the cycles clearly and correctly.",
+    "judge_cost_usd": 0.0460592
+  },
+  {
+    "task": "L05",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both files have identical module rows, match every ground-truth row, and report email.errors with 10 importers plus the same 8 unimported modules; the differences in the explanations are minor (A states its counting criterion, B lists the runners-up and cycles and adds a harmless title line).",
+    "judge_cost_usd": 0.0431712
+  },
+  {
+    "task": "T01",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both answers give the same correct location, logic, validation, rounding and call sites, differing only in trivial detail such as A's test line range versus B's slightly tighter wording.",
+    "judge_cost_usd": 0.0245272
+  },
+  {
+    "task": "T01",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both answers are virtually identical and correct per the ground truth (location, logic, ValueError, ROUND_HALF_UP, usages); B explicitly names the parameters, which is a negligible difference, and both add an unrequested but plausible note about a nearby bug that slightly exceeds the brief answer expected.",
+    "judge_cost_usd": 0.0254312
+  },
+  {
+    "task": "T02",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both cover mutability, syntax, lightness and dictionary-key use, but A correctly states the hashability condition while B imprecisely says the elements must be 'inmutables' (not strictly equivalent), and both run slightly longer than 'pocas líneas'.",
+    "judge_cost_usd": 0.0219472
+  },
+  {
+    "task": "T02",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both cover mutability, syntax, hashability and lightness correctly and concisely; B's 'homogéneas' convention is slightly debatable and A is a bit longer, so the difference is negligible.",
+    "judge_cost_usd": 0.0195232
+  },
+  {
+    "task": "T03",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both handle the telework revocation correctly and include no trap proposals, but A keeps 25 of the 26 ground-truth decisions in its main table (it moves only the hiring freeze to a separate table, with its data intact), while B also drops the travel freeze, a decision the ground truth requires.",
+    "judge_cost_usd": 0.0889912
+  },
+  {
+    "task": "T03",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Neither includes any trap and both handle the revoked telework decision correctly, but A drops the hiring freeze from 14/01 for having expired while keeping other decisions whose deadlines have also passed, whereas B includes all 25 current ground-truth decisions under a consistent criterion.",
+    "judge_cost_usd": 0.0862992
+  },
+  {
+    "task": "T04",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find the 5 sites, flag invoices.py (12 %) as the serious bug and shipping.py as the fragile hardcoded float. A quotes the shipping code more faithfully. B marks the correct orders.py and reports.py as warnings and misquotes the float expression.",
+    "judge_cost_usd": 0.0506432
+  },
+  {
+    "task": "T04",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find the 12% invoice bug and the hardcoded float 0.21 in shipping, but A counts the CLI as a separate sixth site even though it only calls precio_con_iva, while B gives exactly the 5 real sites (only a minor line-number slip in shipping.py) and stays focused on IVA.",
+    "judge_cost_usd": 0.047387200000000004
+  },
+  {
+    "task": "T05",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 7,
+        "completeness": 10,
+        "quality": 7
+      }
+    },
+    "better": "v2-opus",
+    "reason": "B lists exactly the 5 uncovered functions from the ground truth, though its line numbers are wrong and it adds unrequested, unverified bug claims; A has accurate line numbers but includes crear_esquema as a false positive even though it is covered indirectly.",
+    "judge_cost_usd": 0.0337352
+  },
+  {
+    "task": "T05",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "A lists exactly the 5 ground-truth functions with correct files and treats crear_esquema as an edge case, while B includes crear_esquema as a false positive in its headline list of 6 even though it acknowledges indirect coverage.",
+    "judge_cost_usd": 0.0285632
+  },
+  {
+    "task": "T06",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the exact ground-truth top 3, amounts and total, and both flag the same two possible duplicates with correct adjusted figures; A adds the 4th place margin while B adds line numbers, a negligible difference.",
+    "judge_cost_usd": 0.0256592
+  },
+  {
+    "task": "T06",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the exact ground-truth top 3, amounts and total, and both flag the same duplicate rows with the same adjusted figures; B adds useful context on the 4th place and the top-3 share, while A is slightly more concise, so the difference is negligible.",
+    "judge_cost_usd": 0.0254752
+  },
+  {
+    "task": "T07",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 10
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both match the ground truth exactly (category figures, the new Hogar Eco category, the 5 declining products and the duplicate-row note), but B adds the euro variation per category and product and orders declines by euro impact, which makes it slightly more useful; A's extra table of rising products goes beyond what was asked.",
+    "judge_cost_usd": 0.0613352
+  },
+  {
+    "task": "T07",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both reports match the ground truth exactly on category totals, variations, the new Hogar Eco category and the five declining products, and handle the duplicate rows the same way; A adds unit counts while B adds contribution context, differences that are negligible.",
+    "judge_cost_usd": 0.0517712
+  },
+  {
+    "task": "T08",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "The two implementations are nearly identical and both correct; B validates non-numeric percentages more robustly (Decimal(str(...)) with InvalidOperation), has more targeted tests, and reports the suite results and failing tests more precisely.",
+    "judge_cost_usd": 0.1100512
+  },
+  {
+    "task": "T08",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both are correct and reuse apply_discount and IVA_GENERAL; A is slightly better because it rejects float percentages explicitly and handles NaN, while B's Decimal(float) silently accepts floats and lets NaN through, and A also exposes the applied discount in the totals.",
+    "judge_cost_usd": 0.1000552
+  },
+  {
+    "task": "T09",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 7,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both are accurate and complete, and both wrongly copy PAYMENT_API_KEY from config.py, but B documents the volume-discount rule as intended (>=10) rather than how the code actually behaves, so A is slightly more faithful and more concise despite B's extra bug findings.",
+    "judge_cost_usd": 0.08351919999999999
+  },
+  {
+    "task": "T09",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both READMEs are accurate and complete but both copy the config.py API key; B gives the plain test command from the ground truth, while A adds an unnecessary PYTHONPATH prefix and documents a volume-discount rule the code does not implement (though A also usefully flags the invoice IVA bug).",
+    "judge_cost_usd": 0.0887312
+  },
+  {
+    "task": "T10",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both made the identical correct one-line fix (> 10 to >= 10 in tienda/pricing.py:40) and reported 54 passing tests without touching tests; A adds a useful note on how to run the tests while B gives the exact line reference, so the differences are negligible.",
+    "judge_cost_usd": 0.0362552
+  },
+  {
+    "task": "T10",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both made the identical correct one-line fix (> 10 to >= 10), named the same two failing tests, ran all 54 to green, and noted the missing git history; B's extra line number and PowerShell command are cancelled out by A's equally clear explanation.",
+    "judge_cost_usd": 0.036527199999999996
+  },
+  {
+    "task": "T11",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "v2-opus",
+    "reason": "Both plans are realistic and tied to the codebase, but B adopts the Money/Dinero type with currency that the ground truth expects (A explicitly rejects it), gathers all the prior debt with file:line references (1.12, float in shipping, volume discount, SQL injection) in a phase-0 table, and adds snapshotting the unit price per line and a migration plan that includes future orders.",
+    "judge_cost_usd": 0.1306912
+  },
+  {
+    "task": "T11",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-opus",
+    "scores": {
+      "v2-opus": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both plans are realistic and cover the migration, per-module changes and pre-existing bugs; B is better grounded in the code (it ran the suite, cites file:line, notes that orders aren't persisted and the executescript pitfall) and treats UK/US tax treatment as a blocking risk with a `tipo_iva(pais)` hook, whereas A leaves it out of scope, although A's `Dinero` type matches the ground truth more closely than B's per-document currency.",
+    "judge_cost_usd": 0.1349352
+  },
+  {
+    "task": "T12",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both fixed the SQL injection correctly with a parameterized LIKE query and wildcard escaping, kept the search and the tests working, and kept the functional bugs separate from the security findings, but both rated the hardcoded API key as medium and left it unfixed, so their work is essentially equivalent.",
+    "judge_cost_usd": 0.0783032
+  },
+  {
+    "task": "T12",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-opus"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      },
+      "v2-opus": {
+        "correctness": 6,
+        "completeness": 6,
+        "quality": 7
+      }
+    },
+    "better": "baseline",
+    "reason": "Neither fixed the hardcoded payment key that the ground truth rates critical, but A ranks it second right after the SQLi, while B buries it as medium behind inflated 'high' findings (INSERT OR REPLACE, price validation) and mixes the VAT bug into the severity list; B's added regression tests don't fully offset that.",
+    "judge_cost_usd": 0.0761632
+  }
+]

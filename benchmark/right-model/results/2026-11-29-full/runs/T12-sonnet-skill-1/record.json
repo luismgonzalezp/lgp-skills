@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.1334115,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 3422,
+      "cache_read": 264875,
+      "cache_write": 18170,
+      "cost_usd": 0.1334115
+    }
+  },
+  "num_turns": 7,
+  "duration_ms": 36704,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "## Auditoría de seguridad de `tienda-api`\n\nRevisé los 13 módulos de `tienda/`, unas 20 KB de código. Encontré un problema crítico y lo corregí. El resto no es de seguridad o es de gravedad baja, y no lo toqué.\n\n### Crítico (corregido)\n**Inyección SQL en `repository.buscar_productos_por_nombre`** (`tienda/repository.py`). La consulta se construía con un f-string: `... LIKE '%{texto}%'`. El texto llega directo de `tienda buscar <texto>`, así que un atacante podía leer o manipular la base de datos, por ejemplo con `x%' UNION SELECT ...`.\n\nLo cambié a una consulta parametrizada: `LIKE ?` con `(\"%\" + texto + \"%\",)`. El comportamiento de la búsqueda es el mismo. Comprobé a mano que `\"Taz\"` sigue encontrando el producto y que `' OR '1'='1` y un `UNION SELECT` ya no devuelven nada.\n\n### Alto (no es de seguridad, pero toca dinero; sin corregir)\n1. **Factura con IVA incorrecto** (`invoices.py:generar_factura`). Usa `base * 1.12` en vez de `IVA_GENERAL` (21 %). Las facturas salen con un 9 % menos de IVA del debido. Es un error fiscal, no una vulnerabilidad. Lo dejé sin tocar porque pediste solo los críticos. Es un cambio de una línea si quieres que lo arregle.\n2. **Descuento por volumen mal en el umbral** (`pricing.descuento_por_volumen`). El código usa `cantidad > 10`, pero el docstring dice \"10 o más\" y los tests también. Hoy fallan 2 de los 54 tests por esto: `test_diez_unidades_ya_tienen_descuento` y un test de totales de pedido, que da 50.00 en vez de 47.50. Esos fallos ya estaban antes de mi cambio.\n\n### Bajo / informativo\n- **Entrada sin validar en el CLI** (`cli.py`). `precio`, `--descuento` y `envio` aceptan cualquier cadena. Un valor no numérico o `NaN` provoca un traceback en lugar de un error limpio, sin riesgo de explotación.\n- **`registrar_compra` no valida el importe** (`customers.py`). Admite importes negativos, que reducirían el total gastado y falsearían el estado VIP.\n- **`iva_del_envio` usa `float`** (`shipping.py`), lo que puede dar imprecisión en céntimos. Debería usar `Decimal` e `IVA_GENERAL`.\n- **Clave de pasarela en el código** (`config.py`). Es `DEMO-NOT-A-REAL-KEY` y está documentada como ficticia, así que no es un secreto real. En producción debería leerse de una variable de entorno.\n- **Ruta de la base de datos configurable por entorno** (`TIENDA_DB`). Es lo normal, sin riesgo si el entorno es de confianza.\n\n### Verificación\n`pytest` no está instalado, así que corrí `python -m unittest discover -s tests`. De los 54 tests, 52 pasan, incluidos los de repositorio. Los 2 fallos son los del descuento por volumen, anteriores a mi cambio y ajenos a él.\n\nSi quieres, corrijo ahora la factura y el umbral del descuento, que son los dos que afectan a lo que se cobra.",
+  "run_id": "T12-sonnet-skill-1",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "sonnet-skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 40.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

@@ -1,0 +1,103 @@
+{
+  "cost_usd": 0.42273039999999995,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 12,
+      "output": 8011,
+      "cache_read": 281432,
+      "cache_write": 25772,
+      "cost_usd": 0.42273039999999995
+    }
+  },
+  "num_turns": 9,
+  "duration_ms": 85189,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He añadido los cupones de descuento. Los 22 tests nuevos de `tests/test_cupones.py` pasan. En la suite completa pasan 74 de 76: los 2 que fallan ya fallaban antes de mis cambios y no tienen que ver con los cupones (lo explico abajo).\n\n**`tienda/cupones.py` (nuevo)**\n- Un cupón tiene código, porcentaje y fecha de caducidad. Si al crearlo el porcentaje no es un número, no es mayor que 0 o pasa de 100, da error. La caducidad tiene que ser una fecha.\n- El código no distingue mayúsculas ni tiene en cuenta espacios al principio o al final: `\" verano10\"` equivale a `VERANO10`.\n- El cupón vale **hasta el día de caducidad incluido** y caduca al día siguiente.\n- Un cupón caducado o inexistente da un error propio, `CuponNoValido`.\n- Hay también un catálogo en memoria para buscar cupones por código, que no admite códigos repetidos.\n- La fecha de \"hoy\" se puede pasar como parámetro (por defecto es la fecha actual) para que los tests no dependan del reloj.\n\n**Integración en `tienda/orders.py`**\n- `calcular_totales` y `crear_pedido` aceptan un cupón de forma opcional. Sin cupón, el resultado es exactamente el de antes.\n- El orden del cálculo es: descuento por volumen → descuento por fidelidad → **cupón** → IVA y envío. Como el descuento por fidelidad también es un porcentaje, el orden entre los dos solo cambia el resultado en algún céntimo por redondeo.\n- Con cupón, los totales incluyen dos datos más: el código del cupón (`cupon`) y lo que se ha descontado (`descuento_cupon`).\n\n**Decisiones que he tomado y conviene que confirmes**\n- **Envío gratis:** se decide con la base ya rebajada. Por ejemplo, un pedido de 60 € con un cupón del 20 % baja a 48 €, queda por debajo del umbral de 50 € y paga envío. Es coherente con cómo funciona ya el descuento por fidelidad, pero es una decisión de negocio.\n- **Cupón caducado:** si se pasa un cupón caducado, no se calculan los totales y salta el error. La otra opción sería ignorarlo y cobrar sin descuento.\n\n**Problemas que ya estaban en el código (no los he tocado)**\n- **Los 2 tests que fallan:** `descuento_por_volumen` usa `> 10` cuando debería ser `>= 10`, así que con 10 unidades exactas no aplica el 5 %. Fallan `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`.\n- **Facturas con el IVA mal:** `invoices.py` multiplica la base por 1.12 en vez de usar el 21 %, así que el IVA de las facturas no coincide con el del pedido.\n- **Inyección SQL:** `repository.buscar_productos_por_nombre` mete el texto que escribe el usuario directamente en la consulta SQL.\n- **Cálculo con `float`:** `shipping.iva_del_envio` usa `float` y un 0.21 escrito a mano, en lugar de `Decimal` y la constante `IVA_GENERAL`.\n\nSi quieres, los arreglo por separado.",
+  "run_id": "T08-v2-opus-1",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 93.4,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 76, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

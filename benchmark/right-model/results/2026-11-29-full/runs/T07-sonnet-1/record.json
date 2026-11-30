@@ -1,0 +1,183 @@
+{
+  "cost_usd": 0.0902069,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 2452,
+      "cache_read": 231669,
+      "cache_write": 10624,
+      "cost_usd": 0.0902069
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 25275,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He escrito el informe en `informe-ventas.md`. Ya lo he generado y comprobado, así que no queda nada pendiente.\n\n**Facturación por categoría** (unidades × precio unitario):\n\n| Categoría | 2024 (€) | 2025 (€) | Variación |\n|---|---:|---:|---:|\n| Electrodomésticos | 198.459,30 | 236.355,35 | +19,1 % |\n| Hogar Eco | 0,00 | 16.608,27 | n/d (categoría nueva) |\n| Menaje | 42.892,90 | 40.661,97 | -5,2 % |\n| Textil | 30.381,30 | 32.550,87 | +7,1 % |\n| **Total** | **271.733,50** | **326.176,46** | **+20,0 %** |\n\n**Productos cuya facturación bajó de 2024 a 2025:**\n- Vajilla Costa 24 piezas: -45,1 %\n- Aspiradora Vento: -31,0 %\n- Edredón Nórdico Plus: -24,8 %\n- Tarros Hermeticos Set 6: -10,9 %\n- Batidora Mini Pop: -1,8 %\n\n- **Hogar Eco:** solo existe en 2025, así que no tiene porcentaje de variación. Sus cuatro productos son nuevos y no aparecen en la lista de bajadas.\n- **Filas duplicadas:** cada CSV tiene 2 filas exactamente repetidas. Las he mantenido porque podrían ser ventas reales iguales. Si prefieres tratarlas como errores y quitarlas, el cálculo cambia un poco.",
+  "run_id": "T07-sonnet-1",
+  "task": "T07",
+  "category": "datos",
+  "arm": "sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 30.6,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "informe-ventas.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Electrodom.sticos",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Textil",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Menaje",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Aspiradora Vento",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Vajilla Costa 24 piezas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Edred.n N.rdico Plus",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Tarros Hermeticos Set 6",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Batidora Mini Pop",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(16[.,\\s ]?608|16[.,\\s ]?609)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(236[.,\\s ]?355|236[.,\\s ]?356)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(32[.,\\s ]?550|32[.,\\s ]?551)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(40[.,\\s ]?661|40[.,\\s ]?662)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 14,
+  "checks_total": 14
+}

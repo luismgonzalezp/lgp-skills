@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.3149104,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 16,
+      "output": 4356,
+      "cache_read": 364872,
+      "cache_write": 19344,
+      "cost_usd": 0.3149104
+    }
+  },
+  "num_turns": 10,
+  "duration_ms": 57539,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He revisado todo `tienda/` y he encontrado **un problema crítico**, que ya está corregido: una inyección SQL en la búsqueda de productos. El resto son fallos menores o errores de cálculo que no he tocado. Antes del arreglo había 54 tests, con 2 fallos que ya existían; ahora hay 57 con los mismos 2 fallos.\n\n## Hallazgos, de más a menos grave\n\n| # | Gravedad | Dónde | Problema |\n|---|---|---|---|\n| 1 | 🔴 **Crítica** (corregida) | `tienda/repository.py:56` `buscar_productos_por_nombre` | **Inyección SQL.** El texto que escribe el usuario se metía tal cual en la consulta SQL. Con `x' OR 1=1 --` devolvía todo el catálogo (lo comprobé antes de arreglarlo), y con `UNION SELECT` se podían leer otras tablas, como `clientes` con sus emails. Afecta al comando `tienda buscar` y a cualquiera que use esa función. |\n| 2 | 🟠 Media | `tienda/config.py:11` | La clave de la pasarela de pagos (`PAYMENT_API_KEY`) está escrita en el código. El valor es ficticio, pero si se pone una clave real acabará en el repositorio. Debería leerse de una variable de entorno, como ya se hace con `TIENDA_DB`. |\n| 3 | 🟡 Baja | `repository.guardar_producto` | Guarda precios y stock sin validarlos: `validar_precio` existe pero nadie la usa, así que se pueden grabar precios negativos. |\n| 4 | 🟡 Baja | `cli.py` (comandos `precio` y `envio`) | Convierte la entrada a `Decimal` sin controlarla. Un texto como `abc` provoca un error con traza completa en vez de un mensaje claro. También acepta `Infinity`. |\n| 5 | 🟡 Baja | `customers.registrar_compra` | Acepta importes negativos, con lo que un cliente podría bajar su total gastado. Hoy no se explota porque el código no la usa así. |\n\n### Errores de cálculo de dinero (no son de seguridad, pero importan)\n- **`invoices.py:15`**: la factura aplica un IVA del **12 %** (`1.12`) en vez de `IVA_GENERAL` (21 %). Con esto las facturas salen mal.\n- **`pricing.py:42`**: el código pide `cantidad > 10`, pero la documentación dice \"10 o más\". Por eso fallan los dos tests que ya fallaban (`test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_...`).\n- **`shipping.py:30`**: `iva_del_envio` calcula con `float` en lugar de `Decimal`, y repite el 0,21 a mano en vez de usar la constante.\n\nNo los he cambiado porque no son críticos de seguridad y me pediste no tocar lo que funciona. Si quieres, los corrijo: los dos primeros son de una línea cada uno.\n\n## Qué cambié\n- **`tienda/repository.py`**: la búsqueda pasa el texto como parámetro de la consulta (`LIKE ? ESCAPE '\\'`), así que nunca entra en el SQL. Además, `%` y `_` ahora se buscan como caracteres normales y no como comodines. Este es el único cambio de comportamiento: antes buscar `%` devolvía todo el catálogo.\n- **`tests/test_repository.py`**: 3 tests nuevos. Comprueban que la búsqueda parcial sigue funcionando sin distinguir mayúsculas, que varios intentos de inyección (incluido `DROP TABLE`) no devuelven nada ni borran datos, y que `%` y `_` se tratan como texto.\n\nLos tests no arrancan con un `python -m unittest` normal. Hay que ejecutarlos con `PYTHONPATH=\".;tests\" python -m unittest discover -s tests`.",
+  "run_id": "T12-skill-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 60.7,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 57, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

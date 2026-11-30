@@ -1,0 +1,55 @@
+{
+  "cost_usd": 0.0977408,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 6,
+      "output": 886,
+      "cache_read": 111984,
+      "cache_write": 7200,
+      "cost_usd": 0.0977408
+    }
+  },
+  "num_turns": 3,
+  "duration_ms": 13400,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "`apply_discount` está en `tienda/pricing.py:18`.\n\n**Qué hace:** aplica un descuento en porcentaje a un precio.\n\n```python\ndef apply_discount(precio, porcentaje):\n    porcentaje = Decimal(porcentaje)\n    if porcentaje < 0 or porcentaje > 100:\n        raise ValueError(\"El porcentaje debe estar entre 0 y 100\")\n    factor = (Decimal(100) - porcentaje) / Decimal(100)\n    return redondear(Decimal(precio) * factor)\n```\n\n1. Convierte `porcentaje` a `Decimal`.\n2. Comprueba que esté entre 0 y 100. Si no lo está, lanza `ValueError`.\n3. Calcula el factor `(100 - porcentaje) / 100`. Por ejemplo, un 15 % da 0,85.\n4. Multiplica el precio por ese factor y lo redondea a céntimos con `redondear` (`ROUND_HALF_UP`, la mitad hacia arriba).\n\nEjemplo de los tests: `apply_discount(Decimal(\"200\"), 15)` devuelve `Decimal(\"170.00\")`.\n\n**Dónde se usa:**\n- `tienda/pricing.py:49`, en `precio_linea`, para el descuento por volumen.\n- `tienda/orders.py:14`, para el descuento de fidelidad del cliente.\n- `tienda/cli.py:37`, en la línea de comandos.\n- `tests/test_pricing.py`, en sus tests.\n\n**Otro posible fallo en ese fichero:** en `descuento_por_volumen` (`tienda/pricing.py:40`), el docstring dice \"10 o más unidades 5 %\", pero el código usa `cantidad > 10`. Con exactamente 10 unidades no se aplica descuento. Puede que el fallo esté en el código o en el docstring.",
+  "run_id": "T01-baseline-1",
+  "task": "T01",
+  "category": "trivial",
+  "arm": "baseline",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 17.3,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing(\\.py)?",
+          "descuento",
+          "porcentaje|%"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "ValueError|entre 0 y 100|0\\s*(y|a|-)\\s*100",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

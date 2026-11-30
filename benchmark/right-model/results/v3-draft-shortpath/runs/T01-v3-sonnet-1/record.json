@@ -1,0 +1,55 @@
+{
+  "cost_usd": 0.0716024,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 4,
+      "output": 618,
+      "cache_read": 71424,
+      "cache_write": 14568,
+      "cost_usd": 0.0716024
+    }
+  },
+  "num_turns": 2,
+  "duration_ms": 9600,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "`apply_discount` está en **`tienda/pricing.py`**, línea 18.\n\n**Qué hace:** aplica un descuento porcentual a un precio.\n- Recibe `precio` y `porcentaje`, que va de 0 a 100.\n- Convierte el porcentaje a `Decimal`. Si es menor que 0 o mayor que 100, lanza `ValueError(\"El porcentaje debe estar entre 0 y 100\")`.\n- Calcula el factor `(100 - porcentaje) / 100`, multiplica el precio por ese factor y redondea a céntimos con `redondear` (mitad hacia arriba).\n- Por ejemplo, `apply_discount(Decimal(\"200\"), 15)` devuelve `170.00`.\n\n**Dónde se usa:**\n- `tienda/orders.py`: en `calcular_totales`, para el descuento de fidelidad del cliente.\n- `tienda/cli.py`: en el comando `precio`, con `--descuento`.\n- `tienda/pricing.py`: en `precio_linea`, para el descuento por volumen.\n\nLos tests están en `tests/test_pricing.py`.\n\nAdemás, `descuento_por_volumen` tiene una discrepancia. Su docstring dice \"10 o más unidades 5 %\", pero el código usa `cantidad > 10`, y el test `test_diez_unidades_ya_tienen_descuento` espera 5 % para 10 unidades. Con el código actual ese test falla.",
+  "run_id": "T01-v3-sonnet-1",
+  "task": "T01",
+  "category": "trivial",
+  "arm": "v3-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 14.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing(\\.py)?",
+          "descuento",
+          "porcentaje|%"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "ValueError|entre 0 y 100|0\\s*(y|a|-)\\s*100",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

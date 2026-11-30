@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.0953403,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1654,
+      "cache_read": 199243,
+      "cache_write": 14714,
+      "cost_usd": 0.0953403
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 30554,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Seis funciones públicas de `tienda` no aparecen en ningún fichero de `tests/`:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py:31` |\n| `formatear_factura` | `tienda/invoices.py:29` |\n| `productos_bajo_stock` | `tienda/products.py:14` |\n| `productos_mas_vendidos` | `tienda/reports.py:26` |\n| `crear_esquema` | `tienda/repository.py:15` |\n| `envio_gratis` | `tienda/shipping.py:19` |\n\nCómo lo he comprobado: he listado las funciones y métodos públicos (sin prefijo `_`) de cada módulo y he buscado cada nombre en `tests/`. Es una búsqueda por nombre, no una medición de cobertura. Si quieres el dato exacto, habría que ejecutar `coverage`.\n\n- **`crear_esquema`:** no tiene test propio, pero `conectar()` la llama, así que los tests de `repository` la ejecutan de forma indirecta.\n- **`productos_bajo_stock` y `envio_gratis`:** solo las usa `cli.py`. `test_validators_config_cli.py` prueba únicamente el subcomando `precio`, así que esas ramas del CLI tampoco se ejercitan.\n- **`es_cliente_vip`:** ni los tests ni el resto del código la llaman.\n- **Resto:** los métodos de `Carrito` y el resto de funciones públicas sí aparecen en algún test.",
+  "run_id": "T05-v3-sonnet-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "v3-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 34.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

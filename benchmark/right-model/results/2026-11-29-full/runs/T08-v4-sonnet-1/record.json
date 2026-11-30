@@ -1,0 +1,112 @@
+{
+  "cost_usd": 0.408581,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 22,
+      "output": 9188,
+      "cache_read": 531214,
+      "cache_write": 28178,
+      "cost_usd": 0.25775739999999997
+    },
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2398,
+      "cache_read": 166268,
+      "cache_write": 13914,
+      "cost_usd": 0.1508236
+    }
+  },
+  "num_turns": 3,
+  "duration_ms": 19917,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "Los cupones ya funcionan en el cálculo de totales. Los 72 tests de la suite pasan salvo 2 que ya fallaban antes y no tienen que ver con los cupones (más abajo).\n\n**Qué he hecho**\n- **`tienda/cupones.py` (nuevo):** el cupón es un `Cupon(codigo, porcentaje, caduca)` inmutable.\n  - El código se normaliza a mayúsculas sin espacios.\n  - El porcentaje debe estar entre 0 y 100.\n  - La caducidad debe ser un `date`.\n  - Un cupón caducado lanza `CuponInvalido`, que es un `ValueError`.\n- **`tienda/orders.py`:** `calcular_totales` y `crear_pedido` aceptan `cupon=None` y `hoy=None`. Sin cupón el resultado no cambia.\n- **`tests/test_cupones.py` (nuevo):** valida el cupón (código, porcentaje, caducidad). Comprueba que `calcular_totales` y `crear_pedido` aplican el descuento antes del IVA y rechazan un cupón caducado.\n\n**Decisiones que he tomado y puedes cambiar**\n- El cupón se aplica después del descuento de fidelidad y antes del IVA y del envío. Un cupón puede por tanto quitar el envío gratis: el umbral de 50 € se mira sobre la base ya rebajada, como ya hacía la fidelidad.\n- El día de caducidad el cupón todavía vale.\n\nPasé el diff por la revisión del director, que no vio fallos en los importes. Aceptó la fecha `hoy` como `datetime` y corrigió dos validaciones que fallaban con un error poco claro: un porcentaje no numérico y una caducidad que no es `date`.\n\n**Problemas que ya estaban en el repo (no los he tocado)**\n- **Descuento por volumen:** `descuento_por_volumen` en `tienda/pricing.py:40` usa `cantidad > 10`, pero el docstring dice \"10 o más\". Por eso fallan `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`. Cambiarlo a `>= 10` lo arregla, pero cambia precios, así que prefiero que lo decidas tú.\n- **IVA de la factura:** `tienda/invoices.py:16` calcula el IVA con un `Decimal(\"1.12\")` fijo en vez de `IVA_GENERAL` (21 %). La factura no coincide con `pedido.totales`, con cupón o sin él.\n\nSi quieres auditar los pedidos con cupón, el pedido no guarda qué cupón se usó ni cuánto descontó. Puedo añadirlo.",
+  "run_id": "T08-v4-sonnet-1",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "v4-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 100.5,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 72, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

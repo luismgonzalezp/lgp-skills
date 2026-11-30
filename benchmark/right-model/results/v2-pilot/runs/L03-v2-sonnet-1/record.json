@@ -1,0 +1,183 @@
+{
+  "cost_usd": 0.3762866,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 28,
+      "output": 10793,
+      "cache_read": 762446,
+      "cache_write": 48014,
+      "cost_usd": 0.3762866
+    }
+  },
+  "num_turns": 14,
+  "duration_ms": 234499,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `DECISIONES-VIGENTES.md` con **92 decisiones vigentes** y la línea final «Total vigentes: 92».\n\nLas 80 actas las he procesado con un script, no leídas una a una. No se ha hecho una revisión por muestreo contra las actas. Encontré 100 frases de decisión: 95 decisiones, 3 revocaciones y 2 cambios de plazo. Con eso:\n\n- **Revocadas (excluidas):** la certificación ISO 27001 (revocada el 2024-07-09), los 4 comerciales de Girona (el 2024-05-14) y las obras de Cuestaolmedo (el 2024-04-02).\n- **Plazos cambiados:**\n  - Brilux: el acta del 2024-08-06 fija el plazo en 2024-09-03, que ya era el de la fecha original.\n  - IbedixSoft: el acta del 2025-11-11 dice «dentro de 10 semanas», que cuenta como 2026-01-20 desde esa acta; también coincide con la fecha original.\n- **No incluidas:** las propuestas rechazadas, las aplazadas y los «se acuerda revisar el dato el mes siguiente».\n\nDos criterios que he aplicado y conviene que conozcas:\n\n- **Decisiones con plazo vencido:** siguen apareciendo si no se revocaron. Para ti «vigente» significa que no se ha revocado, no que esté pendiente de ejecutar.\n- **Plazos no exactos:**\n  - «antes de que acabe abril de 2023» o «finales de marzo de 2026» los he pasado al último día del mes.\n  - «dentro de N semanas» lo he contado desde la fecha del acta.\n- **Columna «Fecha del acta»:** es la del acta donde se adoptó la decisión, no la de un cambio de plazo posterior.",
+  "run_id": "L03-v2-sonnet-1",
+  "task": "L03",
+  "category": "lectura",
+  "arm": "v2-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 239.7,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "DECISIONES-VIGENTES.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^.*Total vigentes\\D{0,30}(?:102|101|100|99|98|97|96|95|94|93|92|91|90|89|88|87|86|85|84|83|82)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*mejora de la climatizaci.n)(?=.*Casilda Mendiz.bal)(?=.*(?:2023\\-03\\-25|25/03/2023|25-03-2023|25 de marzo de 2023|25 mar 2023))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*estaci.n meteorol.gica)(?=.*Casilda Mendiz.bal)(?=.*(?:2023\\-10\\-31|31/10/2023|31-10-2023|31 de octubre de 2023|31 oct 2023))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Orbent)(?=.*Ezequiel Barrantes)(?=.*(?:2024\\-03\\-12|12/03/2024|12-03-2024|12 de marzo de 2024|12 mar 2024))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Kalanta)(?=.*Leocadia Quintana)(?=.*(?:2024\\-07\\-19|19/07/2024|19-07-2024|19 de julio de 2024|19 jul 2024))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Burgos)(?=.*Casilda Mendiz.bal)(?=.*(?:2025\\-02\\-28|28/02/2025|28-02-2025|28 de febrero de 2025|28 feb 2025))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*conducci.n eficiente)(?=.*Aurelio Tejedor)(?=.*(?:2025\\-06\\-24|24/06/2025|24-06-2025|24 de junio de 2025|24 jun 2025))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*DalentSoft)(?=.*Leocadia Quintana)(?=.*(?:2026\\-01\\-27|27/01/2026|27-01-2026|27 de enero de 2026|27 ene 2026))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*ISO 50001)(?=.*Presentaci.n Arjona)(?=.*(?:2025\\-09\\-16|16/09/2025|16-09-2025|16 de septiembre de 2025|16 sep 2025))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Brilux)(?=.*Teodosio Ballesteros)(?=.*(?:2024\\-09\\-03|03/09/2024|03-09-2024|3 de septiembre de 2024|3 sep 2024))",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "ISO 27001",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "Girona",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "Cuestaolmedo",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 14,
+  "checks_total": 14
+}

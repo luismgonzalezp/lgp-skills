@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.189499,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2672,
+      "cache_read": 204775,
+      "cache_write": 11883,
+      "cost_usd": 0.189499
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 35413,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `GRAFO-IMPORTS.md` en la carpeta de trabajo. Tiene una línea por cada uno de los 29 módulos del paquete y al final las dos líneas de resumen.\n\n**Resultados principales:**\n- **Más importado:** `email.errors`, al que importan 10 módulos.\n- **No importados por ningún otro módulo:** `email`, `email.mime`, `email.mime.application`, `email.mime.audio`, `email.mime.image`, `email.mime.message`, `email.mime.multipart`, `email.mime.text`. Son los puntos de entrada públicos y las clases MIME finales.\n- **Sin dependencias internas:** `_parseaddr`, `base64mime`, `encoders`, `errors`, `iterators`, `quoprimime` y `email.mime` (cuyo `__init__` está vacío).\n- **El módulo más acoplado es `email.message`,** con 8 dependencias. Forma ciclos con `email.policy`, `email.generator` y `email.contentmanager`, y en casi todos los casos los evita importando dentro de funciones. Por ejemplo, `from email.generator import Generator` está en `message.py:181`.\n\n**Cómo lo he calculado:** con un script en Python que analiza el código de cada módulo, así que también cuenta los imports que están dentro de funciones. Después he comparado el resultado con un listado de todas las líneas de import del paquete y coincide.\n\nHay un criterio que conviene saber: `import email.charset` lo he contado solo como dependencia de `email.charset`, no también de `email`, aunque Python ejecute igualmente el `__init__`. Por eso `email` aparece entre los módulos que nadie importa.",
+  "run_id": "L05-v2-opus-2",
+  "task": "L05",
+  "category": "datos",
+  "arm": "v2-opus",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 41.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "GRAFO-IMPORTS.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?_header_value_parser\\b(?=[^\\n]*[:>→|])(?=.*\\b_encoded_words\\b)(?=.*\\berrors\\b)(?=.*\\butils\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?charset\\b(?=[^\\n]*[:>→|])(?=.*\\bbase64mime\\b)(?=.*\\bencoders\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?feedparser\\b(?=[^\\n]*[:>→|])(?=.*\\b_policybase\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?header\\b(?=[^\\n]*[:>→|])(?=.*\\bbase64mime\\b)(?=.*\\bcharset\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?parser\\b(?=[^\\n]*[:>→|])(?=.*\\b_policybase\\b)(?=.*\\bfeedparser\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?utils\\b(?=[^\\n]*[:>→|])(?=.*\\b_parseaddr\\b)(?=.*\\bcharset\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^[^\\n]*m.s importado[^\\n]*\\b(?:email\\.)?errors\\b[^\\n]*?\\b10\\b",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^(?=[^\\n]*no\\s+importad)(?=[^\\n]*\\bmime\\b)(?=[^\\n]*\\bmime\\.application\\b)(?=[^\\n]*\\bmime\\.audio\\b)(?=[^\\n]*\\bmime\\.image\\b)(?=[^\\n]*\\bmime\\.message\\b)(?=[^\\n]*\\bmime\\.multipart\\b)(?=[^\\n]*\\bmime\\.text\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

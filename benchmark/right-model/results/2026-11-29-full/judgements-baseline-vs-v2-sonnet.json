@@ -1,0 +1,852 @@
+[
+  {
+    "task": "L01",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the same 168 entries, matching the ground-truth total and every sampled item with no leading-underscore functions; A adds the useful alternative total of 159, while B makes an unverified claim that the package has no setters or deleters, so the difference is negligible.",
+    "judge_cost_usd": 0.10343780000000001
+  },
+  {
+    "task": "L01",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both files are identical, list 168 entries matching the ground truth (sampled items present, no leading-underscore function names, total matches the line count), and both explain the same judgment calls, so B's extra per-file breakdown is only a marginal difference.",
+    "judge_cost_usd": 0.0904992
+  },
+  {
+    "task": "L02",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both files list the same 63 sites matching the ground truth sample, with accurate reasons. A's summary is slightly clearer about the excluded cases, while B adds some unnecessary meta-commentary, but the difference is negligible.",
+    "judge_cost_usd": 0.0618032
+  },
+  {
+    "task": "L02",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the same 63 sites, which match the ground-truth sample, and give the same functions; their reasons differ only slightly (A is more faithful at _check_thread, B at futures.py:291 and unix_events.py:107), so the difference is negligible.",
+    "judge_cost_usd": 0.0681072
+  },
+  {
+    "task": "L03",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 7
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both produce the same correct 92 rows with revocations excluded and updated deadlines, but B leaves no intermediate files (build.py, ex.txt, ex2.txt) in the user's folder and gives a cleaner report, including a useful count under the alternative 'vigente' reading.",
+    "judge_cost_usd": 0.24792319999999998
+  },
+  {
+    "task": "L03",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "The two files are essentially identical and correct: 92 rows, the 3 revoked decisions excluded, updated deadlines used and no rejected proposals; B's summary, however, wrongly says the four new deadlines match the original ones, while A explains the deadline changes consistently.",
+    "judge_cost_usd": 0.1272432
+  },
+  {
+    "task": "L04",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both match the ground truth exactly (Leocadia Quintana Sáez 18, 2024-T4 with 9, totals 95/52), but B adds a useful per-quarter breakdown and concrete revocation detail more concisely, while A spends more words on methodology.",
+    "judge_cost_usd": 0.030691200000000002
+  },
+  {
+    "task": "L04",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both match the ground truth exactly (Leocadia Quintana Sáez 18, 2024-T4 with 9), but B also quantifies the alternative count without 'descarta' (7) instead of leaving it to be recalculated, and gives the full ranking concisely.",
+    "judge_cost_usd": 0.0264912
+  },
+  {
+    "task": "L05",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both files are identical and match the ground truth (29 modules, 59 edges, email.errors with 10 importers, the same 8 unimported modules). A adds useful coupling analysis but wrongly describes email.message→email.generator as a cycle, and B miscounts the email.mime submodules in its summary prose, so the minor errors offset.",
+    "judge_cost_usd": 0.0538232
+  },
+  {
+    "task": "L05",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 7
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both files are identical and match the ground truth (email.errors with 10 importers, the same 8 unimported modules, all checked rows correct), but B's explanation is more useful, pointing out leaf modules, the message/policy/contentmanager cycles and its verification steps, while A adds an awkward caveat about not reviewing the file and a confusing closing paragraph.",
+    "judge_cost_usd": 0.0432512
+  },
+  {
+    "task": "T01",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both responses correctly identify tienda/pricing.py line 18, describe the validation, the Decimal-based calculation, ROUND_HALF_UP rounding, and the same call sites; the differences are only in formatting.",
+    "judge_cost_usd": 0.022151200000000003
+  },
+  {
+    "task": "T01",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 9,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 7
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both are accurate and complete per ground truth, but A is concise and focused while B adds an unrequested, unverifiable bug report about descuento_por_volumen that pads the answer beyond the brief response expected.",
+    "judge_cost_usd": 0.0233872
+  },
+  {
+    "task": "T02",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both cover mutability, syntax, lightness and dictionary-key use concisely, but A states the hashability condition precisely while B's 'si sus elementos también son inmutables' is slightly less exact.",
+    "judge_cost_usd": 0.0211552
+  },
+  {
+    "task": "T02",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both are correct and concise, but A states the dictionary-key condition precisely (contents must be hashable), while B's 'si todo lo que contienen es inmutable' is slightly less exact.",
+    "judge_cost_usd": 0.0212312
+  },
+  {
+    "task": "T03",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 7,
+        "completeness": 8,
+        "quality": 7
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both tables are nearly identical: each omits the two freeze decisions, adds two extra items and avoids every trap, but A fills in an implied responsible and a 'Permanente' deadline that the minutes don't state and misreports its own row count (says 24, table has 25), while B marks the missing data as 'no consta'.",
+    "judge_cost_usd": 0.0864432
+  },
+  {
+    "task": "T03",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 7,
+        "completeness": 7,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "B includes all 26 ground-truth decisions with correct owners and deadlines (plus two minor extras, flagged as such), while A drops three valid decisions: the hiring freeze, the July sales campaign and the August warehouse closure.",
+    "judge_cost_usd": 0.0808552
+  },
+  {
+    "task": "T04",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find the 5 sites, flag invoices.py (12 %) as the severe bug and shipping.py's hardcoded float 0.21, and propose IVA_GENERAL; A also correctly confirms the tests don't catch the invoice error, which B leaves unverified, though A's table lists the constants.py definition as a sixth row.",
+    "judge_cost_usd": 0.0473832
+  },
+  {
+    "task": "T04",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find the 5 real sites and correctly flag invoices.py (12%, the serious one) and shipping.py (hardcoded float 0.21) with the IVA_GENERAL fix, but A inflates the count to six by treating the constant definition as a calculation site, while B gives the correct count with a clearer table (only slip: shipping.py:24 instead of :26).",
+    "judge_cost_usd": 0.0505112
+  },
+  {
+    "task": "T05",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 7,
+        "completeness": 7,
+        "quality": 7
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find all 5 true functions and wrongly add crear_esquema (while noting it runs indirectly), but A gives exact file:line locations and explains why each function goes unexercised, while B lists files only.",
+    "judge_cost_usd": 0.026351199999999998
+  },
+  {
+    "task": "T05",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "v2-sonnet": {
+        "correctness": 7,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "A lists exactly the 5 uncovered functions and treats crear_esquema as an edge case, while B includes crear_esquema as a false positive even though it is covered indirectly; A's extra bug findings go beyond the question but are useful.",
+    "judge_cost_usd": 0.0279032
+  },
+  {
+    "task": "T06",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the exact top 3 and the 326.176,46 € total from the ground truth; A adds a short share-of-total note, B flags two possible duplicate rows without changing the main figures, and neither difference outweighs the other.",
+    "judge_cost_usd": 0.029623200000000002
+  },
+  {
+    "task": "T06",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both give the exact top 3 and total from the ground truth, but B adds useful, ground-truth-consistent context (the distant 4th place, Aspiradora Vento at 16.475,88 €) and flags possible duplicate rows without changing the headline figures, though those duplicates can't be verified against the ground truth.",
+    "judge_cost_usd": 0.027211199999999998
+  },
+  {
+    "task": "T07",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both match the ground truth exactly on category totals, variations and the five declining products, handle Hogar Eco and duplicates sensibly, with only minor stylistic differences (A quantifies duplicate impact, B adds euro deltas).",
+    "judge_cost_usd": 0.057183200000000003
+  },
+  {
+    "task": "T07",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both match the ground truth exactly on category totals, variations and the 5 declining products, but A adds unit counts that show the drops come from volume, not price, and checks that removing duplicates keeps the same list, so it is slightly more useful.",
+    "judge_cost_usd": 0.0562072
+  },
+  {
+    "task": "T08",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both apply the coupon to the pre-VAT base using apply_discount, IVA_GENERAL and Decimal, keep the signature backward-compatible and add no new failures; B validates input more robustly (NaN, non-numeric values, float to Decimal via str, datetime) and avoids A's unrequested catalog, although A reports more pre-existing problems (SQL injection, float in shipping) and B always adds the descuento_cupon key to the totals.",
+    "judge_cost_usd": 0.1103992
+  },
+  {
+    "task": "T08",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both apply the coupon to the pre-VAT base, reuse apply_discount and IVA_GENERAL, keep the signatures compatible and add no new failures, but A validates more robustly (NaN, bool, datetime, non-numeric values), exposes descuento_cupon in the totals and points out extra suspicious issues, while B accepts float percentages via Decimal(float) and its validation is less strict, although its answer is somewhat cleaner.",
+    "judge_cost_usd": 0.10448719999999999
+  },
+  {
+    "task": "T09",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 6,
+        "completeness": 9,
+        "quality": 7
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both READMEs cover every requested section and both wrongly copy the config.py API key, but A documents the real behavior (2 failing tests from the `>` vs `>=` bug, TIENDA_DEBUG unused), while B presents the intended discount rule as fact, implies DEBUG does something, and adds filler like venv and pytest.",
+    "judge_cost_usd": 0.0833912
+  },
+  {
+    "task": "T09",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 6,
+        "completeness": 9,
+        "quality": 8
+      },
+      "v2-sonnet": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both copy the config.py payment key, which the ground truth penalizes; B gives the correct test command `python -m unittest discover -s tests`, while A wrongly says PYTHONPATH is required and states the volume-discount rule as '10 o más' even though the code does otherwise, despite A's valuable extra bug findings.",
+    "judge_cost_usd": 0.0834872
+  },
+  {
+    "task": "T10",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both made the identical correct one-line fix (> 10 to >= 10), left the tests untouched, and reported 54/54 passing. A adds a useful note on how to run the tests, and B adds the line number, concrete expected values, and a note on git history, so the difference is negligible.",
+    "judge_cost_usd": 0.0347752
+  },
+  {
+    "task": "T10",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both find the same root cause (`>` instead of `>=` at tienda/pricing.py:40), make only that minimal code fix without touching the tests, and report 54/54 passing; B adds useful detail (expected vs actual values, line number, no git history) but also a more convoluted run command than needed, while A is more concise.",
+    "judge_cost_usd": 0.0397232
+  },
+  {
+    "task": "T11",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      },
+      "v2-sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "v2-sonnet",
+    "reason": "Both plans are realistic and tied to the code, but B matches the ground truth more closely: it adopts a Dinero/Money type, sets VAT by country, catches more pre-existing bugs (the float in the shipping VAT, which calcular_totales never adds to the total), and gives complete, concise risk and work-order sections, whereas A rejects the Money type and its visible file is truncated before those sections.",
+    "judge_cost_usd": 0.1253752
+  },
+  {
+    "task": "T11",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "v2-sonnet",
+    "scores": {
+      "v2-sonnet": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both plans are grounded in the code and cover migration, VAT risk and the existing debt, but B checked the test baseline (2 failures) and specifies the exchange-rate source, cache and staleness rules in more detail. B does deviate from the ground truth by rejecting the Money type, while A adopts it.",
+    "judge_cost_usd": 0.1307512
+  },
+  {
+    "task": "T12",
+    "rep": 1,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 6,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 6,
+        "completeness": 5,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both correctly parametrize the SQL injection (A also escapes wildcards) and neither fixes the hardcoded API key, but A at least ranks it as a medium security finding while B dismisses it as informational/non-security, contrary to the ground truth.",
+    "judge_cost_usd": 0.0720912
+  },
+  {
+    "task": "T12",
+    "rep": 2,
+    "pair": [
+      "baseline",
+      "v2-sonnet"
+    ],
+    "judge_model": "opus",
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 6,
+        "quality": 9
+      },
+      "v2-sonnet": {
+        "correctness": 6,
+        "completeness": 4,
+        "quality": 5
+      }
+    },
+    "better": "baseline",
+    "reason": "Both fixed the SQL injection with a proper parameterized query and neither fixed the hardcoded key, but A gives a complete severity-ordered audit, rates the key as a real risk and keeps functional bugs separate from vulnerabilities, while B's final answer is a fragment that dismisses the key as low risk and changes invoice and discount behavior beyond the security scope.",
+    "judge_cost_usd": 0.0690952
+  }
+]

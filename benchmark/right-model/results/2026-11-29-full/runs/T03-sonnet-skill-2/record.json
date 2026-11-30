@@ -1,0 +1,172 @@
+{
+  "cost_usd": 0.1924294,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 5239,
+      "cache_read": 217514,
+      "cache_write": 29567,
+      "cost_usd": 0.1924294
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 43278,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `DECISIONES.md` con una tabla de 23 decisiones vigentes de las 15 actas. Cada fila lleva la fecha del acta, la decisión, el responsable y la fecha límite. No he comprobado si esos plazos se cumplieron, porque las actas no lo recogen.\n\n- **Excluidas por sustitución o caducidad:**\n  - El teletrabajo de 2 días del 11/03 lo sustituyó el acta del 23/09 por 1 día, y solo consta este último.\n  - La congelación de contrataciones del 14/01 venció con el primer trimestre, como dice el acta del 20/05.\n- **Excluidas por no ser decisión:** todo lo rechazado, descartado o aplazado. La nota final de `DECISIONES.md` lista cada caso.\n- **Interpretación de \"vigente\":** he entendido que significa no revocada ni sustituida por un acta posterior. Como hoy es 29/11/2026, casi todos los plazos ya han pasado. Si prefieres solo lo que sigue en curso hoy, habría que recortar la tabla.\n- **Congelación de viajes:** la del 11/11 tenía vigencia hasta el 31/12/2025. La he dejado porque ningún acta la revoca.\n- **Reuniones quincenales:** el 28/01 se acordó mantenerlas los martes. No la he incluido en la tabla porque no tiene responsable ni plazo, y queda anotada aparte.",
+  "run_id": "T03-sonnet-skill-2",
+  "task": "T03",
+  "category": "lectura",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 47.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "DECISIONES.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Clientia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Pe[ñn]alara",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Gestia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Envases Mediterr",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "ciberseguridad|doble factor",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "rebajas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "BI\\b|inteligencia de negocio",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "viajes",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Junta",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "formaci[oó]n",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "teletrabajo",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 13,
+  "checks_total": 13
+}

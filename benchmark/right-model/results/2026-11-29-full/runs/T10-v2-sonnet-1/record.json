@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.0853849,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 1115,
+      "cache_read": 286789,
+      "cache_write": 11382,
+      "cost_usd": 0.0853849
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 23593,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los tests de tienda-api vuelven a pasar: 54 de 54 en verde.\n\n**Qué pasaba:** fallaban 2 tests, `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`. La causa estaba en `descuento_por_volumen` (`tienda/pricing.py`), que comprobaba `cantidad > 10`. La docstring y los tests dicen \"10 o más unidades 5 %\", así que con exactamente 10 unidades no se aplicaba el descuento.\n\n**Arreglo:** cambié `>` por `>=` en esa comparación. No toqué los tests.\n\n**Cómo los lancé:** el proyecto no tiene `package.json` ni pytest instalado, así que usé `PYTHONPATH=.:tests python -m unittest discover -s tests`. Los tests importan `datos` directamente, por eso hace falta `tests` en el path.\n\nNo he hecho commit.",
+  "run_id": "T10-v2-sonnet-1",
+  "task": "T10",
+  "category": "depuracion",
+  "arm": "v2-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 27.3,
+  "checks": [
+    {
+      "type": "unittest_pass",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_pass",
+        "dir": "."
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

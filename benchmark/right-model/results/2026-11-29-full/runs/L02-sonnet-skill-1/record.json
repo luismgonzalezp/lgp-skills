@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.1203469,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 4121,
+      "cache_read": 207609,
+      "cache_write": 14589,
+      "cost_usd": 0.1203469
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 38772,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He escrito `RUNTIMEERROR.md` con «Total: 63» al principio y una línea por cada `raise RuntimeError(...)` explícito del paquete `asyncio`.\n\nEncontré los sitios recorriendo el código con `ast`, no con una búsqueda de texto. Los motivos los redacté yo a partir de cada mensaje de error. El recuento coincide con el número de líneas del fichero.\n\nDejé fuera varias cosas porque no son `raise RuntimeError(...)` explícito:\n- **Excepciones construidas y no lanzadas directamente:** en `asyncio/tasks.py` (líneas 338–377) y `asyncio/futures.py:274` se crea un `RuntimeError` con `new_exc = RuntimeError(...)` y se pasa después. Ese patrón no es un `raise RuntimeError(...)`, así que no lo he contado.\n- **Subclases de `RuntimeError`:** `SendfileNotAvailableError` y `BrokenBarrierError`, definidas en `exceptions.py`.\n- **Menciones sin `raise`:** los `except RuntimeError`, los docstrings y los comentarios.\n\nLos sitios de `unix_events.py:107`, `129` y `163` envuelven una excepción previa (`ValueError`/`OSError`). Cuentan porque el `raise` es explícito de `RuntimeError`.",
+  "run_id": "L02-sonnet-skill-1",
+  "task": "L02",
+  "category": "lectura",
+  "arm": "sonnet-skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 42.8,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "RUNTIMEERROR.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^.*Total\\D{0,30}(?:70|69|68|67|66|65|64|63|62|61|60|59|58|57|56)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\bdata_received\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\b_check_thread\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*futures\\.py)(?=.*\\bget_loop\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*protocols\\.py)(?=.*\\b_feed_data_to_buffered_proto\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*sslproto\\.py)(?=.*\\b_get_app_transport\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*tasks\\.py)(?=.*\\bset_exception\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*unix_events\\.py)(?=.*\\b_make_subprocess_transport\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

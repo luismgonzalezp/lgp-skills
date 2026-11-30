@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.09296070000000001,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 1066,
+      "cache_read": 282527,
+      "cache_write": 13505,
+      "cost_usd": 0.09296070000000001
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 20072,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Arreglado: los 54 tests pasan ahora.\n\n**Causa:** en `tienda/pricing.py`, `descuento_por_volumen` comprobaba `cantidad > 10` cuando el tramo es \"10 o más unidades\" (así lo dicen el docstring y los tests). Con exactamente 10 unidades no se aplicaba el 5 % de descuento. Fallaban dos tests: `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`.\n\n**Cambio:** `>` pasa a `>=`, es decir `if cantidad >= 10:`.\n\nNo hay pytest instalado, así que los lancé con unittest: `PYTHONPATH=.:tests python -m unittest discover -s tests -p \"test_*.py\"`. Como el directorio no es un repo git, no pude ver cuál fue el último cambio. La conclusión sale del código y los tests, no del historial.",
+  "run_id": "T10-v3-sonnet-2",
+  "task": "T10",
+  "category": "depuracion",
+  "arm": "v3-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 23.0,
+  "checks": [
+    {
+      "type": "unittest_pass",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_pass",
+        "dir": "."
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

@@ -1,0 +1,103 @@
+{
+  "cost_usd": 0.22101310000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 22,
+      "output": 7869,
+      "cache_read": 517391,
+      "cache_write": 22635,
+      "cost_usd": 0.22101310000000002
+    }
+  },
+  "num_turns": 21,
+  "duration_ms": 62843,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los cupones están hechos: `calcular_totales` y `crear_pedido` ya los aplican y los 16 tests nuevos pasan. La suite completa tiene 2 fallos que ya existían (detalle más abajo).\n\nAl final de uno de los comandos lancé un `git stash` que no debía. Se llevó tu modificación sin commitear de `.gitignore`. La restauré con `git stash pop`: el `.gitignore` vuelve a estar modificado como antes y no queda ningún stash.\n\n**Qué hay**\n- **`tienda/cupones.py`** (nuevo):\n  - `Cupon` tiene código, porcentaje de 0 a 100 y fecha de caducidad. El código se normaliza a mayúsculas sin espacios, y un código vacío o un porcentaje fuera de rango lanzan `ValueError`.\n  - `esta_vigente(cupon, hoy=None)` da el cupón por válido hasta el día de caducidad inclusive.\n  - `aplicar_cupon(base, cupon, hoy=None)` usa `apply_discount`, así que redondea igual que el resto. Si el cupón ha caducado lanza `CuponCaducado`, que es un `ValueError`.\n- **`tienda/orders.py`**:\n  - `calcular_totales(lineas, cliente, cupon=None, hoy=None)` aplica el cupón sobre la base, tras el descuento por volumen y el de fidelidad, y antes del IVA y del envío.\n  - `crear_pedido` acepta también `cupon` y `hoy`.\n  - `totales` incluye una clave nueva, `descuento_cupon`, que vale `0.00` si no hay cupón.\n- **`tests/test_cupones.py`** (nuevo): cubre validación, vigencia (incluido el día exacto de caducidad), redondeo, el orden respecto al IVA, la combinación con fidelidad y el rechazo de un cupón caducado.\n\n**Decisión de diseño**\nEl envío se calcula sobre la base ya rebajada, como pasaba con el descuento de fidelidad. Por eso un cupón puede hacer que un pedido deje de tener envío gratis. Un pedido de 60 € con un cupón del 20 % queda en 48 € y paga 4,95 € de envío; lo he dejado cubierto en un test. Si prefieres que el envío se evalúe antes del cupón, es un cambio de una línea.\n\n**Fallos que ya existían**\n`test_orders.test_pedido_de_diez_unidades_aplica_descuento_por_volumen` y `test_pricing.test_diez_unidades_ya_tienen_descuento` fallan porque `descuento_por_volumen` usa `cantidad > 10` y su docstring y los tests esperan \"10 o más\". No lo he tocado porque queda fuera de lo que pedías.",
+  "run_id": "T08-sonnet-1",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 65.7,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 70, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

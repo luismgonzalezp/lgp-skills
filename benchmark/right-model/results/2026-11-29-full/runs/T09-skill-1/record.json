@@ -1,0 +1,105 @@
+{
+  "cost_usd": 0.32998420000000006,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 14,
+      "output": 5087,
+      "cache_read": 314941,
+      "cache_write": 20650,
+      "cost_usd": 0.32998420000000006
+    }
+  },
+  "num_turns": 7,
+  "duration_ms": 55073,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He escrito `README.md` en la raíz del proyecto. Tiene las cinco secciones que pediste: qué es, instalación, uso de la CLI (con una tabla de las 5 órdenes), cómo lanzar los tests, estructura de módulos y configuración (`TIENDA_DB` y `TIENDA_DEBUG`). He añadido también un ejemplo de uso como biblioteca y un resumen de las reglas de negocio (IVA, descuentos, envío y estados de pedido).\n\nLo que conviene saber:\n\n- **Instalación:** el proyecto no tiene `pyproject.toml` ni `setup.py`, así que el README dice que se clona y se trabaja desde la raíz. Solo usa la biblioteca estándar de Python.\n- **Comando de tests:** el correcto es `python -m unittest discover -s tests`. La carpeta `tests/` no es un paquete y los tests hacen `from datos import ...`, así que lanzarlos de otra forma da error. Tampoco está instalado `pytest`.\n- **Resultado de los tests:** de 54 tests, **2 fallan**. El fallo viene de `descuento_por_volumen` en `tienda/pricing.py`: el comentario de la función dice «10 o más unidades 5 %», pero el código usa `cantidad > 10`. En el README he puesto la regla tal como la describen el comentario y los tests (5 % desde 10 unidades).\n\nHe visto otros tres problemas en el código que no forman parte del README:\n\n- **Inyección SQL:** `repository.buscar_productos_por_nombre` mete el texto del usuario directamente en la consulta. Esa función es la que usa `python -m tienda buscar`.\n- **IVA de las facturas:** `invoices.generar_factura` calcula el IVA con `1.12` en lugar del 21 % de `IVA_GENERAL`.\n- **Cálculo con `float`:** `shipping.iva_del_envio` usa `float` en vez de `Decimal`, así que puede haber errores de redondeo.\n\n¿Quieres que corrija alguno de estos?",
+  "run_id": "T09-skill-1",
+  "task": "T09",
+  "category": "implementacion",
+  "arm": "skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 58.3,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "README.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m tienda|tienda\\s+(listar|buscar|precio|envio)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "pricing",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "repository",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "TIENDA_DB",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "README.md",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    }
+  ],
+  "checks_passed": 6,
+  "checks_total": 7
+}

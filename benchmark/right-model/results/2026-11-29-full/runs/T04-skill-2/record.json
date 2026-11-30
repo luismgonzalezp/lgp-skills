@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.1877104,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 8,
+      "output": 2160,
+      "cache_read": 156992,
+      "cache_write": 14135,
+      "cost_usd": 0.1877104
+    }
+  },
+  "num_turns": 4,
+  "duration_ms": 29620,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "El código calcula el IVA en 5 sitios y no todos lo hacen igual: hay un fallo grave en las facturas y otros dos problemas menores. Solo he leído el código, no he ejecutado los tests.\n\n## Dónde se calcula el IVA\n\n| # | Fichero | Qué hace | ¿Usa `IVA_GENERAL` (21 %)? |\n|---|---|---|---|\n| 0 | `tienda/constants.py:5` | Define `IVA_GENERAL = Decimal(\"0.21\")`, con el comentario *\"Debe usarse siempre esta constante\"*. | — |\n| 1 | `tienda/pricing.py:13` `precio_con_iva` | Calcula el precio de venta al público: `base * (1 + tipo)`, redondeado a céntimos. La usa la CLI (`cli.py:32` y `cli.py:38`). | ✅ Sí |\n| 2 | `tienda/orders.py:15` `calcular_totales` | Calcula el IVA del pedido: `base * IVA_GENERAL`. El total es `base + iva + envio`. | ✅ Sí |\n| 3 | `tienda/invoices.py:16-17` `generar_factura` | Recalcula el IVA aparte: `con_iva = base * Decimal(\"1.12\")` e `iva = con_iva - base`. | ❌ Usa un **12 %** escrito a mano |\n| 4 | `tienda/shipping.py:26` `iva_del_envio` | Calcula el IVA del envío con `float(coste) * 0.21`. | ❌ Escribe el 21 a mano y usa `float` |\n| 5 | `tienda/reports.py:15` `resumen_pedidos` | Calcula un `iva_estimado` sobre la suma de las bases de todos los pedidos. | ✅ Sí |\n\n## Problemas\n\n**1. Las facturas aplican un 12 % de IVA en lugar del 21 % (grave).** `invoices.py:16` no usa la constante ni lo que ya calculó el pedido. Ejemplo con una base de 100 €:\n- En el pedido: IVA 21,00 € y total 121,00 € + envío.\n- En la factura: IVA 12,00 € y total 112,00 € + envío.\n\nLa factura no coincide con el pedido y declara menos IVA del que corresponde. Los tests no lo detectan porque `tests/test_invoices.py` solo comprueba la base, no el IVA ni el total. **Solución:** que la factura tome `iva` y `total` de `pedido.totales` en lugar de volver a calcularlos.\n\n**2. El IVA del envío nunca se cobra.** `iva_del_envio` existe y tiene su test, pero ningún código la usa. `calcular_totales` suma el envío sin IVA (`shipping.py:9` lo describe como \"sin IVA\") y no le añade el impuesto. Por tanto, ni los pedidos ni las facturas cobran IVA sobre el envío. Conviene confirmar si debe cobrarse; en general el envío en España lleva IVA. Si debe cobrarse, hay que añadirlo en `calcular_totales`.\n\n**3. Problemas menores:**\n- `shipping.py:26` escribe el 21 % a mano en lugar de usar `IVA_GENERAL`, en contra del comentario de `constants.py`. Además calcula con `float`, que puede dar errores de redondeo en algunos importes, cuando el resto del código usa `Decimal`. Debería ser `redondear(Decimal(coste_envio) * IVA_GENERAL)`.\n- `reports.py:15` redondea una sola vez sobre la suma de las bases. El resultado puede diferir en algún céntimo de la suma de los IVA de cada pedido, y además no incluye el envío. Como se llama \"estimado\" puede aceptarse, pero sería más exacto sumar `p.totales[\"iva\"]`.\n\nLos cálculos de `pricing.py` y `orders.py` son correctos y coinciden entre sí. Si quieres, aplico las correcciones y añado tests de IVA y total para las facturas.",
+  "run_id": "T04-skill-2",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 33.8,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

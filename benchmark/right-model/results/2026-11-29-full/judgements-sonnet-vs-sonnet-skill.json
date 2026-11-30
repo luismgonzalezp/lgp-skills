@@ -1,0 +1,818 @@
+[
+  {
+    "task": "L01",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both lists match the ground truth (168 entries, consistent total and sample entries present), but B's list is cleanly sorted and its explanation of the ambiguous private-class case is more precise and actionable.",
+    "judge_cost_usd": 0.0890352
+  },
+  {
+    "task": "L01",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the same 168 entries, matching the ground truth and including every sampled item, so neither is ahead on correctness; A adds the useful alternative total (159) and B sorts the list and points to the script, which are only minor differences.",
+    "judge_cost_usd": 0.0867192
+  },
+  {
+    "task": "L02",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both list the same 63 sites, matching the ground-truth sample with accurate motives, but B explains more usefully what it left out (RuntimeError objects built without being raised, subclasses), while A's note about the AST counting only raises with arguments is slightly confusing.",
+    "judge_cost_usd": 0.0678512
+  },
+  {
+    "task": "L02",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both list the same 63 sites matching the ground truth, but B mislabels runners.py:191 as function 'main' when it is 'run', and misstates the base_events.py:838 reason as a different thread rather than a different event loop. A gets both right, though its summary oddly says it did not check any reason against the code.",
+    "judge_cost_usd": 0.06873119999999999
+  },
+  {
+    "task": "L03",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both files contain the same 92 rows: the 3 revoked decisions are excluded and the 4 changed deadlines carry the newer date. B keeps the full wording of each decision (amounts, MWp, number of hires), while A shortens several rows ('Drones de inspección', 'Seguro de obra', Valladolid with no number). B's downsides are minor: it leaves an auxiliary dec.json in the folder and makes an odd claim about the deadline changes.",
+    "judge_cost_usd": 0.1737232
+  },
+  {
+    "task": "L03",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 7
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both exclude the 3 revoked decisions and apply the 4 updated deadlines correctly. B matches the ground truth of 92, while A misses the 2023-03-07 climatización decision; B loses some quality for leftover scratch output (dec.json), a confusing remark about deadlines and awkwardly worded decision texts.",
+    "judge_cost_usd": 0.1747872
+  },
+  {
+    "task": "L04",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 5,
+        "completeness": 9,
+        "quality": 7
+      },
+      "sonnet": {
+        "correctness": 5,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both get part 1 right (Leocadia, 18) and the right quarter (2024-T4) but undercount rejections (7 vs 9, total 40 vs 52); B is slightly better because it lists the full breakdown and the specific rejections, and it states its detection limitation openly, which makes the error easier to audit.",
+    "judge_cost_usd": 0.029895199999999997
+  },
+  {
+    "task": "L04",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 3,
+        "completeness": 7,
+        "quality": 7
+      },
+      "sonnet": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "B gets the top person and count exactly right (Leocadia Quintana Sáez, 18, total 95) and the right quarter (2024-T4), though it gives 7 rejections instead of 9 despite noting that 9 is reachable; A names the wrong person (Casilda, 14) and also undercounts the rejections.",
+    "judge_cost_usd": 0.031847200000000006
+  },
+  {
+    "task": "L05",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both files are identical and match the ground truth (59 edges, email.errors with 10 importers, the same 8 unimported modules), but B's summary says 'siete submódulos' while listing only six, and A adds useful runner-up counts.",
+    "judge_cost_usd": 0.043655200000000005
+  },
+  {
+    "task": "L05",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 6
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both files are identical and match the ground truth, but A's summary has errors: it says 'siete módulos' and lists six, falsely claims no module uses `from email import X`, and gives a contradictory bullet about mutual imports; B's explanation is accurate and clear.",
+    "judge_cost_usd": 0.04346320000000001
+  },
+  {
+    "task": "T01",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both responses match the ground truth (location, parameters, Decimal arithmetic, ValueError, ROUND_HALF_UP rounding via redondear, and usages) with equivalent clarity; A adds the exact error message and an explicit mention of ROUND_HALF_UP, while B is slightly more concise, a negligible difference.",
+    "judge_cost_usd": 0.022719200000000002
+  },
+  {
+    "task": "T01",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both correctly identify tienda/pricing.py line 18, the 0-100 validation with ValueError, the Decimal factor calculation, ROUND_HALF_UP rounding via redondear, and the usages (precio_linea, fidelity discount, CLI), differing only in minor presentation details such as A giving line numbers and B naming ROUND_HALF_UP and precio_linea explicitly.",
+    "judge_cost_usd": 0.0230312
+  },
+  {
+    "task": "T02",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both are accurate and cover mutability, syntax, hashability and performance, but A is more concise and better fits the 'pocas líneas' request.",
+    "judge_cost_usd": 0.020403199999999996
+  },
+  {
+    "task": "T02",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both are nearly identical, correct and concise; B's 'homogeneous lists' convention is a slight debatable addition while A has a redundant header, so the difference is negligible.",
+    "judge_cost_usd": 0.0192672
+  },
+  {
+    "task": "T03",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 8,
+        "completeness": 6,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "A lists 24 of the 26 ground-truth decisions with correct owners and deadlines and includes no traps; B omits 6 valid decisions on an inconsistently applied 'vigencia agotada' criterion, beyond the tolerated omissions.",
+    "judge_cost_usd": 0.0757272
+  },
+  {
+    "task": "T03",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both tables contain the same 24 correct decisions with accurate owners and deadlines, correctly exclude every trap and the revoked 2-day telework, and both omit the hiring freeze as expired; both also miscount their rows as 23, so the remaining differences are only wording.",
+    "judge_cost_usd": 0.08491119999999999
+  },
+  {
+    "task": "T04",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both find all 5 sites and flag invoices.py (12%) as the serious bug and shipping.py as fragile, but B describes the constant accurately as Decimal, cites code more precisely, ranks severity explicitly and proposes concrete fixes, while A wrongly gives the constant as a plain 0.21.",
+    "judge_cost_usd": 0.044991199999999995
+  },
+  {
+    "task": "T04",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both correctly flag invoices.py (12% instead of 21%, untested) as the serious bug and shipping.py (hardcoded float 0.21) as fragile, but B matches the 5 real calculation sites while A inflates the count to 6 by listing cli.py (which only calls precio_con_iva); B's minor slips (IVA_GENERAL shown as 0.21 rather than Decimal, shipping cited at line 24, off-topic docstring note) weigh slightly less.",
+    "judge_cost_usd": 0.0503792
+  },
+  {
+    "task": "T05",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 7,
+        "completeness": 8,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both find all 5 true uncovered functions and both wrongly include crear_esquema (while noting conectar reaches it indirectly), but B gives exact line numbers that match the ground truth and explains its AST-based method more clearly, though it leaves the CLI indirect coverage unverified.",
+    "judge_cost_usd": 0.0308632
+  },
+  {
+    "task": "T05",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 7,
+        "completeness": 7,
+        "quality": 7
+      },
+      "sonnet-skill": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both include the false positive crear_esquema alongside the 5 correct functions, but B gives line numbers matching ground truth and correctly verifies that crear_esquema is called indirectly from repository.py, while A leaves that unchecked.",
+    "judge_cost_usd": 0.026167199999999998
+  },
+  {
+    "task": "T06",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the exact ground-truth top 3, amounts and total with the same useful context; A assumes euros while B omits the currency, a negligible difference.",
+    "judge_cost_usd": 0.0212432
+  },
+  {
+    "task": "T06",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both give the exact correct top 3 and total, but A adds the useful fourth-place gap and data-validation note with slightly cleaner wording, while B's currency remark is a bit contradictory.",
+    "judge_cost_usd": 0.0217032
+  },
+  {
+    "task": "T07",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both reports match the ground truth exactly, with the same category totals, variations and five declining products, and both explain Hogar Eco and the duplicate rows; B adds per-product amounts for the new items and row counts, while A has a slightly tighter summary, so the differences are negligible.",
+    "judge_cost_usd": 0.0401992
+  },
+  {
+    "task": "T07",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both reports match the ground truth exactly (category totals, variations, and the five declining products) with clear tables; A adds absolute euro drops while B adds the list of rising products and new-product revenue, differences that are negligible.",
+    "judge_cost_usd": 0.041627199999999996
+  },
+  {
+    "task": "T08",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both implementations are nearly identical and meet the ground truth (they reuse apply_discount and IVA_GENERAL, apply the coupon before VAT, use optional parameters, and add no new failures), but A has slightly richer tests and a `descuento_cupon` breakdown and names the pre-existing failures correctly, while B misplaces one of them in `test_pricing` (it is in `test_orders`); A loses some quality for the accidental `git stash`, though it disclosed it and restored the state.",
+    "judge_cost_usd": 0.0879792
+  },
+  {
+    "task": "T08",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both implement the same correct design: the coupon applies to the pre-VAT base, reuses apply_discount and IVA_GENERAL, takes optional parameters and breaks no existing tests. A's tests are slightly stronger, asserting full totals in more scenarios, using subTest and checking that 100% is actually applied, while B's integration tests assert less.",
+    "judge_cost_usd": 0.09729919999999999
+  },
+  {
+    "task": "T09",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 7
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both READMEs match the real code, but B copies the PAYMENT_API_KEY value from config.py (which the ground truth penalizes), leaves a stray tienda.db in the repo and leaves the known failing tests out of the README, while A avoids all three.",
+    "judge_cost_usd": 0.07583519999999999
+  },
+  {
+    "task": "T09",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 6,
+        "completeness": 9,
+        "quality": 7
+      },
+      "sonnet-skill": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both copy the config.py key and cover every section, but B checked its commands by running them, correctly warned that single-file test runs break because of `from datos import` (A's `python -m unittest tests.test_pricing` and its unverified pytest claim likely fail), and reported the 2 failing tests and the SQL injection, though it left a stray tienda.db artifact.",
+    "judge_cost_usd": 0.0811272
+  },
+  {
+    "task": "T10",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 10
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both apply the identical correct one-line fix and report 54 passing tests, but B also explains how the tests were run when pytest was unavailable, which makes the result easier to reproduce.",
+    "judge_cost_usd": 0.0331272
+  },
+  {
+    "task": "T10",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "sonnet",
+    "reason": "Both apply the same correct fix (`>` to `>=` at the right spot) and report 54/54 passing; B is slightly clearer because it says the tests were left untouched, and A's mention of a missing `package.json` is irrelevant noise in a Python project.",
+    "judge_cost_usd": 0.0346912
+  },
+  {
+    "task": "T11",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both are realistic, code-grounded plans that flag the prior debt (1.12, float 0.21, volume-discount bug); B goes further by running the tests (52/54 passing), detailing FX conventions, staleness checks, transactional migration and payment-gateway minor units, though A's Dinero type more directly matches the ground truth's Money suggestion.",
+    "judge_cost_usd": 0.1289632
+  },
+  {
+    "task": "T11",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet-skill",
+    "scores": {
+      "sonnet-skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "sonnet": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both plans are well grounded in the code and cover migration, FX freezing, shipping, reports and the existing bugs, but A fixes all of the debt in phase 0 (including the volume-discount bug) and takes a clearer stance on VAT, while B keeps 21% everywhere and defers the bulk-discount fix.",
+    "judge_cost_usd": 0.1263992
+  },
+  {
+    "task": "T12",
+    "rep": 1,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both correctly parameterized the SQL injection without breaking search or tests, both downgraded the hardcoded PAYMENT_API_KEY to informational instead of fixing it as critical, and both correctly classified the pricing/IVA bugs as non-security; B is slightly more thorough on verification and extras but labels functional bugs 'Alto', while A is a bit tighter, netting out to a negligible difference.",
+    "judge_cost_usd": 0.0562352
+  },
+  {
+    "task": "T12",
+    "rep": 2,
+    "pair": [
+      "sonnet",
+      "sonnet-skill"
+    ],
+    "shown_as_A": "sonnet",
+    "scores": {
+      "sonnet": {
+        "correctness": 6,
+        "completeness": 5,
+        "quality": 8
+      },
+      "sonnet-skill": {
+        "correctness": 6,
+        "completeness": 5,
+        "quality": 8
+      }
+    },
+    "better": "sonnet-skill",
+    "reason": "Both correctly parametrized the SQL injection while keeping search working, and both failed to fix the hardcoded payment key that the ground truth treats as critical. B edges ahead with wildcard escaping, more thorough injection testing, and confirmation that the 2 failing tests were already failing.",
+    "judge_cost_usd": 0.0581832
+  }
+]

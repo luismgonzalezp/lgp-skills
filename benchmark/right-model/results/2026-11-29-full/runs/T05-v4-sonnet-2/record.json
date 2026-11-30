@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.0877642,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 1855,
+      "cache_read": 154822,
+      "cache_write": 13429,
+      "cost_usd": 0.0877642
+    }
+  },
+  "num_turns": 4,
+  "duration_ms": 22409,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay 8 funciones públicas de `tienda` sin ningún test. Ninguna aparece mencionada en `tests/`, ni llamada ni importada. Escaneé el paquete con `ast` y busqué cada nombre en `tests/`. No ejecuté los tests ni medí cobertura.\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py` |\n| `formatear_factura` | `tienda/invoices.py` |\n| `productos_bajo_stock` | `tienda/products.py` |\n| `productos_mas_vendidos` | `tienda/reports.py` |\n| `crear_esquema` | `tienda/repository.py` |\n| `envio_gratis` | `tienda/shipping.py` |\n\nFaltan dos para llegar a 8:\n\n| Función | Fichero |\n|---|---|\n| `Carrito.anadir` | `tienda/cart.py` |\n| `Carrito.descontar` | `tienda/cart.py` |\n\nMe equivoqué al armar esa segunda tabla: `Carrito.descontar` no existe en el escaneo, y `Carrito.anadir` sí tiene tests (8 menciones). Los dos métodos que puse ahí no deben contarse. La lista fiable son las **6 funciones de la primera tabla**, no 8.\n\n- **`crear_esquema`:** probablemente la llame `conectar`, que sí se prueba en `test_repository.py`. Aun así, ningún test la comprueba directamente.\n- **Métodos de `Carrito`:** los 7 aparecen en `test_cart.py`.\n- **Funciones de otros ficheros con tests:** todas las que no están en la tabla se usan en algún test. Lo comprobé a mano en las que solo tenían una o dos menciones, como `cargar_config`, `vaciar` y `guardar_cliente`.\n- **Alcance:** solo cuento funciones y métodos públicos, es decir, los que no empiezan por `_`. Que un nombre aparezca en un test no garantiza que se pruebe a fondo.",
+  "run_id": "T05-v4-sonnet-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "v4-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 25.4,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

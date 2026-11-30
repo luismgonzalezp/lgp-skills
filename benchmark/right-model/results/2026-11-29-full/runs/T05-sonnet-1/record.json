@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.0752132,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1420,
+      "cache_read": 194572,
+      "cache_write": 10384,
+      "cost_usd": 0.0752132
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 32053,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Ninguna de estas funciones públicas de `tienda` se nombra en ningún test (busqué cada nombre en `tests/`):\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py` |\n| `formatear_factura` | `tienda/invoices.py` |\n| `productos_bajo_stock` | `tienda/products.py` |\n| `productos_mas_vendidos` | `tienda/reports.py` |\n| `envio_gratis` | `tienda/shipping.py` |\n| `crear_esquema` | `tienda/repository.py` |\n\nDos de ellas se ejecutan de forma indirecta, aunque ningún test las menciona:\n- `crear_esquema` la llama `conectar`, que sí tiene test.\n- `envio_gratis` la usa la rama de envío de `cli.main`. Esa rama no tiene test: el único test del CLI es `test_cli_precio`, que usa el subcomando `precio`.\n\nSolo comprobé que el nombre aparezca en los tests. No medí cobertura, así que una función con test podría tener ramas sin probar.\n\nTodas son funciones de módulo. Los métodos de `Carrito` sí tienen test.",
+  "run_id": "T05-sonnet-1",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 37.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

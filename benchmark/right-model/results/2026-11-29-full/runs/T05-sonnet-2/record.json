@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.091517,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 2438,
+      "cache_read": 238810,
+      "cache_write": 10808,
+      "cost_usd": 0.091517
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 43936,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Seis funciones públicas de `tienda` no tienen ningún test. Comprobé cada nombre buscándolo en `tests/`, y estas seis no aparecen en ningún test:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py` |\n| `formatear_factura` | `tienda/invoices.py` |\n| `productos_bajo_stock` | `tienda/products.py` |\n| `productos_mas_vendidos` | `tienda/reports.py` |\n| `crear_esquema` | `tienda/repository.py` |\n| `envio_gratis` | `tienda/shipping.py` |\n\n- **Qué cuenta como pública:** no hay `__all__` y no encontré ningún proyecto llamado \"tienda-api\", así que tomé el paquete `tienda/`. Cuento como pública toda función o método sin guion bajo inicial, incluidos los de `Carrito`.\n- **`crear_esquema`:** ningún test la llama directamente. `test_repository.py` usa `conectar(\":memory:\")`, pero no `crear_esquema`. Si `conectar` ya la invoca por dentro, quedaría cubierta de forma indirecta. No lo comprobé.\n- **Otras con una sola referencia:** `vaciar`, `lineas`, `num_articulos`, `cargar_config`, `conectar`, `listar_productos`, `buscar_productos_por_nombre`, `guardar_cliente` y `main` (esta última a través de `cli.main`) sí se ejecutan en algún test. Me baso en que el nombre aparece en la llamada. No he medido cobertura de ramas ni ejecutado la suite.",
+  "run_id": "T05-sonnet-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 47.3,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

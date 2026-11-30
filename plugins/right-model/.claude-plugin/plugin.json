@@ -1,0 +1,13 @@
+{
+  "name": "right-model",
+  "version": "1.0.0",
+  "description": "Runs Claude like a team: Sonnet does the work, an Opus director is consulted at five judgment points, Haiku workers take mechanical bulk work. About a third cheaper than Opus alone in a public benchmark, with quality between Sonnet and Opus.",
+  "author": {
+    "name": "Luis González Peralta",
+    "url": "https://luisgonzalezperalta.com/"
+  },
+  "homepage": "https://github.com/luismgonzalezp/lgp-skills",
+  "repository": "https://github.com/luismgonzalezp/lgp-skills",
+  "license": "MIT",
+  "keywords": ["cost", "tokens", "models", "delegation", "subagents", "haiku", "sonnet", "opus"]
+}

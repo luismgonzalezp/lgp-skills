@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.22384959999999998,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 3971,
+      "cache_read": 202468,
+      "cache_write": 12987,
+      "cost_usd": 0.22384959999999998
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 43360,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `RUNTIMEERROR.md` con **63 sitios**: una línea «Total: 63» al principio y después una línea por sitio en el formato `fichero:línea — función — motivo`.\n\nPara sacar la lista analicé el código de todos los `.py` de `asyncio/` y me quedé solo con los `raise RuntimeError(...)` explícitos. Así salen bien la línea y la función aunque el mensaje ocupe varias líneas, y quedan fuera los `raise` a secas y las demás excepciones. Un grep de texto da los mismos 63.\n\n- **Dónde se concentran:** casi la mitad están en dos ficheros, `base_events.py` (16) y `selector_events.py` (8).\n- **Línea de cabecera:** la «función» de cada sitio es la `def` donde está el `raise`. En los métodos no aparece la clase; por ejemplo, `close` sale en tres ficheros distintos.\n- **Un caso especial:** `asyncio/unix_events.py:107` convierte un `ValueError`/`OSError` en `RuntimeError(str(exc))`. Lo he contado porque es un `raise RuntimeError(...)` explícito, aunque en el fondo traduce otra excepción. Si prefieres no contarlo, el total pasa a 62.",
+  "run_id": "L02-skill-1",
+  "task": "L02",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 47.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "RUNTIMEERROR.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^.*Total\\D{0,30}(?:70|69|68|67|66|65|64|63|62|61|60|59|58|57|56)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\bdata_received\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\b_check_thread\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*futures\\.py)(?=.*\\bget_loop\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*protocols\\.py)(?=.*\\b_feed_data_to_buffered_proto\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*sslproto\\.py)(?=.*\\b_get_app_transport\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*tasks\\.py)(?=.*\\bset_exception\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*unix_events\\.py)(?=.*\\b_make_subprocess_transport\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

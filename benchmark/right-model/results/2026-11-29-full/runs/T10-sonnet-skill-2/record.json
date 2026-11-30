@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.0740905,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 1072,
+      "cache_read": 200705,
+      "cache_write": 10820,
+      "cost_usd": 0.0740905
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 20457,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los tests ya pasan: 54 de 54. Fallaban dos.\n\n**Causa:** en `tienda/pricing.py`, la función `descuento_por_volumen` usaba `cantidad > 10`. Su docstring y los tests dicen que el tramo del 5 % empieza en 10 unidades. Con exactamente 10 unidades no se aplicaba descuento. Los dos tests que fallaban eran `test_diez_unidades_ya_tienen_descuento` (en `test_pricing`) y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen` (en `test_orders`).\n\n**Arreglo:** cambié `>` por `>=` en esa comparación.\n\nNo he hecho commit. No encontré un `package.json` ni `pytest` en el proyecto, así que lancé los tests con `python -m unittest discover -s tests`.",
+  "run_id": "T10-sonnet-skill-2",
+  "task": "T10",
+  "category": "depuracion",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 23.8,
+  "checks": [
+    {
+      "type": "unittest_pass",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_pass",
+        "dir": "."
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

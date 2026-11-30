@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.20603539999999998,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2466,
+      "cache_read": 204337,
+      "cache_write": 14476,
+      "cost_usd": 0.20603539999999998
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 32251,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "No, no lo calculan todos igual. Hay **6 sitios** que calculan el IVA y **2 de ellos están mal**. El más grave está en las facturas, que usan un 12 % en vez del 21 %.\n\n## Dónde se calcula el IVA\n\n| # | Fichero | Qué hace | Tipo | ¿Coherente? |\n|---|---|---|---|---|\n| 1 | `tienda/constants.py:5` | Define `IVA_GENERAL = Decimal(\"0.21\")`. El comentario dice que *\"debe usarse siempre esta constante\"*. | 21 % | Es la referencia |\n| 2 | `tienda/pricing.py:13` | `precio_con_iva(precio_base, tipo=IVA_GENERAL)`: devuelve el precio con IVA (`base * (1+tipo)`), con `Decimal` y redondeo a céntimos. | 21 % | ✅ |\n| 3 | `tienda/cli.py:32` y `:38` | Las órdenes `listar` y `precio` muestran precios con IVA llamando a `precio_con_iva`. | 21 % | ✅ |\n| 4 | `tienda/orders.py:15` | `calcular_totales`: `iva = redondear(base * IVA_GENERAL)` y `total = base + iva + envio`. | 21 % | ✅ en el tipo, pero ver el problema 3 |\n| 5 | `tienda/reports.py:15` | `resumen_pedidos`: `iva_estimado = redondear(base_agregada * IVA_GENERAL)`. | 21 % | ⚠️ ver el problema 4 |\n| 6 | `tienda/invoices.py:16-17` | `generar_factura`: `con_iva = redondear(base * Decimal(\"1.12\"))` e `iva = con_iva - base`. | **12 %** | ❌ |\n| 7 | `tienda/shipping.py:24-26` | `iva_del_envio`: `Decimal(str(float(coste) * 0.21))`, con el tipo escrito a mano y pasando por `float`. | 21 % | ⚠️ y no se usa en ningún sitio |\n\n## Problemas\n\n1. **Las facturas aplican un 12 % de IVA** (`invoices.py:16`). Tienen el tipo escrito a mano y equivocado. La factura de un pedido muestra un IVA y un total distintos de los de `pedido.totales`, que se calculan al 21 %. En el código de la factura sí se usa el envío de los totales del pedido, pero el IVA y el total se recalculan allí. En la práctica se emiten facturas con el IVA mal. El test `tests/test_invoices.py` solo compara la base, así que no lo detecta. **Arreglo:** que la factura use `t[\"iva\"]` y `t[\"total\"]` del pedido, o al menos `IVA_GENERAL`.\n\n2. **`shipping.iva_del_envio` no sigue la norma del proyecto.** Tiene el `0.21` escrito a mano en vez de usar `IVA_GENERAL` y pasa por `float`, así que puede haber errores de redondeo de coma flotante. El resto del código trabaja con `Decimal`. **Arreglo:** `redondear(Decimal(coste_envio) * IVA_GENERAL)`.\n\n3. **El envío nunca lleva IVA.** `calcular_envio` devuelve el coste *sin IVA* (lo dice su docstring), pero `orders.py:21` lo suma tal cual al total, y las facturas igual. `iva_del_envio` existe pero nadie la llama, salvo un test. En España el envío forma parte de la base imponible, así que el IVA de pedidos y facturas sale de menos cuando el envío es de pago. Conviene confirmarlo con quien lleve la parte fiscal, pero parece un fallo.\n\n4. **El IVA de los informes puede no cuadrar con los pedidos** (`reports.py:15`). Se recalcula sobre la suma de las bases en lugar de sumar el `iva` de cada pedido. Por redondeo puede diferir en algunos céntimos de la suma real, y además arrastra el problema 3. Como se llama \"estimado\" quizá sea intencionado, pero sería más correcto sumar `p.totales[\"iva\"]`.\n\nAparte, sin relación con el IVA: en `pricing.py` el docstring de `descuento_por_volumen` dice \"10 o más unidades 5 %\", pero el código usa `cantidad > 10`, así que con exactamente 10 unidades no hay descuento.\n\nNo he podido ejecutar los tests porque pytest no está instalado en este Python. En todo caso, ningún test comprueba el IVA de las facturas ni el IVA del envío dentro de los pedidos, así que pasarían igual. ¿Quieres que corrija los puntos 1 y 2 y añada tests que los cubran?",
+  "run_id": "T04-skill-1",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 36.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

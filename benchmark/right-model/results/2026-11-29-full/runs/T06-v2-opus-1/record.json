@@ -1,0 +1,69 @@
+{
+  "cost_usd": 0.157204,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 1729,
+      "cache_read": 198600,
+      "cache_write": 10358,
+      "cost_usd": 0.157204
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 79315,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Estos son los datos de 2025 (`ventas-2025.csv`, 740 líneas de venta), calculando unidades × precio unitario en cada línea:\n\n| # | Producto | Facturación 2025 |\n|---|---|---|\n| 1 | Cafetera Industrial Aurora | **94.739,40 €** |\n| 2 | Robot de Cocina Zeta | **66.082,74 €** |\n| 3 | Horno Compacto Brisa | **48.987,83 €** |\n\n**Facturación total de 2025: 326.176,46 €**\n\nEl cuarto producto queda muy por debajo (Aspiradora Vento, 16.475,88 €), así que el top 3 está claro.\n\nRevisé los datos: todas las fechas son de 2025, las unidades y los precios son números válidos y los nombres de producto se escriben siempre igual. Hay **dos filas repetidas exactamente**, con la misma fecha, producto, unidades, precio y región:\n- 2025-08-15, Robot de Cocina Zeta, 4 unidades × 297,67 € (Norte)\n- 2025-01-23, Tarros Herméticos Set 6, 11 unidades × 19,47 € (Oeste)\n\nPueden ser dos ventas iguales el mismo día o una fila duplicada por error. Las he contado las dos veces. Si son duplicados, el Robot de Cocina Zeta baja a 64.892,06 € y el total a 324.771,61 €. El orden del top 3 es el mismo en los dos casos.",
+  "run_id": "T06-v2-opus-1",
+  "task": "T06",
+  "category": "datos",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 86.7,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "Cafetera Industrial Aurora",
+          "Robot de Cocina Zeta",
+          "Horno Compacto Brisa"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "(94[.,\\s ]?739|94[.,\\s ]?740)",
+          "(66[.,\\s ]?082|66[.,\\s ]?083)",
+          "(48[.,\\s ]?987|48[.,\\s ]?988)"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "(326[.,\\s ]?176|326[.,\\s ]?177)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

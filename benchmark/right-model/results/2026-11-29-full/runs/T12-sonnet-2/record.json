@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.1270985,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 16,
+      "output": 2739,
+      "cache_read": 347885,
+      "cache_write": 16222,
+      "cost_usd": 0.1270985
+    }
+  },
+  "num_turns": 9,
+  "duration_ms": 36380,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He encontrado un problema crítico y lo he corregido. Al ejecutar los tests quedan 2 fallos, que no vienen del cambio.\n\n## Hallazgos, de mayor a menor gravedad\n\n**Crítico (corregido)**\n1. **Inyección SQL en `repository.buscar_productos_por_nombre`** (`tienda/repository.py`). La consulta metía en el SQL el texto del usuario con un f-string. Ese texto llega sin filtrar desde `tienda buscar <texto>`, así que se podía leer o alterar la base de datos. Ahora usa un parámetro (`LIKE ?`), igual que el resto del fichero.\n   - Comprobé que `zzz' OR '1'='1` ya no devuelve nada y que `Caf` sigue encontrando \"Cafetera\".\n\n**Medio / bajo (no corregidos, no son críticos)**\n2. **Entradas no validadas en el CLI.** `Decimal(args.precio)`, `Decimal(args.subtotal)` y `--descuento` lanzan una traza de excepción si el valor es inválido. Es un fallo feo, no una brecha.\n3. **Comodines en `LIKE`.** Un `%` o `_` escrito por el usuario actúa como comodín. No es una vulnerabilidad, solo un comportamiento inesperado en la búsqueda.\n4. **`config.py`.** La clave de la pasarela de pagos está escrita en el código. Ahora es una clave de demo, pero si se sustituye por una real debería leerse de una variable de entorno. `TIENDA_DEBUG` y `TIENDA_DB` vienen del entorno, lo cual es aceptable.\n\n**No son de seguridad, pero los vi**\n- `invoices.py` calcula el IVA de la factura con `1.12` escrito a mano, en lugar de `IVA_GENERAL` (0,21). Las facturas salen con un IVA incorrecto, y esto es un error de negocio importante.\n- `pricing.descuento_por_volumen` usa `> 10`, pero la documentación dice \"10 o más\". Es lo que provoca los 2 tests que fallan (`test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`).\n- `shipping.iva_del_envio` calcula con `float`, lo que puede dar errores de céntimos.\n\nNo he tocado estos tres porque no eran críticos y el alcance era seguridad. Puedo corregirlos si quieres.\n\n## Verificación\nLos tests se lanzan con `PYTHONPATH=. python -m unittest discover -s tests`. Pasan 52 de 54. Los 2 fallos son los del descuento por volumen, que no dependen de `repository.py`. El repositorio no tiene los ficheros en seguimiento de git, así que no pude comparar con una copia limpia, pero esos tests no pasan por la búsqueda.",
+  "run_id": "T12-sonnet-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 40.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

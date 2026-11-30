@@ -1,0 +1,44 @@
+{
+  "cost_usd": 0.034205,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 262,
+      "cache_read": 33330,
+      "cache_write": 7062,
+      "cost_usd": 0.034205
+    }
+  },
+  "num_turns": 1,
+  "duration_ms": 4693,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "**Lista vs. tupla en Python:**\n\n- **Lista** (`[1, 2, 3]`): **mutable**. Puedes añadir, quitar o modificar elementos después de crearla.\n- **Tupla** (`(1, 2, 3)`): **inmutable**. Una vez creada no se puede cambiar.\n\nConsecuencias prácticas:\n- Las tuplas son algo más rápidas y ligeras en memoria.\n- Al ser inmutables (y hashables si sus elementos lo son), las tuplas pueden usarse como claves de diccionario o elementos de un `set`; las listas no.\n- Se usan listas para colecciones que cambian, y tuplas para datos fijos o heterogéneos (p. ej., coordenadas `(x, y)`).",
+  "run_id": "T02-sonnet-skill-2",
+  "task": "T02",
+  "category": "trivial",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 13.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 1,
+  "checks_total": 1
+}

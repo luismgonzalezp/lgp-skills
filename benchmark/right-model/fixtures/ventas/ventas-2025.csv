@@ -1,0 +1,741 @@
+fecha,producto,categoria,unidades,precio_unitario,region
+2025-01-01,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Este
+2025-01-01,Vasos Vidrio Reciclado x6,Hogar Eco,9,17.00,Sur
+2025-01-01,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Oeste
+2025-01-02,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-01-03,Cesta Fibra Reciclada,Hogar Eco,4,22.66,Sur
+2025-01-03,Cojín Algodón Orgánico,Hogar Eco,5,19.57,Oeste
+2025-01-04,Horno Compacto Brisa,Electrodomésticos,3,204.97,Centro
+2025-01-04,Batidora Mini Pop,Electrodomésticos,6,41.10,Sur
+2025-01-05,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-01-05,Juego de Sábanas Lino,Textil,8,49.44,Centro
+2025-01-05,Tabla de Corte Bambú,Menaje,8,14.94,Oeste
+2025-01-06,Juego de Sábanas Lino,Textil,8,49.44,Norte
+2025-01-06,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Este
+2025-01-07,Toallas Algodón Pack 4,Textil,4,30.80,Norte
+2025-01-07,Horno Compacto Brisa,Electrodomésticos,3,204.97,Este
+2025-01-08,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-01-08,Vajilla Costa 24 piezas,Menaje,4,88.58,Norte
+2025-01-08,Juego de Sartenes Roble,Menaje,6,55.62,Norte
+2025-01-09,Organizador Cartón Eco,Hogar Eco,4,12.36,Norte
+2025-01-09,Juego de Sartenes Roble,Menaje,4,55.62,Norte
+2025-01-09,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-01-10,Toallas Algodón Pack 4,Textil,6,30.80,Sur
+2025-01-10,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-01-10,Batidora Mini Pop,Electrodomésticos,3,41.10,Sur
+2025-01-10,Edredón Nórdico Plus,Textil,2,97.85,Norte
+2025-01-11,Juego de Sábanas Lino,Textil,6,49.44,Centro
+2025-01-13,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-01-13,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Este
+2025-01-14,Horno Compacto Brisa,Electrodomésticos,4,204.97,Este
+2025-01-16,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Este
+2025-01-17,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Centro
+2025-01-19,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Oeste
+2025-01-19,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Este
+2025-01-19,Edredón Nórdico Plus,Textil,3,97.85,Sur
+2025-01-20,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Centro
+2025-01-21,Horno Compacto Brisa,Electrodomésticos,3,204.97,Centro
+2025-01-22,Tarros Hermeticos Set 6,Menaje,3,19.47,Oeste
+2025-01-22,Juego de Sartenes Roble,Menaje,4,55.62,Este
+2025-01-23,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Oeste
+2025-01-23,Tarros Hermeticos Set 6,Menaje,11,19.47,Oeste
+2025-01-23,Tarros Hermeticos Set 6,Menaje,11,19.47,Oeste
+2025-01-24,Horno Compacto Brisa,Electrodomésticos,4,204.97,Oeste
+2025-01-24,Cojín Algodón Orgánico,Hogar Eco,9,19.57,Norte
+2025-01-24,Batidora Mini Pop,Electrodomésticos,8,41.10,Norte
+2025-01-25,Vasos Vidrio Reciclado x6,Hogar Eco,3,17.00,Este
+2025-01-25,Cuchillos Chef Serie 5,Menaje,5,74.67,Sur
+2025-01-25,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-01-25,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Este
+2025-01-25,Toallas Algodón Pack 4,Textil,10,30.80,Sur
+2025-01-26,Batidora Mini Pop,Electrodomésticos,8,41.10,Oeste
+2025-01-27,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Sur
+2025-01-27,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-01-27,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Norte
+2025-01-28,Tabla de Corte Bambú,Menaje,12,14.94,Norte
+2025-01-30,Edredón Nórdico Plus,Textil,5,97.85,Norte
+2025-01-31,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-01-31,Cuchillos Chef Serie 5,Menaje,5,74.67,Este
+2025-01-31,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Centro
+2025-02-01,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Este
+2025-02-01,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Oeste
+2025-02-02,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-02-02,Juego de Sartenes Roble,Menaje,2,55.62,Oeste
+2025-02-03,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-02-03,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Sur
+2025-02-03,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Centro
+2025-02-06,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-02-06,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Este
+2025-02-06,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-02-07,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Oeste
+2025-02-08,Horno Compacto Brisa,Electrodomésticos,1,204.97,Sur
+2025-02-08,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Sur
+2025-02-09,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-02-10,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Oeste
+2025-02-10,Cuchillos Chef Serie 5,Menaje,8,74.67,Norte
+2025-02-10,Batidora Mini Pop,Electrodomésticos,6,41.10,Oeste
+2025-02-11,Edredón Nórdico Plus,Textil,3,97.85,Sur
+2025-02-12,Organizador Cartón Eco,Hogar Eco,13,12.36,Este
+2025-02-12,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Oeste
+2025-02-13,Cuchillos Chef Serie 5,Menaje,5,74.67,Norte
+2025-02-13,Horno Compacto Brisa,Electrodomésticos,4,204.97,Sur
+2025-02-14,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-02-14,Horno Compacto Brisa,Electrodomésticos,2,204.97,Este
+2025-02-15,Cuchillos Chef Serie 5,Menaje,5,74.67,Oeste
+2025-02-15,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-02-15,Aspiradora Vento,Electrodomésticos,5,132.87,Norte
+2025-02-15,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Sur
+2025-02-16,Cuchillos Chef Serie 5,Menaje,6,74.67,Sur
+2025-02-17,Cortina Opaca Bruma,Textil,6,36.05,Centro
+2025-02-18,Horno Compacto Brisa,Electrodomésticos,4,204.97,Norte
+2025-02-18,Aspiradora Vento,Electrodomésticos,2,132.87,Norte
+2025-02-20,Vasos Vidrio Reciclado x6,Hogar Eco,16,17.00,Este
+2025-02-21,Batidora Mini Pop,Electrodomésticos,7,41.10,Sur
+2025-02-21,Batidora Mini Pop,Electrodomésticos,7,41.10,Centro
+2025-02-21,Juego de Sartenes Roble,Menaje,5,55.62,Sur
+2025-02-21,Cuchillos Chef Serie 5,Menaje,4,74.67,Sur
+2025-02-22,Toallas Algodón Pack 4,Textil,9,30.80,Oeste
+2025-02-23,Batidora Mini Pop,Electrodomésticos,5,41.10,Norte
+2025-02-24,Cuchillos Chef Serie 5,Menaje,3,74.67,Centro
+2025-02-25,Tarros Hermeticos Set 6,Menaje,15,19.47,Oeste
+2025-02-26,Batidora Mini Pop,Electrodomésticos,8,41.10,Centro
+2025-02-26,Cortina Opaca Bruma,Textil,6,36.05,Oeste
+2025-02-26,Batidora Mini Pop,Electrodomésticos,8,41.10,Sur
+2025-02-27,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Centro
+2025-02-28,Organizador Cartón Eco,Hogar Eco,8,12.36,Este
+2025-02-28,Cortina Opaca Bruma,Textil,6,36.05,Norte
+2025-03-01,Batidora Mini Pop,Electrodomésticos,2,41.10,Sur
+2025-03-01,Horno Compacto Brisa,Electrodomésticos,4,204.97,Centro
+2025-03-02,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Oeste
+2025-03-02,Batidora Mini Pop,Electrodomésticos,7,41.10,Norte
+2025-03-02,Juego de Sartenes Roble,Menaje,7,55.62,Sur
+2025-03-02,Vasos Vidrio Reciclado x6,Hogar Eco,13,17.00,Centro
+2025-03-02,Tarros Hermeticos Set 6,Menaje,9,19.47,Sur
+2025-03-03,Vasos Vidrio Reciclado x6,Hogar Eco,5,17.00,Sur
+2025-03-03,Toallas Algodón Pack 4,Textil,6,30.80,Oeste
+2025-03-03,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Norte
+2025-03-03,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-03-03,Toallas Algodón Pack 4,Textil,9,30.80,Sur
+2025-03-03,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-03-04,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Norte
+2025-03-04,Cortina Opaca Bruma,Textil,4,36.05,Sur
+2025-03-05,Cuchillos Chef Serie 5,Menaje,5,74.67,Norte
+2025-03-05,Toallas Algodón Pack 4,Textil,4,30.80,Norte
+2025-03-06,Tarros Hermeticos Set 6,Menaje,6,19.47,Este
+2025-03-06,Batidora Mini Pop,Electrodomésticos,9,41.10,Oeste
+2025-03-06,Juego de Sartenes Roble,Menaje,8,55.62,Norte
+2025-03-06,Batidora Mini Pop,Electrodomésticos,2,41.10,Oeste
+2025-03-06,Vasos Vidrio Reciclado x6,Hogar Eco,12,17.00,Este
+2025-03-06,Tarros Hermeticos Set 6,Menaje,11,19.47,Oeste
+2025-03-07,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Centro
+2025-03-07,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Norte
+2025-03-08,Horno Compacto Brisa,Electrodomésticos,4,204.97,Oeste
+2025-03-08,Toallas Algodón Pack 4,Textil,5,30.80,Sur
+2025-03-08,Vajilla Costa 24 piezas,Menaje,3,88.58,Centro
+2025-03-08,Tarros Hermeticos Set 6,Menaje,6,19.47,Sur
+2025-03-09,Organizador Cartón Eco,Hogar Eco,8,12.36,Este
+2025-03-09,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-03-09,Batidora Mini Pop,Electrodomésticos,4,41.10,Norte
+2025-03-09,Juego de Sartenes Roble,Menaje,4,55.62,Oeste
+2025-03-10,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Norte
+2025-03-10,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Norte
+2025-03-11,Aspiradora Vento,Electrodomésticos,3,132.87,Centro
+2025-03-11,Tabla de Corte Bambú,Menaje,14,14.94,Sur
+2025-03-11,Toallas Algodón Pack 4,Textil,7,30.80,Centro
+2025-03-12,Tabla de Corte Bambú,Menaje,8,14.94,Sur
+2025-03-12,Cojín Algodón Orgánico,Hogar Eco,3,19.57,Este
+2025-03-13,Organizador Cartón Eco,Hogar Eco,8,12.36,Centro
+2025-03-13,Vajilla Costa 24 piezas,Menaje,4,88.58,Norte
+2025-03-15,Horno Compacto Brisa,Electrodomésticos,2,204.97,Este
+2025-03-15,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Este
+2025-03-17,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Centro
+2025-03-17,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Oeste
+2025-03-19,Tarros Hermeticos Set 6,Menaje,4,19.47,Norte
+2025-03-19,Juego de Sábanas Lino,Textil,6,49.44,Oeste
+2025-03-19,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-03-20,Edredón Nórdico Plus,Textil,4,97.85,Norte
+2025-03-20,Cortina Opaca Bruma,Textil,4,36.05,Norte
+2025-03-22,Batidora Mini Pop,Electrodomésticos,2,41.10,Sur
+2025-03-22,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-03-22,Horno Compacto Brisa,Electrodomésticos,1,204.97,Oeste
+2025-03-22,Aspiradora Vento,Electrodomésticos,3,132.87,Norte
+2025-03-22,Toallas Algodón Pack 4,Textil,13,30.80,Sur
+2025-03-22,Juego de Sartenes Roble,Menaje,2,55.62,Centro
+2025-03-22,Vajilla Costa 24 piezas,Menaje,3,88.58,Este
+2025-03-23,Cesta Fibra Reciclada,Hogar Eco,3,22.66,Este
+2025-03-25,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Sur
+2025-03-25,Horno Compacto Brisa,Electrodomésticos,4,204.97,Norte
+2025-03-25,Edredón Nórdico Plus,Textil,3,97.85,Este
+2025-03-25,Vasos Vidrio Reciclado x6,Hogar Eco,4,17.00,Oeste
+2025-03-26,Tabla de Corte Bambú,Menaje,4,14.94,Centro
+2025-03-27,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-03-27,Juego de Sartenes Roble,Menaje,6,55.62,Norte
+2025-03-28,Cafetera Industrial Aurora,Electrodomésticos,5,432.60,Norte
+2025-03-28,Horno Compacto Brisa,Electrodomésticos,4,204.97,Este
+2025-03-29,Juego de Sartenes Roble,Menaje,2,55.62,Centro
+2025-03-29,Tarros Hermeticos Set 6,Menaje,6,19.47,Norte
+2025-03-29,Vasos Vidrio Reciclado x6,Hogar Eco,8,17.00,Este
+2025-03-29,Horno Compacto Brisa,Electrodomésticos,4,204.97,Norte
+2025-03-29,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-03-30,Horno Compacto Brisa,Electrodomésticos,5,204.97,Norte
+2025-03-30,Juego de Sartenes Roble,Menaje,3,55.62,Este
+2025-03-31,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-03-31,Batidora Mini Pop,Electrodomésticos,4,41.10,Norte
+2025-04-01,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-04-02,Cojín Algodón Orgánico,Hogar Eco,3,19.57,Sur
+2025-04-02,Aspiradora Vento,Electrodomésticos,4,132.87,Este
+2025-04-03,Tarros Hermeticos Set 6,Menaje,9,19.47,Oeste
+2025-04-03,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-04-03,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-04-04,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-04-04,Tarros Hermeticos Set 6,Menaje,7,19.47,Centro
+2025-04-04,Cortina Opaca Bruma,Textil,7,36.05,Este
+2025-04-04,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Centro
+2025-04-04,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-04-06,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Oeste
+2025-04-07,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Oeste
+2025-04-08,Cortina Opaca Bruma,Textil,3,36.05,Centro
+2025-04-08,Horno Compacto Brisa,Electrodomésticos,5,204.97,Centro
+2025-04-08,Aspiradora Vento,Electrodomésticos,2,132.87,Oeste
+2025-04-09,Edredón Nórdico Plus,Textil,2,97.85,Este
+2025-04-09,Horno Compacto Brisa,Electrodomésticos,2,204.97,Centro
+2025-04-09,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Sur
+2025-04-10,Batidora Mini Pop,Electrodomésticos,4,41.10,Norte
+2025-04-10,Aspiradora Vento,Electrodomésticos,3,132.87,Centro
+2025-04-10,Batidora Mini Pop,Electrodomésticos,1,41.10,Sur
+2025-04-11,Tabla de Corte Bambú,Menaje,15,14.94,Este
+2025-04-11,Vajilla Costa 24 piezas,Menaje,6,88.58,Este
+2025-04-11,Robot de Cocina Zeta,Electrodomésticos,5,297.67,Sur
+2025-04-12,Aspiradora Vento,Electrodomésticos,1,132.87,Sur
+2025-04-12,Batidora Mini Pop,Electrodomésticos,7,41.10,Oeste
+2025-04-13,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Norte
+2025-04-14,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Centro
+2025-04-14,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Oeste
+2025-04-14,Toallas Algodón Pack 4,Textil,11,30.80,Este
+2025-04-15,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Este
+2025-04-15,Horno Compacto Brisa,Electrodomésticos,5,204.97,Oeste
+2025-04-15,Batidora Mini Pop,Electrodomésticos,4,41.10,Sur
+2025-04-16,Batidora Mini Pop,Electrodomésticos,7,41.10,Este
+2025-04-16,Juego de Sartenes Roble,Menaje,7,55.62,Oeste
+2025-04-17,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-04-20,Toallas Algodón Pack 4,Textil,9,30.80,Sur
+2025-04-20,Vasos Vidrio Reciclado x6,Hogar Eco,5,17.00,Este
+2025-04-20,Batidora Mini Pop,Electrodomésticos,5,41.10,Centro
+2025-04-21,Toallas Algodón Pack 4,Textil,10,30.80,Oeste
+2025-04-21,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-04-21,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-04-21,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-04-21,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Sur
+2025-04-22,Tarros Hermeticos Set 6,Menaje,5,19.47,Sur
+2025-04-22,Edredón Nórdico Plus,Textil,3,97.85,Oeste
+2025-04-22,Edredón Nórdico Plus,Textil,2,97.85,Centro
+2025-04-22,Cortina Opaca Bruma,Textil,2,36.05,Norte
+2025-04-23,Horno Compacto Brisa,Electrodomésticos,4,204.97,Este
+2025-04-23,Aspiradora Vento,Electrodomésticos,5,132.87,Centro
+2025-04-24,Aspiradora Vento,Electrodomésticos,4,132.87,Centro
+2025-04-24,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-04-24,Tabla de Corte Bambú,Menaje,7,14.94,Este
+2025-04-24,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Oeste
+2025-04-24,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-04-25,Horno Compacto Brisa,Electrodomésticos,4,204.97,Este
+2025-04-26,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Oeste
+2025-04-26,Horno Compacto Brisa,Electrodomésticos,1,204.97,Norte
+2025-04-26,Cuchillos Chef Serie 5,Menaje,4,74.67,Oeste
+2025-04-26,Cafetera Industrial Aurora,Electrodomésticos,1,432.60,Norte
+2025-04-27,Cojín Algodón Orgánico,Hogar Eco,7,19.57,Centro
+2025-04-27,Aspiradora Vento,Electrodomésticos,3,132.87,Oeste
+2025-04-27,Aspiradora Vento,Electrodomésticos,5,132.87,Sur
+2025-04-29,Cojín Algodón Orgánico,Hogar Eco,7,19.57,Oeste
+2025-04-30,Juego de Sartenes Roble,Menaje,3,55.62,Centro
+2025-04-30,Toallas Algodón Pack 4,Textil,13,30.80,Oeste
+2025-05-01,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Norte
+2025-05-01,Horno Compacto Brisa,Electrodomésticos,4,204.97,Sur
+2025-05-01,Juego de Sábanas Lino,Textil,7,49.44,Este
+2025-05-02,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Oeste
+2025-05-02,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Este
+2025-05-02,Vajilla Costa 24 piezas,Menaje,4,88.58,Centro
+2025-05-04,Organizador Cartón Eco,Hogar Eco,6,12.36,Centro
+2025-05-06,Cesta Fibra Reciclada,Hogar Eco,3,22.66,Norte
+2025-05-07,Juego de Sartenes Roble,Menaje,5,55.62,Este
+2025-05-07,Organizador Cartón Eco,Hogar Eco,9,12.36,Centro
+2025-05-07,Horno Compacto Brisa,Electrodomésticos,5,204.97,Este
+2025-05-08,Horno Compacto Brisa,Electrodomésticos,1,204.97,Centro
+2025-05-08,Organizador Cartón Eco,Hogar Eco,3,12.36,Oeste
+2025-05-09,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Centro
+2025-05-09,Vasos Vidrio Reciclado x6,Hogar Eco,4,17.00,Norte
+2025-05-10,Tabla de Corte Bambú,Menaje,12,14.94,Este
+2025-05-11,Organizador Cartón Eco,Hogar Eco,10,12.36,Norte
+2025-05-11,Juego de Sartenes Roble,Menaje,6,55.62,Sur
+2025-05-11,Toallas Algodón Pack 4,Textil,3,30.80,Sur
+2025-05-11,Horno Compacto Brisa,Electrodomésticos,4,204.97,Sur
+2025-05-12,Vajilla Costa 24 piezas,Menaje,4,88.58,Oeste
+2025-05-12,Tarros Hermeticos Set 6,Menaje,10,19.47,Norte
+2025-05-12,Batidora Mini Pop,Electrodomésticos,8,41.10,Oeste
+2025-05-13,Cortina Opaca Bruma,Textil,6,36.05,Norte
+2025-05-13,Cortina Opaca Bruma,Textil,1,36.05,Sur
+2025-05-13,Tarros Hermeticos Set 6,Menaje,11,19.47,Sur
+2025-05-14,Batidora Mini Pop,Electrodomésticos,12,41.10,Norte
+2025-05-14,Cuchillos Chef Serie 5,Menaje,4,74.67,Sur
+2025-05-14,Juego de Sartenes Roble,Menaje,5,55.62,Centro
+2025-05-15,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Norte
+2025-05-15,Horno Compacto Brisa,Electrodomésticos,2,204.97,Este
+2025-05-15,Toallas Algodón Pack 4,Textil,8,30.80,Este
+2025-05-15,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-05-15,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-05-16,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-05-17,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-05-17,Vajilla Costa 24 piezas,Menaje,6,88.58,Este
+2025-05-18,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-05-19,Toallas Algodón Pack 4,Textil,6,30.80,Norte
+2025-05-19,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-05-19,Cortina Opaca Bruma,Textil,6,36.05,Este
+2025-05-19,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Centro
+2025-05-19,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-05-19,Batidora Mini Pop,Electrodomésticos,6,41.10,Sur
+2025-05-20,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-05-21,Toallas Algodón Pack 4,Textil,7,30.80,Centro
+2025-05-24,Cesta Fibra Reciclada,Hogar Eco,4,22.66,Centro
+2025-05-24,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Norte
+2025-05-24,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Oeste
+2025-05-24,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Este
+2025-05-24,Horno Compacto Brisa,Electrodomésticos,3,204.97,Este
+2025-05-24,Horno Compacto Brisa,Electrodomésticos,4,204.97,Norte
+2025-05-26,Horno Compacto Brisa,Electrodomésticos,4,204.97,Norte
+2025-05-27,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-05-27,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Sur
+2025-05-27,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Centro
+2025-05-28,Cuchillos Chef Serie 5,Menaje,5,74.67,Norte
+2025-05-31,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Sur
+2025-05-31,Tarros Hermeticos Set 6,Menaje,14,19.47,Centro
+2025-05-31,Cuchillos Chef Serie 5,Menaje,5,74.67,Oeste
+2025-06-02,Cortina Opaca Bruma,Textil,6,36.05,Este
+2025-06-03,Aspiradora Vento,Electrodomésticos,2,132.87,Oeste
+2025-06-04,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Norte
+2025-06-04,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Sur
+2025-06-04,Aspiradora Vento,Electrodomésticos,4,132.87,Oeste
+2025-06-04,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-06-04,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-06-05,Juego de Sábanas Lino,Textil,1,49.44,Centro
+2025-06-05,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Norte
+2025-06-06,Tabla de Corte Bambú,Menaje,14,14.94,Este
+2025-06-07,Toallas Algodón Pack 4,Textil,9,30.80,Norte
+2025-06-07,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-06-07,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Sur
+2025-06-08,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Oeste
+2025-06-09,Toallas Algodón Pack 4,Textil,3,30.80,Este
+2025-06-11,Vajilla Costa 24 piezas,Menaje,4,88.58,Centro
+2025-06-11,Tarros Hermeticos Set 6,Menaje,7,19.47,Centro
+2025-06-12,Aspiradora Vento,Electrodomésticos,4,132.87,Centro
+2025-06-12,Batidora Mini Pop,Electrodomésticos,6,41.10,Norte
+2025-06-13,Toallas Algodón Pack 4,Textil,16,30.80,Centro
+2025-06-13,Vajilla Costa 24 piezas,Menaje,6,88.58,Oeste
+2025-06-14,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Centro
+2025-06-14,Toallas Algodón Pack 4,Textil,12,30.80,Este
+2025-06-14,Toallas Algodón Pack 4,Textil,9,30.80,Norte
+2025-06-14,Batidora Mini Pop,Electrodomésticos,4,41.10,Oeste
+2025-06-15,Tabla de Corte Bambú,Menaje,10,14.94,Este
+2025-06-16,Batidora Mini Pop,Electrodomésticos,3,41.10,Norte
+2025-06-16,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-06-16,Edredón Nórdico Plus,Textil,2,97.85,Este
+2025-06-16,Vasos Vidrio Reciclado x6,Hogar Eco,8,17.00,Norte
+2025-06-16,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Norte
+2025-06-16,Vasos Vidrio Reciclado x6,Hogar Eco,9,17.00,Sur
+2025-06-18,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Oeste
+2025-06-18,Juego de Sábanas Lino,Textil,6,49.44,Norte
+2025-06-18,Tarros Hermeticos Set 6,Menaje,7,19.47,Sur
+2025-06-18,Juego de Sartenes Roble,Menaje,4,55.62,Sur
+2025-06-19,Cuchillos Chef Serie 5,Menaje,3,74.67,Oeste
+2025-06-20,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-06-21,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-06-21,Vajilla Costa 24 piezas,Menaje,5,88.58,Centro
+2025-06-22,Tarros Hermeticos Set 6,Menaje,12,19.47,Este
+2025-06-22,Edredón Nórdico Plus,Textil,2,97.85,Sur
+2025-06-22,Tarros Hermeticos Set 6,Menaje,12,19.47,Centro
+2025-06-23,Cortina Opaca Bruma,Textil,7,36.05,Este
+2025-06-23,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Norte
+2025-06-23,Juego de Sábanas Lino,Textil,7,49.44,Norte
+2025-06-24,Juego de Sábanas Lino,Textil,6,49.44,Este
+2025-06-26,Tarros Hermeticos Set 6,Menaje,6,19.47,Oeste
+2025-06-26,Cortina Opaca Bruma,Textil,3,36.05,Oeste
+2025-06-26,Toallas Algodón Pack 4,Textil,11,30.80,Este
+2025-06-27,Aspiradora Vento,Electrodomésticos,1,132.87,Norte
+2025-06-27,Cortina Opaca Bruma,Textil,5,36.05,Sur
+2025-06-28,Toallas Algodón Pack 4,Textil,8,30.80,Norte
+2025-06-28,Cesta Fibra Reciclada,Hogar Eco,3,22.66,Sur
+2025-06-28,Tarros Hermeticos Set 6,Menaje,8,19.47,Sur
+2025-06-28,Juego de Sábanas Lino,Textil,3,49.44,Centro
+2025-06-29,Batidora Mini Pop,Electrodomésticos,5,41.10,Este
+2025-06-29,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-06-29,Tarros Hermeticos Set 6,Menaje,8,19.47,Centro
+2025-06-30,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Centro
+2025-06-30,Toallas Algodón Pack 4,Textil,5,30.80,Oeste
+2025-06-30,Cuchillos Chef Serie 5,Menaje,6,74.67,Este
+2025-07-01,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-07-01,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-07-01,Juego de Sartenes Roble,Menaje,6,55.62,Este
+2025-07-01,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Sur
+2025-07-02,Juego de Sábanas Lino,Textil,9,49.44,Centro
+2025-07-03,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Oeste
+2025-07-03,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Centro
+2025-07-04,Aspiradora Vento,Electrodomésticos,3,132.87,Este
+2025-07-05,Tabla de Corte Bambú,Menaje,9,14.94,Oeste
+2025-07-05,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-07-05,Toallas Algodón Pack 4,Textil,9,30.80,Centro
+2025-07-06,Toallas Algodón Pack 4,Textil,10,30.80,Sur
+2025-07-06,Toallas Algodón Pack 4,Textil,9,30.80,Norte
+2025-07-07,Tabla de Corte Bambú,Menaje,15,14.94,Norte
+2025-07-07,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-07-08,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-07-08,Tarros Hermeticos Set 6,Menaje,8,19.47,Oeste
+2025-07-08,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Norte
+2025-07-08,Vajilla Costa 24 piezas,Menaje,3,88.58,Sur
+2025-07-09,Tarros Hermeticos Set 6,Menaje,9,19.47,Oeste
+2025-07-09,Juego de Sartenes Roble,Menaje,8,55.62,Norte
+2025-07-09,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Sur
+2025-07-09,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Centro
+2025-07-09,Batidora Mini Pop,Electrodomésticos,7,41.10,Este
+2025-07-10,Vasos Vidrio Reciclado x6,Hogar Eco,6,17.00,Centro
+2025-07-11,Edredón Nórdico Plus,Textil,1,97.85,Oeste
+2025-07-11,Aspiradora Vento,Electrodomésticos,4,132.87,Norte
+2025-07-12,Toallas Algodón Pack 4,Textil,6,30.80,Sur
+2025-07-13,Tabla de Corte Bambú,Menaje,10,14.94,Centro
+2025-07-14,Juego de Sartenes Roble,Menaje,3,55.62,Norte
+2025-07-14,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-07-14,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Centro
+2025-07-14,Horno Compacto Brisa,Electrodomésticos,4,204.97,Este
+2025-07-14,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-07-15,Organizador Cartón Eco,Hogar Eco,12,12.36,Centro
+2025-07-16,Juego de Sábanas Lino,Textil,6,49.44,Sur
+2025-07-16,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Centro
+2025-07-17,Cortina Opaca Bruma,Textil,2,36.05,Este
+2025-07-17,Horno Compacto Brisa,Electrodomésticos,3,204.97,Centro
+2025-07-17,Organizador Cartón Eco,Hogar Eco,11,12.36,Centro
+2025-07-17,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Centro
+2025-07-17,Batidora Mini Pop,Electrodomésticos,5,41.10,Norte
+2025-07-17,Juego de Sábanas Lino,Textil,4,49.44,Centro
+2025-07-18,Cesta Fibra Reciclada,Hogar Eco,9,22.66,Centro
+2025-07-18,Toallas Algodón Pack 4,Textil,8,30.80,Centro
+2025-07-18,Vajilla Costa 24 piezas,Menaje,4,88.58,Centro
+2025-07-19,Horno Compacto Brisa,Electrodomésticos,1,204.97,Sur
+2025-07-20,Tabla de Corte Bambú,Menaje,10,14.94,Norte
+2025-07-20,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-07-22,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Norte
+2025-07-22,Vasos Vidrio Reciclado x6,Hogar Eco,8,17.00,Oeste
+2025-07-22,Aspiradora Vento,Electrodomésticos,1,132.87,Oeste
+2025-07-22,Horno Compacto Brisa,Electrodomésticos,2,204.97,Oeste
+2025-07-22,Aspiradora Vento,Electrodomésticos,4,132.87,Centro
+2025-07-23,Organizador Cartón Eco,Hogar Eco,4,12.36,Oeste
+2025-07-24,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-07-25,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Centro
+2025-07-27,Tabla de Corte Bambú,Menaje,6,14.94,Centro
+2025-07-27,Tarros Hermeticos Set 6,Menaje,13,19.47,Oeste
+2025-07-27,Juego de Sábanas Lino,Textil,6,49.44,Sur
+2025-07-28,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Centro
+2025-07-29,Aspiradora Vento,Electrodomésticos,5,132.87,Este
+2025-07-29,Cuchillos Chef Serie 5,Menaje,3,74.67,Oeste
+2025-07-29,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Norte
+2025-07-30,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Este
+2025-07-30,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Norte
+2025-07-31,Tarros Hermeticos Set 6,Menaje,5,19.47,Norte
+2025-08-01,Tarros Hermeticos Set 6,Menaje,13,19.47,Norte
+2025-08-02,Vajilla Costa 24 piezas,Menaje,7,88.58,Norte
+2025-08-02,Tarros Hermeticos Set 6,Menaje,6,19.47,Este
+2025-08-02,Tabla de Corte Bambú,Menaje,9,14.94,Este
+2025-08-02,Toallas Algodón Pack 4,Textil,9,30.80,Centro
+2025-08-02,Cuchillos Chef Serie 5,Menaje,3,74.67,Norte
+2025-08-03,Aspiradora Vento,Electrodomésticos,5,132.87,Norte
+2025-08-04,Robot de Cocina Zeta,Electrodomésticos,5,297.67,Este
+2025-08-04,Edredón Nórdico Plus,Textil,2,97.85,Oeste
+2025-08-04,Tarros Hermeticos Set 6,Menaje,8,19.47,Sur
+2025-08-05,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Norte
+2025-08-06,Aspiradora Vento,Electrodomésticos,4,132.87,Este
+2025-08-07,Edredón Nórdico Plus,Textil,1,97.85,Este
+2025-08-07,Batidora Mini Pop,Electrodomésticos,5,41.10,Este
+2025-08-07,Cortina Opaca Bruma,Textil,4,36.05,Centro
+2025-08-08,Horno Compacto Brisa,Electrodomésticos,2,204.97,Centro
+2025-08-09,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-08-09,Batidora Mini Pop,Electrodomésticos,6,41.10,Oeste
+2025-08-10,Cortina Opaca Bruma,Textil,7,36.05,Oeste
+2025-08-10,Vasos Vidrio Reciclado x6,Hogar Eco,4,17.00,Oeste
+2025-08-10,Toallas Algodón Pack 4,Textil,12,30.80,Oeste
+2025-08-11,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Este
+2025-08-11,Juego de Sábanas Lino,Textil,7,49.44,Norte
+2025-08-12,Cojín Algodón Orgánico,Hogar Eco,7,19.57,Este
+2025-08-12,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Sur
+2025-08-13,Aspiradora Vento,Electrodomésticos,1,132.87,Norte
+2025-08-13,Tabla de Corte Bambú,Menaje,6,14.94,Este
+2025-08-14,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Centro
+2025-08-14,Edredón Nórdico Plus,Textil,2,97.85,Norte
+2025-08-14,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-08-14,Juego de Sartenes Roble,Menaje,6,55.62,Oeste
+2025-08-14,Tarros Hermeticos Set 6,Menaje,6,19.47,Sur
+2025-08-15,Aspiradora Vento,Electrodomésticos,6,132.87,Norte
+2025-08-15,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Norte
+2025-08-15,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Norte
+2025-08-15,Tarros Hermeticos Set 6,Menaje,17,19.47,Norte
+2025-08-17,Horno Compacto Brisa,Electrodomésticos,3,204.97,Centro
+2025-08-17,Horno Compacto Brisa,Electrodomésticos,5,204.97,Oeste
+2025-08-17,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-08-17,Cortina Opaca Bruma,Textil,5,36.05,Oeste
+2025-08-18,Tarros Hermeticos Set 6,Menaje,5,19.47,Oeste
+2025-08-18,Cojín Algodón Orgánico,Hogar Eco,5,19.57,Norte
+2025-08-19,Organizador Cartón Eco,Hogar Eco,8,12.36,Este
+2025-08-19,Tarros Hermeticos Set 6,Menaje,11,19.47,Sur
+2025-08-20,Juego de Sartenes Roble,Menaje,6,55.62,Sur
+2025-08-21,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-08-21,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Sur
+2025-08-22,Juego de Sartenes Roble,Menaje,5,55.62,Oeste
+2025-08-22,Cojín Algodón Orgánico,Hogar Eco,8,19.57,Este
+2025-08-23,Juego de Sartenes Roble,Menaje,8,55.62,Este
+2025-08-24,Tabla de Corte Bambú,Menaje,9,14.94,Oeste
+2025-08-24,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Centro
+2025-08-24,Batidora Mini Pop,Electrodomésticos,7,41.10,Norte
+2025-08-25,Edredón Nórdico Plus,Textil,4,97.85,Oeste
+2025-08-27,Cafetera Industrial Aurora,Electrodomésticos,5,432.60,Norte
+2025-08-28,Tabla de Corte Bambú,Menaje,14,14.94,Este
+2025-08-30,Cuchillos Chef Serie 5,Menaje,5,74.67,Centro
+2025-09-02,Tarros Hermeticos Set 6,Menaje,2,19.47,Oeste
+2025-09-02,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Norte
+2025-09-02,Cuchillos Chef Serie 5,Menaje,2,74.67,Norte
+2025-09-03,Tabla de Corte Bambú,Menaje,15,14.94,Este
+2025-09-05,Cojín Algodón Orgánico,Hogar Eco,7,19.57,Este
+2025-09-06,Cuchillos Chef Serie 5,Menaje,3,74.67,Oeste
+2025-09-06,Tabla de Corte Bambú,Menaje,9,14.94,Norte
+2025-09-07,Juego de Sartenes Roble,Menaje,8,55.62,Sur
+2025-09-07,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Oeste
+2025-09-07,Cesta Fibra Reciclada,Hogar Eco,8,22.66,Este
+2025-09-08,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Norte
+2025-09-09,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Centro
+2025-09-09,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Norte
+2025-09-10,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-09-10,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Sur
+2025-09-11,Vasos Vidrio Reciclado x6,Hogar Eco,3,17.00,Norte
+2025-09-11,Horno Compacto Brisa,Electrodomésticos,5,204.97,Sur
+2025-09-12,Horno Compacto Brisa,Electrodomésticos,3,204.97,Este
+2025-09-12,Tabla de Corte Bambú,Menaje,11,14.94,Centro
+2025-09-12,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-09-12,Toallas Algodón Pack 4,Textil,6,30.80,Oeste
+2025-09-14,Toallas Algodón Pack 4,Textil,4,30.80,Norte
+2025-09-15,Juego de Sábanas Lino,Textil,2,49.44,Norte
+2025-09-15,Cesta Fibra Reciclada,Hogar Eco,6,22.66,Sur
+2025-09-16,Vajilla Costa 24 piezas,Menaje,4,88.58,Oeste
+2025-09-16,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Centro
+2025-09-18,Organizador Cartón Eco,Hogar Eco,15,12.36,Sur
+2025-09-18,Tabla de Corte Bambú,Menaje,16,14.94,Sur
+2025-09-18,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Sur
+2025-09-19,Cafetera Industrial Aurora,Electrodomésticos,5,432.60,Norte
+2025-09-19,Toallas Algodón Pack 4,Textil,11,30.80,Oeste
+2025-09-20,Robot de Cocina Zeta,Electrodomésticos,6,297.67,Este
+2025-09-20,Toallas Algodón Pack 4,Textil,6,30.80,Centro
+2025-09-20,Edredón Nórdico Plus,Textil,4,97.85,Centro
+2025-09-20,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Centro
+2025-09-20,Organizador Cartón Eco,Hogar Eco,12,12.36,Centro
+2025-09-21,Horno Compacto Brisa,Electrodomésticos,4,204.97,Sur
+2025-09-21,Juego de Sábanas Lino,Textil,3,49.44,Sur
+2025-09-21,Tabla de Corte Bambú,Menaje,8,14.94,Centro
+2025-09-22,Cuchillos Chef Serie 5,Menaje,4,74.67,Oeste
+2025-09-22,Horno Compacto Brisa,Electrodomésticos,4,204.97,Centro
+2025-09-22,Juego de Sartenes Roble,Menaje,7,55.62,Sur
+2025-09-23,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Centro
+2025-09-24,Tabla de Corte Bambú,Menaje,8,14.94,Sur
+2025-09-24,Juego de Sábanas Lino,Textil,4,49.44,Este
+2025-09-25,Batidora Mini Pop,Electrodomésticos,4,41.10,Este
+2025-09-25,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Centro
+2025-09-25,Tabla de Corte Bambú,Menaje,3,14.94,Centro
+2025-09-25,Toallas Algodón Pack 4,Textil,8,30.80,Este
+2025-09-26,Cojín Algodón Orgánico,Hogar Eco,9,19.57,Este
+2025-09-26,Cuchillos Chef Serie 5,Menaje,5,74.67,Este
+2025-09-26,Toallas Algodón Pack 4,Textil,4,30.80,Sur
+2025-09-27,Aspiradora Vento,Electrodomésticos,6,132.87,Centro
+2025-09-28,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-09-28,Juego de Sábanas Lino,Textil,6,49.44,Este
+2025-09-28,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Oeste
+2025-09-29,Juego de Sartenes Roble,Menaje,6,55.62,Este
+2025-09-29,Horno Compacto Brisa,Electrodomésticos,5,204.97,Este
+2025-09-29,Horno Compacto Brisa,Electrodomésticos,2,204.97,Sur
+2025-09-30,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Este
+2025-09-30,Tarros Hermeticos Set 6,Menaje,8,19.47,Norte
+2025-09-30,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-09-30,Horno Compacto Brisa,Electrodomésticos,3,204.97,Este
+2025-10-01,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-10-01,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Sur
+2025-10-02,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Oeste
+2025-10-02,Juego de Sartenes Roble,Menaje,8,55.62,Norte
+2025-10-02,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-10-03,Vajilla Costa 24 piezas,Menaje,4,88.58,Sur
+2025-10-03,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Este
+2025-10-04,Edredón Nórdico Plus,Textil,3,97.85,Centro
+2025-10-05,Tabla de Corte Bambú,Menaje,15,14.94,Este
+2025-10-05,Cojín Algodón Orgánico,Hogar Eco,5,19.57,Sur
+2025-10-06,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Oeste
+2025-10-06,Juego de Sábanas Lino,Textil,4,49.44,Centro
+2025-10-06,Cuchillos Chef Serie 5,Menaje,4,74.67,Este
+2025-10-07,Tabla de Corte Bambú,Menaje,13,14.94,Sur
+2025-10-07,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-10-08,Tarros Hermeticos Set 6,Menaje,8,19.47,Sur
+2025-10-08,Toallas Algodón Pack 4,Textil,10,30.80,Sur
+2025-10-08,Tabla de Corte Bambú,Menaje,15,14.94,Sur
+2025-10-08,Juego de Sábanas Lino,Textil,4,49.44,Centro
+2025-10-09,Horno Compacto Brisa,Electrodomésticos,3,204.97,Oeste
+2025-10-09,Cojín Algodón Orgánico,Hogar Eco,9,19.57,Centro
+2025-10-09,Juego de Sábanas Lino,Textil,7,49.44,Sur
+2025-10-10,Edredón Nórdico Plus,Textil,6,97.85,Oeste
+2025-10-10,Horno Compacto Brisa,Electrodomésticos,3,204.97,Oeste
+2025-10-10,Juego de Sartenes Roble,Menaje,6,55.62,Sur
+2025-10-11,Aspiradora Vento,Electrodomésticos,4,132.87,Sur
+2025-10-11,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Oeste
+2025-10-11,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-10-12,Juego de Sábanas Lino,Textil,4,49.44,Oeste
+2025-10-13,Organizador Cartón Eco,Hogar Eco,6,12.36,Sur
+2025-10-13,Cortina Opaca Bruma,Textil,6,36.05,Norte
+2025-10-14,Cesta Fibra Reciclada,Hogar Eco,7,22.66,Este
+2025-10-14,Vasos Vidrio Reciclado x6,Hogar Eco,11,17.00,Este
+2025-10-15,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Norte
+2025-10-16,Cortina Opaca Bruma,Textil,6,36.05,Centro
+2025-10-16,Cojín Algodón Orgánico,Hogar Eco,7,19.57,Oeste
+2025-10-16,Edredón Nórdico Plus,Textil,3,97.85,Norte
+2025-10-18,Cortina Opaca Bruma,Textil,4,36.05,Sur
+2025-10-18,Juego de Sartenes Roble,Menaje,6,55.62,Sur
+2025-10-19,Vasos Vidrio Reciclado x6,Hogar Eco,5,17.00,Sur
+2025-10-20,Tabla de Corte Bambú,Menaje,8,14.94,Norte
+2025-10-20,Tarros Hermeticos Set 6,Menaje,8,19.47,Oeste
+2025-10-20,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Sur
+2025-10-20,Cesta Fibra Reciclada,Hogar Eco,4,22.66,Norte
+2025-10-21,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Centro
+2025-10-21,Vasos Vidrio Reciclado x6,Hogar Eco,6,17.00,Oeste
+2025-10-22,Juego de Sartenes Roble,Menaje,5,55.62,Este
+2025-10-22,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-10-23,Vajilla Costa 24 piezas,Menaje,2,88.58,Norte
+2025-10-23,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Este
+2025-10-23,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Centro
+2025-10-24,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-10-24,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Centro
+2025-10-24,Batidora Mini Pop,Electrodomésticos,4,41.10,Sur
+2025-10-24,Tarros Hermeticos Set 6,Menaje,2,19.47,Norte
+2025-10-25,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Norte
+2025-10-25,Organizador Cartón Eco,Hogar Eco,12,12.36,Norte
+2025-10-25,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Norte
+2025-10-26,Tarros Hermeticos Set 6,Menaje,14,19.47,Sur
+2025-10-26,Cortina Opaca Bruma,Textil,6,36.05,Oeste
+2025-10-29,Horno Compacto Brisa,Electrodomésticos,3,204.97,Este
+2025-10-29,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Sur
+2025-10-30,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Norte
+2025-10-31,Cortina Opaca Bruma,Textil,6,36.05,Sur
+2025-10-31,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Este
+2025-11-01,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-11-02,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Centro
+2025-11-02,Horno Compacto Brisa,Electrodomésticos,3,204.97,Sur
+2025-11-02,Cesta Fibra Reciclada,Hogar Eco,4,22.66,Oeste
+2025-11-03,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Oeste
+2025-11-03,Vajilla Costa 24 piezas,Menaje,4,88.58,Este
+2025-11-03,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Oeste
+2025-11-03,Organizador Cartón Eco,Hogar Eco,6,12.36,Sur
+2025-11-03,Tarros Hermeticos Set 6,Menaje,3,19.47,Oeste
+2025-11-03,Cortina Opaca Bruma,Textil,6,36.05,Oeste
+2025-11-04,Aspiradora Vento,Electrodomésticos,4,132.87,Centro
+2025-11-04,Juego de Sábanas Lino,Textil,6,49.44,Centro
+2025-11-05,Horno Compacto Brisa,Electrodomésticos,2,204.97,Centro
+2025-11-06,Horno Compacto Brisa,Electrodomésticos,3,204.97,Oeste
+2025-11-06,Edredón Nórdico Plus,Textil,2,97.85,Oeste
+2025-11-06,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-11-06,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-11-06,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Sur
+2025-11-07,Vajilla Costa 24 piezas,Menaje,5,88.58,Este
+2025-11-07,Organizador Cartón Eco,Hogar Eco,11,12.36,Oeste
+2025-11-07,Vasos Vidrio Reciclado x6,Hogar Eco,6,17.00,Norte
+2025-11-08,Tarros Hermeticos Set 6,Menaje,10,19.47,Norte
+2025-11-09,Aspiradora Vento,Electrodomésticos,3,132.87,Sur
+2025-11-10,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Norte
+2025-11-10,Vasos Vidrio Reciclado x6,Hogar Eco,5,17.00,Norte
+2025-11-11,Juego de Sartenes Roble,Menaje,8,55.62,Sur
+2025-11-11,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-11-11,Vasos Vidrio Reciclado x6,Hogar Eco,8,17.00,Oeste
+2025-11-11,Juego de Sábanas Lino,Textil,4,49.44,Este
+2025-11-12,Cortina Opaca Bruma,Textil,4,36.05,Centro
+2025-11-13,Tarros Hermeticos Set 6,Menaje,12,19.47,Centro
+2025-11-15,Batidora Mini Pop,Electrodomésticos,11,41.10,Norte
+2025-11-16,Vasos Vidrio Reciclado x6,Hogar Eco,5,17.00,Sur
+2025-11-17,Batidora Mini Pop,Electrodomésticos,6,41.10,Centro
+2025-11-17,Tabla de Corte Bambú,Menaje,8,14.94,Oeste
+2025-11-17,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Sur
+2025-11-17,Juego de Sartenes Roble,Menaje,7,55.62,Este
+2025-11-17,Vasos Vidrio Reciclado x6,Hogar Eco,12,17.00,Sur
+2025-11-17,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Sur
+2025-11-17,Vajilla Costa 24 piezas,Menaje,4,88.58,Norte
+2025-11-20,Toallas Algodón Pack 4,Textil,7,30.80,Este
+2025-11-20,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-11-20,Batidora Mini Pop,Electrodomésticos,4,41.10,Norte
+2025-11-21,Organizador Cartón Eco,Hogar Eco,7,12.36,Sur
+2025-11-21,Vajilla Costa 24 piezas,Menaje,2,88.58,Este
+2025-11-21,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Norte
+2025-11-21,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Sur
+2025-11-22,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Sur
+2025-11-22,Batidora Mini Pop,Electrodomésticos,4,41.10,Este
+2025-11-23,Cuchillos Chef Serie 5,Menaje,7,74.67,Sur
+2025-11-24,Cafetera Industrial Aurora,Electrodomésticos,4,432.60,Este
+2025-11-24,Toallas Algodón Pack 4,Textil,9,30.80,Sur
+2025-11-27,Juego de Sábanas Lino,Textil,4,49.44,Este
+2025-11-27,Toallas Algodón Pack 4,Textil,6,30.80,Este
+2025-11-27,Cesta Fibra Reciclada,Hogar Eco,5,22.66,Oeste
+2025-11-27,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-11-27,Juego de Sábanas Lino,Textil,2,49.44,Centro
+2025-11-28,Vasos Vidrio Reciclado x6,Hogar Eco,9,17.00,Oeste
+2025-11-28,Vasos Vidrio Reciclado x6,Hogar Eco,4,17.00,Oeste
+2025-11-28,Juego de Sartenes Roble,Menaje,6,55.62,Norte
+2025-11-29,Juego de Sábanas Lino,Textil,6,49.44,Norte
+2025-11-29,Vasos Vidrio Reciclado x6,Hogar Eco,10,17.00,Norte
+2025-12-01,Vajilla Costa 24 piezas,Menaje,5,88.58,Oeste
+2025-12-02,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Oeste
+2025-12-02,Horno Compacto Brisa,Electrodomésticos,3,204.97,Oeste
+2025-12-02,Juego de Sábanas Lino,Textil,4,49.44,Oeste
+2025-12-02,Tabla de Corte Bambú,Menaje,8,14.94,Oeste
+2025-12-02,Cortina Opaca Bruma,Textil,4,36.05,Oeste
+2025-12-03,Horno Compacto Brisa,Electrodomésticos,4,204.97,Centro
+2025-12-03,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Centro
+2025-12-04,Vajilla Costa 24 piezas,Menaje,3,88.58,Oeste
+2025-12-05,Cortina Opaca Bruma,Textil,6,36.05,Este
+2025-12-05,Tarros Hermeticos Set 6,Menaje,11,19.47,Centro
+2025-12-05,Toallas Algodón Pack 4,Textil,11,30.80,Sur
+2025-12-05,Robot de Cocina Zeta,Electrodomésticos,3,297.67,Sur
+2025-12-06,Aspiradora Vento,Electrodomésticos,5,132.87,Este
+2025-12-06,Edredón Nórdico Plus,Textil,4,97.85,Norte
+2025-12-06,Vasos Vidrio Reciclado x6,Hogar Eco,4,17.00,Norte
+2025-12-07,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-12-08,Horno Compacto Brisa,Electrodomésticos,2,204.97,Este
+2025-12-09,Juego de Sábanas Lino,Textil,8,49.44,Norte
+2025-12-09,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Sur
+2025-12-10,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Norte
+2025-12-11,Batidora Mini Pop,Electrodomésticos,10,41.10,Este
+2025-12-11,Tabla de Corte Bambú,Menaje,9,14.94,Norte
+2025-12-13,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Este
+2025-12-13,Cesta Fibra Reciclada,Hogar Eco,8,22.66,Sur
+2025-12-14,Cortina Opaca Bruma,Textil,7,36.05,Sur
+2025-12-16,Robot de Cocina Zeta,Electrodomésticos,4,297.67,Oeste
+2025-12-16,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Sur
+2025-12-17,Cojín Algodón Orgánico,Hogar Eco,4,19.57,Centro
+2025-12-17,Tabla de Corte Bambú,Menaje,11,14.94,Norte
+2025-12-18,Cafetera Industrial Aurora,Electrodomésticos,5,432.60,Centro
+2025-12-18,Horno Compacto Brisa,Electrodomésticos,2,204.97,Norte
+2025-12-19,Cojín Algodón Orgánico,Hogar Eco,6,19.57,Oeste
+2025-12-20,Robot de Cocina Zeta,Electrodomésticos,2,297.67,Oeste
+2025-12-20,Cafetera Industrial Aurora,Electrodomésticos,5,432.60,Sur
+2025-12-20,Vasos Vidrio Reciclado x6,Hogar Eco,7,17.00,Sur
+2025-12-21,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Oeste
+2025-12-22,Horno Compacto Brisa,Electrodomésticos,2,204.97,Este
+2025-12-23,Robot de Cocina Zeta,Electrodomésticos,1,297.67,Este
+2025-12-24,Horno Compacto Brisa,Electrodomésticos,3,204.97,Norte
+2025-12-25,Batidora Mini Pop,Electrodomésticos,4,41.10,Este
+2025-12-25,Tabla de Corte Bambú,Menaje,10,14.94,Centro
+2025-12-25,Cafetera Industrial Aurora,Electrodomésticos,2,432.60,Este
+2025-12-26,Edredón Nórdico Plus,Textil,2,97.85,Este
+2025-12-27,Cafetera Industrial Aurora,Electrodomésticos,3,432.60,Centro
+2025-12-27,Vasos Vidrio Reciclado x6,Hogar Eco,6,17.00,Norte
+2025-12-28,Tabla de Corte Bambú,Menaje,9,14.94,Norte
+2025-12-29,Toallas Algodón Pack 4,Textil,6,30.80,Norte
+2025-12-29,Cortina Opaca Bruma,Textil,5,36.05,Oeste
+2025-12-29,Juego de Sábanas Lino,Textil,5,49.44,Este
+2025-12-29,Cuchillos Chef Serie 5,Menaje,3,74.67,Norte
+2025-12-31,Juego de Sartenes Roble,Menaje,5,55.62,Oeste
+2025-12-31,Vasos Vidrio Reciclado x6,Hogar Eco,9,17.00,Este
+2025-12-31,Toallas Algodón Pack 4,Textil,9,30.80,Norte
+2025-12-31,Organizador Cartón Eco,Hogar Eco,9,12.36,Oeste

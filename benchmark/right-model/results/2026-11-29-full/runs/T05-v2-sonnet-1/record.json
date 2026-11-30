@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.0885379,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 1425,
+      "cache_read": 246319,
+      "cache_write": 12408,
+      "cost_usd": 0.0885379
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 44128,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Seis funciones públicas de `tienda` no tienen ningún test. Comprobé cada nombre buscándolo en `tests/`, y estas seis no aparecen ni importadas ni llamadas:\n\n| Función | Fichero |\n|---|---|\n| `crear_esquema` | `tienda/repository.py` |\n| `envio_gratis` | `tienda/shipping.py` |\n| `es_cliente_vip` | `tienda/customers.py` |\n| `formatear_factura` | `tienda/invoices.py` |\n| `productos_bajo_stock` | `tienda/products.py` |\n| `productos_mas_vendidos` | `tienda/reports.py` |\n\n- **Cubiertas:** el resto de funciones y métodos públicos tienen al menos una llamada directa en los tests. Las demás de `repository.py` y `Carrito` (`vaciar`, `lineas`, etc.) también están cubiertas. `cli.main` se prueba en `test_cli_precio`.\n- **`crear_esquema`:** la usa `conectar`, así que se ejecuta de forma indirecta, pero ningún test la llama ni comprueba lo que hace.\n- **Método de búsqueda:** fue por nombre. No medí cobertura de líneas, así que una función puede tener test y aun así dejar ramas sin probar.",
+  "run_id": "T05-v2-sonnet-1",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "v2-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 47.8,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

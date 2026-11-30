@@ -1,0 +1,31 @@
+{
+  "started": "2026-11-29T08:25:28",
+  "model": "opus",
+  "arms": [
+    "baseline",
+    "skill"
+  ],
+  "runs": 2,
+  "isolation": "settings",
+  "tasks": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05"
+  ],
+  "claude_version": "2.1.331 (Claude Code)",
+  "note": "The full run of all tasks ran first, earlier on 2026-11-29. The 5-hour plan limit was hit near the end, so all L04 and L05 runs were repeated on 2026-11-29 (started 2026-11-29T08:25:28) and replaced the interrupted ones."
+}

@@ -1,0 +1,103 @@
+{
+  "cost_usd": 0.1360663,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 4584,
+      "cache_read": 251903,
+      "cache_write": 16253,
+      "cost_usd": 0.1360663
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 38031,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los cupones funcionan y sus tests pasan, pero la suite completa tiene 2 fallos que ya estaban antes de mi cambio.\n\n**Qué he hecho**\n- **`tienda/cupones.py` (nuevo):** el cupón tiene `codigo`, `porcentaje` y `caduca`.\n  - El código se normaliza a mayúsculas y sin espacios. Un código vacío o un porcentaje fuera de 0–100 lanzan `ValueError`.\n  - Es válido hasta el día de caducidad inclusive. `aplicar_cupon(base, cupon, hoy=None)` lanza `ValueError` si ha caducado y, si no, reutiliza `apply_discount`.\n- **`tienda/orders.py`:** `calcular_totales` y `crear_pedido` aceptan `cupon=None` y `hoy=None`.\n  - El cupón se aplica sobre la base una vez descontados volumen y fidelidad, y antes de calcular el IVA y el envío.\n  - El envío se calcula sobre la base ya rebajada, igual que ya ocurría con el descuento de fidelidad. Un pedido de 55 € con un cupón del 10 % deja de tener envío gratis.\n  - Sin cupón el comportamiento no cambia.\n- **`tests/test_cupones.py` (nuevo):** 13 tests que pasan. Cubren validación, caducidad, la base y el IVA con y sin fidelidad, el envío, el cupón del 100 %, el pedido con cupón caducado y el caso sin cupón.\n\n**Fallos previos en `tests/test_pricing.py`**\nFallan `test_diez_unidades_ya_tienen_descuento` y otro test de totales (base 47.50 esperada, 50.00 obtenida). No he tocado `pricing.py`.\n- **Causa:** `descuento_por_volumen` usa `cantidad > 10`, pero su docstring y los tests dicen \"10 o más\".\n- **Arreglo:** cambiar `>` por `>=` en `tienda/pricing.py`.\n- **Por qué no lo he hecho:** queda fuera de lo que pedías y cambia importes de pedidos existentes. Dime si lo corrijo.\n\nPara ejecutar los tests hay que lanzarlos desde la raíz: `PYTHONPATH=.:tests python -m unittest discover -s tests`.",
+  "run_id": "T08-sonnet-skill-1",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "sonnet-skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 41.6,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 67, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

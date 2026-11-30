@@ -1,0 +1,55 @@
+{
+  "cost_usd": 0.0961572,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 6,
+      "output": 804,
+      "cache_read": 111986,
+      "cache_write": 7207,
+      "cost_usd": 0.0961572
+    }
+  },
+  "num_turns": 3,
+  "duration_ms": 14897,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "`apply_discount` está en `tienda/pricing.py:18`.\n\n**Qué hace:** aplica un descuento porcentual a un precio.\n\n1. Recibe `precio` y `porcentaje`, un número entre 0 y 100.\n2. Convierte el porcentaje a `Decimal`. Si es menor que 0 o mayor que 100, lanza `ValueError(\"El porcentaje debe estar entre 0 y 100\")`.\n3. Calcula el factor `(100 - porcentaje) / 100` y lo multiplica por el precio.\n4. Redondea el resultado a céntimos con `redondear()`, que redondea la mitad hacia arriba (`ROUND_HALF_UP`).\n\nPor ejemplo, `apply_discount(Decimal(\"200\"), 15)` devuelve `Decimal(\"170.00\")`.\n\n**Dónde se usa:**\n- `tienda/pricing.py:49`, en `precio_linea`, para aplicar el descuento por volumen.\n- `tienda/orders.py:14`, para el descuento de fidelidad del cliente.\n- `tienda/cli.py:37`, en la línea de comandos.\n- Las pruebas están en `tests/test_pricing.py:18-26`.\n\n**Posible error en el mismo fichero:** en `descuento_por_volumen` (`tienda/pricing.py:40`), el docstring dice que el 5 % se aplica a partir de 10 unidades, pero el código usa `cantidad > 10`. Por eso, con exactamente 10 unidades no se aplica ningún descuento. Habría que cambiarlo a `>=` si el docstring describe lo que se quiere.",
+  "run_id": "T01-baseline-2",
+  "task": "T01",
+  "category": "trivial",
+  "arm": "baseline",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 19.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing(\\.py)?",
+          "descuento",
+          "porcentaje|%"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "ValueError|entre 0 y 100|0\\s*(y|a|-)\\s*100",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

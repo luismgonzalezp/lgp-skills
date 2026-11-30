@@ -1,0 +1,139 @@
+{
+  "cost_usd": 0.23140290000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 11109,
+      "cache_read": 245409,
+      "cache_write": 23937,
+      "cost_usd": 0.23140290000000002
+    }
+  },
+  "num_turns": 7,
+  "duration_ms": 89381,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He dejado el plan en `PLAN.md`, en la raíz del proyecto. No he escrito ni modificado código.\n\n**Decisiones principales**\n- **Precio por moneda explícito**, en una tabla `precios_producto`, en vez de convertir desde EUR. Así el precio no se mueve con el cambio y el checkout no depende de un proveedor de tipos de cambio.\n- **Una sola moneda por carrito y pedido**. Es un parámetro `moneda=\"EUR\"` explícito, de modo que el código y los tests actuales no cambian. No propongo una clase `Dinero`, porque obligaría a reescribir demasiado para el tamaño del proyecto.\n- **Envío por moneda**: el umbral y las tarifas de envío van en una tabla por moneda, sin convertirlos.\n- **Informes por moneda**, sin sumar monedas distintas.\n- **Pedido y factura**: el pedido congela la moneda y los totales, y la factura se genera a partir de ellos.\n\n**Hallazgos del código que cambian el plan**\n- **Migración**: no hay sistema de migraciones (`CREATE TABLE IF NOT EXISTS` no añade columnas a una base existente). El plan empieza por versionar el esquema con `PRAGMA user_version` y hace una migración aditiva, con `productos.precio` conservado durante una versión.\n- **Pedidos y facturas**: solo se guardan en base de datos los productos y los clientes. Los pedidos y las facturas viven en memoria.\n- **Errores previos**: `invoices.py` calcula un 12 % de IVA (`1.12`) mientras los pedidos usan 21 %. `shipping.iva_del_envio` usa `float`, y el IVA del envío no entra en el total del pedido. Los dejo como fase 0, antes de tocar monedas.\n\n**Orden de trabajo**: correcciones previas, módulo de monedas, migraciones, dominio, facturas/clientes/informes, CLI, y activación moneda a moneda.\n\n**Necesito tu respuesta a las preguntas de la sección 7 antes de implementar**:\n- **Impuestos**: ¿cómo se tratan el IVA y los impuestos de pedidos en GBP y USD? Hoy todo paga 21 %. No he asumido ningún tipo fiscal, y la sección 7 lo marca para validar con la gestoría. Es lo más delicado.\n- **Facturas**: si hace falta expresar el IVA también en EUR.\n- **Tarifas de envío**: tarifas y umbral de envío gratis en USD y GBP.\n- **Persistencia de pedidos**: si se van a guardar pedidos y facturas en la base de datos.",
+  "run_id": "T11-sonnet-2",
+  "task": "T11",
+  "category": "dificil",
+  "arm": "sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 92.6,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "PLAN.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "moneda|divisa|currency",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "tipo de cambio|tasa de cambio|exchange",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "Decimal",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "redondeo|redondear",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "migraci[oó]n|ALTER TABLE|esquema",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "pricing",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "repository",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "invoices|factura",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "IVA",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10
+}

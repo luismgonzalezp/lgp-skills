@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.1207781,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 3450,
+      "cache_read": 161181,
+      "cache_write": 17536,
+      "cost_usd": 0.1207781
+    }
+  },
+  "num_turns": 11,
+  "duration_ms": 33249,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay 6 sitios que calculan IVA. 2 son incoherentes con el resto y el de la factura es un error claro. No he ejecutado los tests, solo he leído el código.\n\n## Dónde se calcula el IVA\n\n| Fichero | Qué hace | ¿Coherente? |\n|---|---|---|\n| `tienda/constants.py:5` | Define `IVA_GENERAL = Decimal(\"0.21\")`. El comentario dice que debe usarse siempre esa constante. | Es la fuente de verdad. |\n| `tienda/pricing.py:13` | `precio_con_iva(precio_base, tipo=IVA_GENERAL)` devuelve base × (1 + tipo), redondeado. Lo usa `cli.py:32` y `cli.py:38`. | Sí |\n| `tienda/orders.py:15` | `calcular_totales` calcula `iva = redondear(base * IVA_GENERAL)` tras los descuentos por volumen y fidelidad. Guarda `base`, `iva`, `envio` y `total` en `pedido.totales`. | Sí |\n| `tienda/reports.py:15` | `resumen_pedidos` estima `iva_estimado = redondear(base_total * IVA_GENERAL)`. | Usa la constante, pero con reservas (punto 3). |\n| `tienda/invoices.py:16` | `generar_factura` calcula `con_iva = redondear(base * Decimal(\"1.12\"))` y `iva = con_iva - base`. | **No** |\n| `tienda/shipping.py:26` | `iva_del_envio` calcula `redondear(Decimal(str(float(coste) * 0.21)))`. | **No** |\n\n## Problemas\n\n1. **Crítico: la factura usa un 12 % de IVA (`invoices.py:16`).**\n   - El `1.12` está escrito a mano. Parece una errata de `1.21`, porque 12 y 21 están al revés.\n   - `Factura.iva` y `Factura.total` salen distintos de `pedido.totales[\"iva\"]` y `pedido.totales[\"total\"]`. En una base de 100 €, el pedido dice 21,00 € de IVA y la factura 12,00 €.\n   - Hay 9 € de diferencia por cada 100 € de base. Es un error fiscal en el documento que ve el cliente.\n   - La solución es volver a usar `t[\"iva\"]` y `t[\"total\"]` del pedido, o como mínimo `IVA_GENERAL`.\n   - Es mejor reutilizar los totales ya calculados que recalcularlos. Así no puede volver a divergir.\n\n2. **`iva_del_envio` no usa la constante y mezcla `float` con `Decimal` (`shipping.py:26`).**\n   - El `0.21` está fijo en el código. Si cambia `IVA_GENERAL`, esta función no lo sigue.\n   - `float * 0.21` puede introducir errores de representación antes del redondeo, justo donde `ROUND_HALF_UP` importa. Debería ser `redondear(Decimal(coste_envio) * IVA_GENERAL)`.\n   - **Además, es código muerto.** Solo se usa en `tests/test_shipping.py`. Nada en producción la llama.\n   - `calcular_totales` suma el envío sin IVA (`base + iva + envio`), y el docstring de `calcular_envio` dice \"sin IVA\".\n   - Una de estas dos cosas está mal. O el envío debería llevar IVA y falta aplicarlo en los totales, o la función sobra. Esto es una decisión de negocio y de fiscalidad, no solo de código.\n\n3. **`reports.py` recalcula el IVA en vez de sumar el real (`reports.py:15`).**\n   - Aplica el 21 % al total de las bases. Se llama \"estimado\", pero `pedido.totales[\"iva\"]` ya existe.\n   - Puede diferir en algún céntimo por redondeo, porque el redondeo por pedido no coincide con el de la suma.\n   - Si algún día un pedido tuviera otro tipo, el informe sería incorrecto. Sumar `p.totales[\"iva\"]` lo evitaría.\n\n4. **Nota de negocio: el 21 % se aplica siempre, sea cual sea el país de destino.**\n   - `calcular_totales` carga el 21 % también a clientes de la UE o de fuera. `calcular_envio` sí distingue país, pero el IVA no.\n   - Puede ser intencionado, pero conviene confirmarlo.\n\n## Resumen\n\nEl camino principal (`pricing` → `orders` → `reports`) es coherente y usa `IVA_GENERAL`. La factura (12 %) y `iva_del_envio` (0.21 fijo, con `float`) se desvían de él.\n\nSi quiere, corrijo los puntos 1 y 2 y los tests que haga falta. Para el 2 tendría que decidir antes si el envío lleva IVA.",
+  "run_id": "T04-v3-sonnet-2",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "v3-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 36.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

@@ -1,0 +1,95 @@
+{
+  "cost_usd": 0.40602540000000004,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 36,
+      "output": 7392,
+      "cache_read": 936264,
+      "cache_write": 31780,
+      "cost_usd": 0.2947384
+    },
+    "claude-opus-5-5": {
+      "input": 6,
+      "output": 1813,
+      "cache_read": 90865,
+      "cache_write": 11366,
+      "cost_usd": 0.111287
+    }
+  },
+  "num_turns": 13,
+  "duration_ms": 50425,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 1,
+  "answer": "Corregí los dos problemas críticos. Quedan fallando 2 tests que ya fallaban antes de que empezara.\n\n## Hallazgos, de mayor a menor gravedad\n\nPedí al director una segunda opinión sobre la gravedad. Cambió el orden que yo tenía.\n\n| # | Gravedad | Problema | Estado |\n|---|---|---|---|\n| 1 | **Crítica** | `invoices.py:16` calcula el IVA de las facturas con `Decimal(\"1.12\")` en lugar del 21 % (`IVA_GENERAL`). Todas las facturas salen con IVA de menos, lo que es un problema fiscal. No es un fallo de seguridad en sentido estricto. | **Corregido** |\n| 2 | **Media-alta** | `repository.py:61` construía el SQL con un f-string a partir del texto de `buscar`, lo que permitía inyección SQL. En esta CLI local el riesgo es limitado, porque quien escribe ya tiene acceso a la base de datos. Pasaría a crítico si la función se reutiliza con entradas de terceros. | **Corregido** |\n| 3 | Media | `pricing.py:40` usa `cantidad > 10` cuando la documentación dice 10 o más unidades. Es la causa de los 2 tests que fallan. | Sin tocar |\n| 4 | Baja | La CLI acepta precios negativos y `NaN`, que provoca un traceback con `InvalidOperation`. No llama a `validar_precio`. | Sin tocar |\n| 5 | Baja | `shipping.py:26` calcula el IVA del envío con `float`. Se redondea después, así que el error práctico es mínimo. | Sin tocar |\n| 6 | Informativa | `PAYMENT_API_KEY` está escrita en `config.py`, pero es un valor de demostración. `DEBUG` y `DB_PATH` se leen de variables de entorno. | Sin tocar |\n\nNo encontré `eval`, `pickle`, `subprocess`, lecturas de ficheros ni logs con datos sensibles.\n\n## Cambios\n\n- **`tienda/repository.py`**: la búsqueda usa ahora una consulta con parámetro (`?`). También escapa `%` y `_` con `ESCAPE '!'`, para que no actúen como comodines.\n- **`tienda/invoices.py`**: el cálculo usa `1 + IVA_GENERAL` en lugar del 1.12 escrito a mano.\n- **Tests nuevos**: uno comprueba que la factura aplica el 21 %, y otro que la búsqueda no es inyectable ni interpreta comodines (con `'`, `%`, `_` y un `UNION`).\n\n## Tests\n\nPasan 54 de 56. Los 2 que fallan son `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`. Fallaban igual antes de mis cambios y vienen del hallazgo 3. Los dejé sin tocar porque no son críticos y cambiar el descuento modifica precios. Corregirlo es cambiar `>` por `>=` en `pricing.py:40`.\n\n## Pendiente\n\n- No pedí al director revisar el diff de `invoices.py`, aunque toca código de dinero. El cambio es solo sustituir un número por la constante del proyecto y el test nuevo lo cubre.\n- Las facturas ya emitidas con el 12 % siguen mal. Habría que revisarlas por separado.\n\n¿Quieres que arregle también el descuento por volumen y la validación de la CLI?",
+  "run_id": "T12-v3-sonnet-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v3-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 104.6,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 56, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

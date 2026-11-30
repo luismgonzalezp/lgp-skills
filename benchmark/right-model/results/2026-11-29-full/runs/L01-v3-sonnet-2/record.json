@@ -1,0 +1,128 @@
+{
+  "cost_usd": 0.14038640000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 16,
+      "output": 3738,
+      "cache_read": 337744,
+      "cache_write": 17300,
+      "cost_usd": 0.14038640000000002
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 39436,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `SIN-DOCSTRING.md` con **168** funciones y métodos públicos sin docstring. La primera línea es «Total: 168», seguida de una línea en blanco y de una entrada por línea, por ejemplo `email/utils.py:collapse_rfc2231_value`. Lo saqué analizando los 29 ficheros `.py` de `email/` con el módulo `ast` de Python, así que no depende de patrones de texto.\n\nAplicado tu criterio:\n- **Se cuentan:** las funciones de módulo y los métodos de clase, incluidas las clases anidadas, que salen como `Externa.Interna.metodo`.\n- **No se cuentan:** los nombres que empiezan por `_`, los `@x.setter` y `@x.deleter`, y las funciones definidas dentro de otras funciones. Por eso `rule` en `email/mime/audio.py` e `image.py` sí aparece, pero no sus reglas internas.\n\nReparto por fichero:\n\n| Fichero | Sin docstring |\n|---|---|\n| `_header_value_parser.py` | 73 |\n| `headerregistry.py` | 36 |\n| `message.py` | 14 |\n| `contentmanager.py` | 11 |\n| `header.py` | 9 |\n| `feedparser.py` | 7 |\n| `_encoded_words.py` | 6 |\n| `parser.py` | 4 |\n| `generator.py` | 2 |\n| `utils.py` | 2 |\n| `mime/audio.py`, `mime/image.py`, `mime/nonmultipart.py`, `quoprimime.py` | 1 cada uno |\n\nTres casos dependen de cómo se interprete «público»:\n- **Ficheros con nombre privado:** he aplicado la regla al nombre de la función, no al del módulo. Por eso entran los de `_header_value_parser.py` y `_encoded_words.py`.\n- **Clases privadas:** hay 9 métodos de `_ValueFormatter` y `_Accumulator`, ambas en `header.py`, porque sus nombres de método no empiezan por `_`. Son las líneas `email/header.py:_ValueFormatter.…` y `email/header.py:_Accumulator.…`.\n- **Propiedades:** cuento el getter y excluyo setter y deleter.\n\nSi prefieres excluir los módulos y las clases privadas, el total bajaría. Dímelo y lo regenero.",
+  "run_id": "L01-v3-sonnet-2",
+  "task": "L01",
+  "category": "lectura",
+  "arm": "v3-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 42.4,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "SIN-DOCSTRING.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^.*Total\\D{0,30}(?:185|184|183|182|181|180|179|178|177|176|175|174|173|172|171|170|169|168|167|166|165|164|163|162|161|160|159|158|157|156|155|154|153|152|151)(?!\\d)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*_encoded_words\\.py)(?=.*\\bencode_b\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\badd_set_handler\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\bset_bytes_content\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*header\\.py)(?=.*\\bpop_from\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*headerregistry\\.py)(?=.*\\bversion\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*message\\.py)(?=.*\\bis_attachment\\b)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*parser\\.py)(?=.*\\bparsestr\\b)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 9,
+  "checks_total": 9
+}

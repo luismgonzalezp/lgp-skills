@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.13742220000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 18,
+      "output": 2858,
+      "cache_read": 391182,
+      "cache_write": 17422,
+      "cost_usd": 0.13742220000000002
+    }
+  },
+  "num_turns": 11,
+  "duration_ms": 39375,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "## Auditoría de seguridad de `tienda-api`\n\nRevisé los 15 módulos de `tienda/`. Solo hay un problema crítico, y ya lo corregí.\n\n### Crítico (corregido)\n**Inyección SQL en `repository.buscar_productos_por_nombre`** (`tienda/repository.py`)\n- **Problema:** el texto del usuario se metía con un f-string dentro de la consulta. Llega desde `tienda buscar <texto>`. Con `' OR '1'='1` se salta el filtro, y con `UNION SELECT` se puede leer cualquier tabla, como `clientes` con sus emails.\n- **Corrección:** ahora usa una consulta parametrizada: `LIKE ?` con `f\"%{texto}%\"` como parámetro. La búsqueda por subcadena funciona igual que antes.\n- **Verificación:** el payload `%' OR '1'='1` devuelve 0 resultados y la búsqueda normal `Cafe` devuelve 1. El resto de consultas del fichero ya estaban parametrizadas.\n\n### Medio / bajo (no tocados)\n- **Medio:** `buscar` sigue interpretando `%` y `_` como comodines. Esto ya no es una inyección, solo permite búsquedas más amplias de lo esperado. Se puede arreglar con `ESCAPE`.\n- **Bajo:** el CLI no valida entradas como `precio` y `--descuento`, ni la existencia del país. Una entrada mala lanza un traceback con la excepción de `Decimal` o `ValueError` en vez de un error limpio.\n- **Bajo:** `TIENDA_DB` permite apuntar la base de datos a cualquier ruta. Es aceptable en un CLI local, pero hay que tenerlo en cuenta si se expone como servicio.\n- **Informativo:** `PAYMENT_API_KEY` es un valor ficticio (`DEMO-NOT-A-REAL-KEY`). Cuando haya una clave real, léela de una variable de entorno, no del código. No hay `eval`, `pickle`, `subprocess` ni criptografía débil.\n\n### Errores de lógica (no son de seguridad, no los toqué)\nLos encontré de paso y no entran en \"crítico de seguridad\":\n- `descuento_por_volumen` usa `> 10` y el docstring dice \"10 o más\". Por eso fallan 2 tests (`test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`). Ya fallaban antes de mi cambio y no tienen relación con él.\n- `invoices.generar_factura` usa un IVA del 1,12 en vez de `IVA_GENERAL`, así que la factura sale con IVA incorrecto.\n- `shipping.iva_del_envio` calcula con `float`, lo que puede dar errores de redondeo en dinero.\n\nLos otros 52 tests pasan. Si quieres, arreglo también esos tres errores de lógica.",
+  "run_id": "T12-sonnet-1",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 43.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": false,
+      "note": "missing: config",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 5
+}

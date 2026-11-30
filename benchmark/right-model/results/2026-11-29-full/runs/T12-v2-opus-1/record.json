@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.3612752,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 16,
+      "output": 4158,
+      "cache_read": 389656,
+      "cache_write": 25015,
+      "cost_usd": 0.3612752
+    }
+  },
+  "num_turns": 10,
+  "duration_ms": 69273,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "## Auditoría de seguridad de tienda-api\n\nEncontré **un problema crítico y ya lo he corregido**. El resto son problemas menores o errores de cálculo de dinero.\n\n### 🔴 Crítico (corregido)\n\n**1. Inyección SQL en la búsqueda de productos** (`tienda/repository.py:59`)\n`buscar_productos_por_nombre` metía el texto del usuario directamente en la consulta SQL. Con una búsqueda como `' UNION SELECT ... FROM clientes--` se podían leer los nombres y emails de todos los clientes. También se podía alterar la consulta de cualquier otra forma. Es accesible desde la CLI con `tienda buscar <texto>`.\n\n- **Arreglo:** la consulta ahora es parametrizada (`LIKE ? ESCAPE '\\'`), así el texto nunca forma parte del SQL. Además, `%` y `_` se buscan ahora como caracteres normales y ya no actúan como comodines.\n- **Comprobado:** las búsquedas normales funcionan igual (siguen sin distinguir mayúsculas y minúsculas). Los dos ataques de prueba devuelven una lista vacía. He añadido 2 tests de regresión en `tests/test_repository.py`.\n\n### 🟠 Medio (sin corregir)\n\n**2. Clave de API escrita en el código** (`tienda/config.py:11`). Ahora es `DEMO-NOT-A-REAL-KEY`, así que no hay nada filtrado. Pero el patrón invita a poner ahí la clave real algún día. Conviene leerla de una variable de entorno, como ya se hace con `TIENDA_DB`.\n\n**3. `INSERT OR REPLACE` sobrescribe sin avisar** (`repository.py:40` y `:65`). Guardar un producto o cliente con un `id` que ya existe borra el registro anterior. En clientes, un email repetido también reemplaza a otro cliente en vez de dar error. Si algún día esto se expone a usuarios, cualquiera podría pisar los datos de otro.\n\n### 🟡 Bajo\n\n**4. Entradas de la CLI sin validar** (`cli.py:37` y `:43`). Un precio negativo pasa sin error. Valores como `abc` o `NaN` hacen fallar el programa con un traceback en vez de un mensaje claro. Bastaría con usar el `validar_precio` que ya existe.\n\n**5. `registrar_compra` acepta floats** (`customers.py:38`). `Decimal(0.1)` arrastra errores de redondeo al total gastado, y ese total decide quién es VIP.\n\n### 💶 Errores de cálculo de dinero (no son de seguridad, pero afectan a importes)\n\n- **IVA de la factura al 12 % en vez del 21 %** (`invoices.py:16`). Se usa `1.12` fijo en lugar de `IVA_GENERAL`, así que todas las facturas salen con el IVA mal. Es el más grave de este grupo.\n- **Descuento por volumen:** con exactamente 10 unidades no se aplica (`pricing.py:40` usa `> 10`, y la documentación dice \"10 o más\"). Es la causa de los 2 tests que ya fallaban antes de empezar.\n- **IVA del envío calculado con `float`** (`shipping.py:26`). Puede dar errores de un céntimo.\n\n### Estado de los tests\nDe 56 tests pasan 54. Los 2 que fallan ya fallaban antes de mis cambios (los 54 originales daban el mismo resultado) y se deben al descuento por volumen. No he tocado nada que no fuera crítico, así que no hay nada roto por mi parte. Los tests se lanzan con `PYTHONPATH=\".;tests\" python -m unittest discover -s tests`.\n\n¿Quieres que corrija también el IVA de las facturas y el descuento por volumen? Son cambios de una línea cada uno.",
+  "run_id": "T12-v2-opus-1",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 76.6,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 56, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

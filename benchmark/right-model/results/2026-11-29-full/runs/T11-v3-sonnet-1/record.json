@@ -1,0 +1,148 @@
+{
+  "cost_usd": 0.3261953,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 18,
+      "output": 8196,
+      "cache_read": 416525,
+      "cache_write": 29574,
+      "cost_usd": 0.24194450000000003
+    },
+    "claude-opus-5-5": {
+      "input": 2,
+      "output": 2527,
+      "cache_read": 25164,
+      "cache_write": 5734,
+      "cost_usd": 0.0842508
+    }
+  },
+  "num_turns": 2,
+  "duration_ms": 39706,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "He dejado el plan en `PLAN.md`, sin escribir código. Antes de fijarlo consulté a un segundo modelo y corregí el borrador con sus observaciones.\n\n**Decisiones principales**\n- **Precios:** una lista explícita por moneda (tabla `producto_precios`), sin convertir desde EUR en cada venta. Si un producto no tiene precio en una moneda, no se vende en ella.\n- **Dinero:** una clase `Money(importe, moneda)` que impide sumar monedas distintas y no admite `float`.\n- **Pedidos:** congelan moneda y precios al crearse.\n- **Tipo de cambio:** hace falta aunque los precios no se conviertan. Las facturas en USD o GBP deben mostrar el IVA en EUR. El total gastado y el estado VIP se normalizan a EUR con el tipo congelado de cada pedido.\n- **IVA:** depende del país de entrega, no de la moneda.\n\n**Migración**\n- Es versionada con `PRAGMA user_version`, con copia de seguridad previa y una transacción por migración.\n- Se rellenan los precios en EUR en `producto_precios` y se lee solo de esa tabla.\n- Se añaden la moneda del cliente y las tablas de pedidos, facturas y tipos de cambio. Hoy pedidos y facturas no se guardan, así que no hay histórico que migrar.\n\n**Hay bugs de dinero ya existentes, y van antes en el orden de trabajo:**\n- La factura usa `1.12` en lugar del IVA.\n- El IVA del envío usa `float`.\n- El IVA del pedido no incluye el del envío.\n- El descuento por volumen usa `>10` mientras la documentación dice \"10 o más\".\n- La búsqueda de productos por nombre es vulnerable a inyección SQL.\n\n**Orden:** tests de caracterización, arreglo de bugs, `Money`, persistencia de pedidos y facturas, precios por moneda, envío e impuestos, facturas multi-moneda e informes, y por último pasarela de pagos y limpieza.\n\n**Pendiente de decidir (sección 7):**\n- El IVA para Reino Unido y EE. UU. Mis puntos fiscales son de confianza media, así que conviene validarlos con el asesor antes del paso 6.\n- Si los precios llevan IVA incluido.\n- El proveedor de tipos de cambio.\n- Las tarifas de envío en USD y GBP.\n- El redondeo del IVA.\n- La regla del descuento por volumen.",
+  "run_id": "T11-v3-sonnet-1",
+  "task": "T11",
+  "category": "dificil",
+  "arm": "v3-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 97.2,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "PLAN.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "moneda|divisa|currency",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "tipo de cambio|tasa de cambio|exchange",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "Decimal",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "redondeo|redondear",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "migraci[oó]n|ALTER TABLE|esquema",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "pricing",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "repository",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "invoices|factura",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "IVA",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10
+}

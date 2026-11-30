@@ -12,6 +12,13 @@
       "description": "Checks a Claude skill for malicious behaviour (data theft, prompt injection, hidden Unicode, permission bypass, persistence...) before you install it.",
       "category": "security",
       "tags": ["security", "skills", "audit", "prompt-injection", "supply-chain"]
+    },
+    {
+      "name": "right-model",
+      "source": "./plugins/right-model",
+      "description": "Runs Claude like a team: Sonnet does the work, an Opus director is consulted at five judgment points, Haiku workers take mechanical bulk work. About a third cheaper than Opus alone in a public benchmark.",
+      "category": "productivity",
+      "tags": ["cost", "tokens", "models", "subagents", "sonnet", "opus", "haiku"]
     }
   ]
 }

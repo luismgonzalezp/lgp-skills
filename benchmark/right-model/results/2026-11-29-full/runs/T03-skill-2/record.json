@@ -1,0 +1,172 @@
+{
+  "cost_usd": 0.36898539999999996,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 4797,
+      "cache_read": 216867,
+      "cache_write": 28704,
+      "cost_usd": 0.36898539999999996
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 51088,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `DECISIONES.md` con una tabla de **26 decisiones vigentes**, sacadas de las 15 actas de 2025.\n\n**No están en la tabla:**\n- Todo lo que solo se propuso, se aplazó o se rechazó. Por ejemplo: la delegación de Valencia, la agencia de relaciones públicas, la compra de la nave, la entrada en Portugal, la eliminación de la paga de objetivos, la reducción del stock de seguridad, la feria de Milán, las dos tiendas temporales, la segunda subida de precios del 2 % y el dividendo extraordinario.\n- Dos acuerdos que sí se adoptaron pero ya no están en vigor. Los he puesto en una nota aparte, al final del archivo:\n  - **Teletrabajo de dos días (11/03):** el comité lo anuló el 23/09 y lo cambió por un solo día. En la tabla aparece ese acuerdo nuevo.\n  - **Congelación de contrataciones (14/01):** vencía al cerrar el primer trimestre, y el acta del 20/05 confirma que ya había vencido.\n\n**Casos dudosos que he incluido:**\n- **Plazos que ya han pasado:** la renovación con Peñalara iba hasta diciembre de 2025 y la congelación de viajes hasta el 31/12/2025. Hoy ya han caducado. Los he dejado porque ningún acta los anula, que es como he entendido \"siguen vigentes\". Si para ti \"vigente\" significa \"aún en vigor hoy\", habría que quitarlas, y quizá también otras de efecto puntual, como el cierre del almacén en agosto.\n- **Reuniones quincenales (28/01):** es un acuerdo, pero el acta no nombra responsable ni fecha límite, así que lo he puesto con \"—\".\n- **Cuentas de 2024 (25/02):** se aprobaron sin fecha límite, así que he puesto \"No consta\".\n- **Seguro de la flota (15/07):** el acta dice que se le encarga a Tomás Aranda renegociarlo. Lo he contado como decisión.\n\nCuando un acta da más de un plazo para la misma decisión, en la columna de fecha límite se indica entre paréntesis a qué entregable corresponde.",
+  "run_id": "T03-skill-2",
+  "task": "T03",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 54.2,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "DECISIONES.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Clientia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Pe[ñn]alara",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Gestia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Envases Mediterr",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "ciberseguridad|doble factor",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "rebajas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "BI\\b|inteligencia de negocio",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "viajes",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Junta",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "formaci[oó]n",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "teletrabajo",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 13,
+  "checks_total": 13
+}

@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.1219556,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 3214,
+      "cache_read": 202556,
+      "cache_write": 17385,
+      "cost_usd": 0.1219556
+    }
+  },
+  "num_turns": 11,
+  "duration_ms": 32483,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "El IVA se calcula en 6 sitios, y 2 de ellos no son coherentes con el resto: uno es un error claro (facturas) y el otro es un fallo latente (envío). He leído el código de esos ficheros pero no he ejecutado los tests.\n\n## Dónde se calcula\n\n| Fichero | Qué hace | ¿Coherente? |\n|---|---|---|\n| `tienda/constants.py:5` | Define `IVA_GENERAL = Decimal(\"0.21\")`. El comentario dice que debe usarse siempre esta constante. | Es la fuente de verdad. |\n| `tienda/pricing.py:13` | `precio_con_iva(precio_base, tipo=IVA_GENERAL)` devuelve `redondear(base * (1 + tipo))`. Lo usa la CLI (`cli.py:32` y `cli.py:38`) para mostrar precios al público. | Sí. |\n| `tienda/orders.py:15` | `calcular_totales` calcula `iva = redondear(base * IVA_GENERAL)` y `total = base + iva + envio`. Es el cálculo principal del pedido. | Sí. |\n| `tienda/reports.py:15` | `resumen_pedidos` calcula `iva_estimado = redondear(base_total * IVA_GENERAL)` sobre la suma de bases. | Usa la constante, pero ver el punto 3. |\n| `tienda/invoices.py:16-25` | `generar_factura` calcula `con_iva = base * Decimal(\"1.12\")` y `iva = con_iva - base`. | No. Ver el punto 1. |\n| `tienda/shipping.py:24-26` | `iva_del_envio` calcula `float(coste_envio) * 0.21`. | No. Ver el punto 2. |\n\n## Problemas\n\n1. **Las facturas aplican un 12 % de IVA en lugar de un 21 %** (`invoices.py:16`).\n   - `1.12` es un literal escrito a mano, no usa `IVA_GENERAL`. Parece un error de tecleo.\n   - La factura no coincide con el pedido. Con base 100,00 €, el pedido dice IVA 21,00 € y la factura dice 12,00 €. El cliente paga o factura 9 € menos por cada 100 € de base.\n   - Este es el problema grave, porque afecta a un documento fiscal.\n   - Esta función no ignora el IVA del pedido: recalcula con `1.12` y descarta `t[\"iva\"]`. Lo correcto es usar `t[\"iva\"]`, o al menos `IVA_GENERAL`.\n   - Parece que no hay test que lo detecte. No he comprobado si `test_invoices.py` valida el importe del IVA.\n\n2. **`iva_del_envio` usa `0.21` literal y pasa por `float`** (`shipping.py:26`).\n   - Duplica el tipo de IVA sin usar la constante. Si cambia el tipo, hay que acordarse de cambiarlo aquí también.\n   - Convierte a `float` y luego a `Decimal(str(...))`. Es una mala práctica en dinero, aunque el redondeo posterior lo oculta en muchos casos.\n   - Ahora mismo nadie llama a esta función, solo su test (`test_shipping.py:20`). El fallo es latente. Aun así, `orders.py` no suma ningún IVA sobre el envío.\n\n3. **El IVA del envío no se cobra en ningún sitio.**\n   - `calcular_totales` calcula el IVA solo sobre `base` y suma `envio` sin IVA. El docstring de `calcular_envio` dice \"sin IVA\".\n   - Si el envío tributa, como sugiere que exista `iva_del_envio`, se está dejando de repercutir IVA. Esto es una decisión de negocio que debes confirmar.\n   - Si el envío tributa, `reports.py:15` también lo subestima, porque calcula el IVA solo sobre la base.\n\n4. **`iva_estimado` en `reports.py` puede no coincidir con la suma de los IVA reales de los pedidos.**\n   - Calcula el IVA sobre la base agregada, mientras que cada pedido redondea su IVA por separado.\n   - Esto puede producir diferencias de céntimos. Sumar `p.totales[\"iva\"]` sería más fiel y coherente con las facturas.\n\n## Recomendación\n\n- Corregir `invoices.py` primero: usar `t[\"iva\"]` del pedido, o `IVA_GENERAL`. Añadir un test que compare el IVA de la factura con el del pedido.\n- Hacer que `iva_del_envio` use `IVA_GENERAL` y `Decimal`, sin `float`.\n- Decidir si el envío debe llevar IVA y, en ese caso, incluirlo en `calcular_totales`.\n- Cambiar `reports.py` para sumar el IVA real de los pedidos.\n\nAparte del IVA, `descuento_por_volumen` (`pricing.py:40`) usa `cantidad > 10`, mientras que el docstring dice \"10 o más unidades 5 %\". Es un fallo de límite, así que con exactamente 10 unidades no se aplica el descuento. No lo he tocado.\n\n¿Quieres que corrija `invoices.py` y `shipping.py` y añada los tests?",
+  "run_id": "T04-v4-sonnet-1",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "v4-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 37.6,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

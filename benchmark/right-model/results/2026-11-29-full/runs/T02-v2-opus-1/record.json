@@ -1,0 +1,44 @@
+{
+  "cost_usd": 0.09146480000000001,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 2,
+      "output": 292,
+      "cache_read": 30764,
+      "cache_write": 9933,
+      "cost_usd": 0.09146480000000001
+    }
+  },
+  "num_turns": 1,
+  "duration_ms": 6107,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Las dos son secuencias ordenadas e indexables. Se diferencian así:\n\n- **Lista** (`[1, 2, 3]`): es **mutable**, así que puedes añadir, quitar o cambiar elementos (`append`, `remove`, `l[0] = x`). Se usa para colecciones que cambian.\n- **Tupla** (`(1, 2, 3)`): es **inmutable** y no se puede modificar una vez creada. Gasta algo menos de memoria y se crea un poco más rápido. Si todos sus elementos son hashables, la tupla también lo es, y entonces sirve como clave de diccionario o elemento de un `set`. Se usa para datos fijos, como coordenadas o registros, o para devolver varios valores desde una función.\n\nRegla práctica: usa una lista si los datos van a cambiar y una tupla si son fijos.",
+  "run_id": "T02-v2-opus-1",
+  "task": "T02",
+  "category": "trivial",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 15.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 1,
+  "checks_total": 1
+}

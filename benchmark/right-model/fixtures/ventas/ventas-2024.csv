@@ -1,0 +1,561 @@
+fecha,producto,categoria,unidades,precio_unitario,region
+2024-01-01,Juego de Sábanas Lino,Textil,7,48.00,Este
+2024-01-01,Batidora Mini Pop,Electrodomésticos,3,39.90,Centro
+2024-01-01,Juego de Sartenes Roble,Menaje,4,54.00,Centro
+2024-01-02,Horno Compacto Brisa,Electrodomésticos,3,199.00,Oeste
+2024-01-03,Tarros Hermeticos Set 6,Menaje,9,18.90,Sur
+2024-01-03,Juego de Sartenes Roble,Menaje,4,54.00,Centro
+2024-01-03,Robot de Cocina Zeta,Electrodomésticos,1,289.00,Este
+2024-01-04,Tarros Hermeticos Set 6,Menaje,9,18.90,Este
+2024-01-04,Juego de Sartenes Roble,Menaje,6,54.00,Sur
+2024-01-05,Edredón Nórdico Plus,Textil,4,95.00,Centro
+2024-01-05,Juego de Sartenes Roble,Menaje,4,54.00,Oeste
+2024-01-06,Cortina Opaca Bruma,Textil,4,35.00,Oeste
+2024-01-06,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-01-06,Batidora Mini Pop,Electrodomésticos,10,39.90,Sur
+2024-01-06,Aspiradora Vento,Electrodomésticos,3,129.00,Centro
+2024-01-06,Horno Compacto Brisa,Electrodomésticos,3,199.00,Oeste
+2024-01-09,Batidora Mini Pop,Electrodomésticos,5,39.90,Este
+2024-01-10,Toallas Algodón Pack 4,Textil,11,29.90,Norte
+2024-01-10,Vajilla Costa 24 piezas,Menaje,6,86.00,Este
+2024-01-12,Toallas Algodón Pack 4,Textil,11,29.90,Sur
+2024-01-13,Vajilla Costa 24 piezas,Menaje,6,86.00,Este
+2024-01-13,Toallas Algodón Pack 4,Textil,10,29.90,Oeste
+2024-01-13,Juego de Sábanas Lino,Textil,5,48.00,Sur
+2024-01-14,Horno Compacto Brisa,Electrodomésticos,2,199.00,Este
+2024-01-15,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Oeste
+2024-01-16,Toallas Algodón Pack 4,Textil,10,29.90,Este
+2024-01-16,Vajilla Costa 24 piezas,Menaje,6,86.00,Oeste
+2024-01-16,Juego de Sábanas Lino,Textil,6,48.00,Este
+2024-01-16,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Norte
+2024-01-16,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Este
+2024-01-17,Vajilla Costa 24 piezas,Menaje,6,86.00,Oeste
+2024-01-18,Cuchillos Chef Serie 5,Menaje,4,72.50,Este
+2024-01-18,Horno Compacto Brisa,Electrodomésticos,2,199.00,Norte
+2024-01-19,Juego de Sartenes Roble,Menaje,8,54.00,Centro
+2024-01-19,Tarros Hermeticos Set 6,Menaje,8,18.90,Centro
+2024-01-20,Horno Compacto Brisa,Electrodomésticos,2,199.00,Sur
+2024-01-20,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Centro
+2024-01-21,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-01-21,Juego de Sartenes Roble,Menaje,7,54.00,Norte
+2024-01-21,Horno Compacto Brisa,Electrodomésticos,6,199.00,Centro
+2024-01-21,Toallas Algodón Pack 4,Textil,7,29.90,Este
+2024-01-21,Juego de Sartenes Roble,Menaje,5,54.00,Sur
+2024-01-22,Toallas Algodón Pack 4,Textil,1,29.90,Este
+2024-01-22,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-01-22,Tarros Hermeticos Set 6,Menaje,11,18.90,Sur
+2024-01-24,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Sur
+2024-01-24,Tarros Hermeticos Set 6,Menaje,11,18.90,Norte
+2024-01-24,Tabla de Corte Bambú,Menaje,2,14.50,Sur
+2024-01-25,Toallas Algodón Pack 4,Textil,8,29.90,Este
+2024-01-25,Juego de Sábanas Lino,Textil,4,48.00,Norte
+2024-01-26,Horno Compacto Brisa,Electrodomésticos,5,199.00,Norte
+2024-01-27,Batidora Mini Pop,Electrodomésticos,10,39.90,Centro
+2024-01-28,Tabla de Corte Bambú,Menaje,2,14.50,Centro
+2024-01-28,Cafetera Industrial Aurora,Electrodomésticos,1,420.00,Sur
+2024-01-29,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Este
+2024-01-29,Horno Compacto Brisa,Electrodomésticos,2,199.00,Oeste
+2024-02-01,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Oeste
+2024-02-01,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Oeste
+2024-02-02,Tarros Hermeticos Set 6,Menaje,14,18.90,Este
+2024-02-02,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-02-03,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Este
+2024-02-05,Tarros Hermeticos Set 6,Menaje,11,18.90,Sur
+2024-02-07,Edredón Nórdico Plus,Textil,3,95.00,Este
+2024-02-08,Aspiradora Vento,Electrodomésticos,5,129.00,Oeste
+2024-02-08,Horno Compacto Brisa,Electrodomésticos,3,199.00,Este
+2024-02-09,Cuchillos Chef Serie 5,Menaje,1,72.50,Oeste
+2024-02-10,Juego de Sábanas Lino,Textil,9,48.00,Este
+2024-02-12,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Norte
+2024-02-12,Tarros Hermeticos Set 6,Menaje,13,18.90,Centro
+2024-02-12,Aspiradora Vento,Electrodomésticos,5,129.00,Sur
+2024-02-12,Edredón Nórdico Plus,Textil,2,95.00,Oeste
+2024-02-13,Horno Compacto Brisa,Electrodomésticos,2,199.00,Este
+2024-02-15,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Norte
+2024-02-16,Horno Compacto Brisa,Electrodomésticos,3,199.00,Centro
+2024-02-16,Vajilla Costa 24 piezas,Menaje,4,86.00,Norte
+2024-02-16,Batidora Mini Pop,Electrodomésticos,2,39.90,Oeste
+2024-02-18,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Centro
+2024-02-19,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Norte
+2024-02-20,Vajilla Costa 24 piezas,Menaje,4,86.00,Oeste
+2024-02-20,Cortina Opaca Bruma,Textil,5,35.00,Norte
+2024-02-20,Toallas Algodón Pack 4,Textil,8,29.90,Oeste
+2024-02-20,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-02-20,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Centro
+2024-02-21,Horno Compacto Brisa,Electrodomésticos,3,199.00,Centro
+2024-02-22,Aspiradora Vento,Electrodomésticos,4,129.00,Norte
+2024-02-26,Horno Compacto Brisa,Electrodomésticos,4,199.00,Este
+2024-02-29,Batidora Mini Pop,Electrodomésticos,3,39.90,Oeste
+2024-02-29,Edredón Nórdico Plus,Textil,3,95.00,Este
+2024-03-01,Batidora Mini Pop,Electrodomésticos,5,39.90,Este
+2024-03-01,Cafetera Industrial Aurora,Electrodomésticos,5,420.00,Oeste
+2024-03-01,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-03-01,Vajilla Costa 24 piezas,Menaje,4,86.00,Centro
+2024-03-02,Tarros Hermeticos Set 6,Menaje,12,18.90,Sur
+2024-03-02,Aspiradora Vento,Electrodomésticos,5,129.00,Sur
+2024-03-04,Edredón Nórdico Plus,Textil,4,95.00,Oeste
+2024-03-04,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Norte
+2024-03-04,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-03-09,Toallas Algodón Pack 4,Textil,11,29.90,Este
+2024-03-09,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Oeste
+2024-03-09,Horno Compacto Brisa,Electrodomésticos,3,199.00,Norte
+2024-03-10,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Centro
+2024-03-11,Cuchillos Chef Serie 5,Menaje,6,72.50,Este
+2024-03-12,Juego de Sábanas Lino,Textil,6,48.00,Este
+2024-03-13,Tarros Hermeticos Set 6,Menaje,10,18.90,Este
+2024-03-16,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Sur
+2024-03-16,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Este
+2024-03-18,Batidora Mini Pop,Electrodomésticos,11,39.90,Sur
+2024-03-19,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-03-21,Vajilla Costa 24 piezas,Menaje,5,86.00,Oeste
+2024-03-21,Juego de Sartenes Roble,Menaje,7,54.00,Norte
+2024-03-21,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Norte
+2024-03-22,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Oeste
+2024-03-22,Horno Compacto Brisa,Electrodomésticos,2,199.00,Sur
+2024-03-22,Batidora Mini Pop,Electrodomésticos,5,39.90,Norte
+2024-03-23,Juego de Sartenes Roble,Menaje,7,54.00,Centro
+2024-03-23,Batidora Mini Pop,Electrodomésticos,3,39.90,Oeste
+2024-03-23,Tabla de Corte Bambú,Menaje,9,14.50,Este
+2024-03-24,Tabla de Corte Bambú,Menaje,5,14.50,Sur
+2024-03-25,Aspiradora Vento,Electrodomésticos,5,129.00,Sur
+2024-03-25,Batidora Mini Pop,Electrodomésticos,5,39.90,Este
+2024-03-25,Aspiradora Vento,Electrodomésticos,6,129.00,Centro
+2024-03-25,Aspiradora Vento,Electrodomésticos,6,129.00,Sur
+2024-03-25,Juego de Sábanas Lino,Textil,5,48.00,Este
+2024-03-26,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Centro
+2024-03-27,Vajilla Costa 24 piezas,Menaje,1,86.00,Norte
+2024-03-30,Cortina Opaca Bruma,Textil,5,35.00,Sur
+2024-03-30,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Oeste
+2024-03-30,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Oeste
+2024-04-01,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Sur
+2024-04-01,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Este
+2024-04-01,Tarros Hermeticos Set 6,Menaje,14,18.90,Centro
+2024-04-01,Cortina Opaca Bruma,Textil,7,35.00,Norte
+2024-04-03,Horno Compacto Brisa,Electrodomésticos,2,199.00,Norte
+2024-04-03,Juego de Sartenes Roble,Menaje,4,54.00,Norte
+2024-04-04,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Norte
+2024-04-04,Juego de Sábanas Lino,Textil,4,48.00,Centro
+2024-04-04,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Centro
+2024-04-05,Cuchillos Chef Serie 5,Menaje,4,72.50,Norte
+2024-04-05,Cafetera Industrial Aurora,Electrodomésticos,1,420.00,Este
+2024-04-05,Juego de Sábanas Lino,Textil,4,48.00,Oeste
+2024-04-05,Vajilla Costa 24 piezas,Menaje,4,86.00,Este
+2024-04-06,Juego de Sartenes Roble,Menaje,5,54.00,Sur
+2024-04-06,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Este
+2024-04-06,Vajilla Costa 24 piezas,Menaje,2,86.00,Este
+2024-04-06,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Sur
+2024-04-08,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Sur
+2024-04-09,Tarros Hermeticos Set 6,Menaje,19,18.90,Centro
+2024-04-09,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-04-09,Cortina Opaca Bruma,Textil,5,35.00,Norte
+2024-04-10,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Oeste
+2024-04-10,Horno Compacto Brisa,Electrodomésticos,1,199.00,Norte
+2024-04-10,Horno Compacto Brisa,Electrodomésticos,3,199.00,Este
+2024-04-11,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-04-12,Tarros Hermeticos Set 6,Menaje,12,18.90,Oeste
+2024-04-12,Cuchillos Chef Serie 5,Menaje,5,72.50,Centro
+2024-04-12,Toallas Algodón Pack 4,Textil,7,29.90,Sur
+2024-04-13,Tarros Hermeticos Set 6,Menaje,7,18.90,Sur
+2024-04-13,Toallas Algodón Pack 4,Textil,6,29.90,Este
+2024-04-13,Tabla de Corte Bambú,Menaje,18,14.50,Oeste
+2024-04-13,Juego de Sábanas Lino,Textil,6,48.00,Sur
+2024-04-14,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Oeste
+2024-04-16,Cortina Opaca Bruma,Textil,4,35.00,Este
+2024-04-17,Toallas Algodón Pack 4,Textil,9,29.90,Sur
+2024-04-18,Toallas Algodón Pack 4,Textil,5,29.90,Centro
+2024-04-18,Edredón Nórdico Plus,Textil,2,95.00,Sur
+2024-04-19,Batidora Mini Pop,Electrodomésticos,4,39.90,Centro
+2024-04-19,Aspiradora Vento,Electrodomésticos,3,129.00,Norte
+2024-04-19,Batidora Mini Pop,Electrodomésticos,8,39.90,Centro
+2024-04-20,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-04-21,Horno Compacto Brisa,Electrodomésticos,3,199.00,Oeste
+2024-04-21,Vajilla Costa 24 piezas,Menaje,3,86.00,Centro
+2024-04-23,Aspiradora Vento,Electrodomésticos,4,129.00,Este
+2024-04-24,Batidora Mini Pop,Electrodomésticos,6,39.90,Centro
+2024-04-25,Tarros Hermeticos Set 6,Menaje,10,18.90,Este
+2024-04-25,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-04-25,Tabla de Corte Bambú,Menaje,9,14.50,Norte
+2024-04-25,Toallas Algodón Pack 4,Textil,9,29.90,Este
+2024-04-25,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-04-26,Horno Compacto Brisa,Electrodomésticos,3,199.00,Este
+2024-04-26,Tarros Hermeticos Set 6,Menaje,9,18.90,Oeste
+2024-04-26,Aspiradora Vento,Electrodomésticos,1,129.00,Este
+2024-04-26,Edredón Nórdico Plus,Textil,3,95.00,Oeste
+2024-04-29,Vajilla Costa 24 piezas,Menaje,4,86.00,Norte
+2024-04-29,Cortina Opaca Bruma,Textil,8,35.00,Norte
+2024-05-01,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-05-01,Tabla de Corte Bambú,Menaje,17,14.50,Centro
+2024-05-03,Juego de Sartenes Roble,Menaje,7,54.00,Centro
+2024-05-03,Edredón Nórdico Plus,Textil,3,95.00,Centro
+2024-05-05,Horno Compacto Brisa,Electrodomésticos,3,199.00,Centro
+2024-05-06,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Este
+2024-05-07,Tarros Hermeticos Set 6,Menaje,8,18.90,Centro
+2024-05-07,Edredón Nórdico Plus,Textil,2,95.00,Norte
+2024-05-09,Juego de Sartenes Roble,Menaje,7,54.00,Centro
+2024-05-11,Horno Compacto Brisa,Electrodomésticos,3,199.00,Norte
+2024-05-13,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Norte
+2024-05-14,Toallas Algodón Pack 4,Textil,9,29.90,Centro
+2024-05-14,Edredón Nórdico Plus,Textil,2,95.00,Norte
+2024-05-14,Aspiradora Vento,Electrodomésticos,4,129.00,Sur
+2024-05-15,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Sur
+2024-05-15,Batidora Mini Pop,Electrodomésticos,6,39.90,Este
+2024-05-17,Toallas Algodón Pack 4,Textil,9,29.90,Este
+2024-05-18,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Sur
+2024-05-19,Juego de Sábanas Lino,Textil,3,48.00,Norte
+2024-05-22,Aspiradora Vento,Electrodomésticos,5,129.00,Este
+2024-05-23,Vajilla Costa 24 piezas,Menaje,5,86.00,Sur
+2024-05-25,Juego de Sábanas Lino,Textil,6,48.00,Sur
+2024-05-25,Batidora Mini Pop,Electrodomésticos,5,39.90,Oeste
+2024-05-27,Aspiradora Vento,Electrodomésticos,5,129.00,Este
+2024-05-27,Batidora Mini Pop,Electrodomésticos,8,39.90,Centro
+2024-05-29,Horno Compacto Brisa,Electrodomésticos,5,199.00,Oeste
+2024-05-30,Batidora Mini Pop,Electrodomésticos,4,39.90,Oeste
+2024-05-31,Tarros Hermeticos Set 6,Menaje,6,18.90,Oeste
+2024-06-01,Cuchillos Chef Serie 5,Menaje,7,72.50,Sur
+2024-06-01,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Sur
+2024-06-02,Robot de Cocina Zeta,Electrodomésticos,1,289.00,Este
+2024-06-02,Cortina Opaca Bruma,Textil,2,35.00,Norte
+2024-06-02,Aspiradora Vento,Electrodomésticos,5,129.00,Centro
+2024-06-03,Aspiradora Vento,Electrodomésticos,3,129.00,Centro
+2024-06-03,Tabla de Corte Bambú,Menaje,12,14.50,Oeste
+2024-06-03,Horno Compacto Brisa,Electrodomésticos,4,199.00,Sur
+2024-06-04,Cuchillos Chef Serie 5,Menaje,5,72.50,Norte
+2024-06-04,Cuchillos Chef Serie 5,Menaje,2,72.50,Oeste
+2024-06-05,Aspiradora Vento,Electrodomésticos,3,129.00,Sur
+2024-06-05,Cortina Opaca Bruma,Textil,6,35.00,Este
+2024-06-06,Cortina Opaca Bruma,Textil,4,35.00,Sur
+2024-06-06,Edredón Nórdico Plus,Textil,3,95.00,Este
+2024-06-07,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Sur
+2024-06-08,Toallas Algodón Pack 4,Textil,9,29.90,Este
+2024-06-08,Cortina Opaca Bruma,Textil,11,35.00,Oeste
+2024-06-08,Edredón Nórdico Plus,Textil,3,95.00,Sur
+2024-06-08,Cortina Opaca Bruma,Textil,9,35.00,Norte
+2024-06-09,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Este
+2024-06-09,Juego de Sábanas Lino,Textil,5,48.00,Centro
+2024-06-09,Aspiradora Vento,Electrodomésticos,6,129.00,Oeste
+2024-06-09,Juego de Sábanas Lino,Textil,4,48.00,Este
+2024-06-11,Batidora Mini Pop,Electrodomésticos,9,39.90,Sur
+2024-06-11,Aspiradora Vento,Electrodomésticos,5,129.00,Este
+2024-06-11,Toallas Algodón Pack 4,Textil,9,29.90,Este
+2024-06-11,Juego de Sábanas Lino,Textil,6,48.00,Norte
+2024-06-11,Tarros Hermeticos Set 6,Menaje,8,18.90,Sur
+2024-06-12,Edredón Nórdico Plus,Textil,3,95.00,Este
+2024-06-13,Cafetera Industrial Aurora,Electrodomésticos,1,420.00,Sur
+2024-06-13,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-06-13,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-06-14,Toallas Algodón Pack 4,Textil,8,29.90,Centro
+2024-06-15,Cuchillos Chef Serie 5,Menaje,6,72.50,Sur
+2024-06-16,Tarros Hermeticos Set 6,Menaje,6,18.90,Oeste
+2024-06-17,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Norte
+2024-06-19,Toallas Algodón Pack 4,Textil,6,29.90,Este
+2024-06-21,Tarros Hermeticos Set 6,Menaje,10,18.90,Este
+2024-06-21,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-06-21,Toallas Algodón Pack 4,Textil,7,29.90,Sur
+2024-06-21,Juego de Sartenes Roble,Menaje,7,54.00,Centro
+2024-06-22,Juego de Sábanas Lino,Textil,6,48.00,Centro
+2024-06-23,Tarros Hermeticos Set 6,Menaje,14,18.90,Sur
+2024-06-24,Juego de Sartenes Roble,Menaje,3,54.00,Este
+2024-06-24,Tarros Hermeticos Set 6,Menaje,6,18.90,Centro
+2024-06-26,Aspiradora Vento,Electrodomésticos,7,129.00,Oeste
+2024-06-27,Aspiradora Vento,Electrodomésticos,4,129.00,Sur
+2024-06-29,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Norte
+2024-06-30,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Oeste
+2024-06-30,Tabla de Corte Bambú,Menaje,9,14.50,Este
+2024-06-30,Aspiradora Vento,Electrodomésticos,4,129.00,Sur
+2024-07-01,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-07-02,Juego de Sartenes Roble,Menaje,5,54.00,Sur
+2024-07-02,Vajilla Costa 24 piezas,Menaje,2,86.00,Este
+2024-07-02,Juego de Sartenes Roble,Menaje,6,54.00,Sur
+2024-07-03,Cortina Opaca Bruma,Textil,7,35.00,Este
+2024-07-03,Cortina Opaca Bruma,Textil,6,35.00,Norte
+2024-07-04,Juego de Sartenes Roble,Menaje,6,54.00,Este
+2024-07-04,Tarros Hermeticos Set 6,Menaje,2,18.90,Norte
+2024-07-06,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-07-07,Aspiradora Vento,Electrodomésticos,4,129.00,Este
+2024-07-08,Cortina Opaca Bruma,Textil,5,35.00,Oeste
+2024-07-08,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Este
+2024-07-08,Cuchillos Chef Serie 5,Menaje,5,72.50,Sur
+2024-07-09,Aspiradora Vento,Electrodomésticos,3,129.00,Sur
+2024-07-10,Edredón Nórdico Plus,Textil,4,95.00,Norte
+2024-07-10,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Oeste
+2024-07-11,Tarros Hermeticos Set 6,Menaje,10,18.90,Centro
+2024-07-11,Cafetera Industrial Aurora,Electrodomésticos,5,420.00,Sur
+2024-07-13,Tarros Hermeticos Set 6,Menaje,12,18.90,Centro
+2024-07-14,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Centro
+2024-07-14,Juego de Sartenes Roble,Menaje,5,54.00,Oeste
+2024-07-14,Edredón Nórdico Plus,Textil,3,95.00,Centro
+2024-07-14,Tarros Hermeticos Set 6,Menaje,10,18.90,Norte
+2024-07-15,Tarros Hermeticos Set 6,Menaje,6,18.90,Norte
+2024-07-16,Horno Compacto Brisa,Electrodomésticos,2,199.00,Norte
+2024-07-16,Juego de Sábanas Lino,Textil,6,48.00,Oeste
+2024-07-16,Juego de Sábanas Lino,Textil,5,48.00,Norte
+2024-07-17,Cuchillos Chef Serie 5,Menaje,3,72.50,Centro
+2024-07-17,Toallas Algodón Pack 4,Textil,7,29.90,Norte
+2024-07-18,Toallas Algodón Pack 4,Textil,5,29.90,Centro
+2024-07-19,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Centro
+2024-07-20,Edredón Nórdico Plus,Textil,2,95.00,Este
+2024-07-20,Vajilla Costa 24 piezas,Menaje,5,86.00,Centro
+2024-07-20,Vajilla Costa 24 piezas,Menaje,3,86.00,Este
+2024-07-23,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-07-23,Edredón Nórdico Plus,Textil,4,95.00,Este
+2024-07-24,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-07-24,Edredón Nórdico Plus,Textil,2,95.00,Sur
+2024-07-25,Edredón Nórdico Plus,Textil,4,95.00,Norte
+2024-07-25,Batidora Mini Pop,Electrodomésticos,5,39.90,Este
+2024-07-26,Vajilla Costa 24 piezas,Menaje,3,86.00,Centro
+2024-07-26,Batidora Mini Pop,Electrodomésticos,5,39.90,Sur
+2024-07-27,Cortina Opaca Bruma,Textil,5,35.00,Este
+2024-07-28,Tarros Hermeticos Set 6,Menaje,8,18.90,Centro
+2024-07-28,Batidora Mini Pop,Electrodomésticos,8,39.90,Este
+2024-07-28,Horno Compacto Brisa,Electrodomésticos,4,199.00,Centro
+2024-07-28,Tabla de Corte Bambú,Menaje,11,14.50,Norte
+2024-07-28,Toallas Algodón Pack 4,Textil,7,29.90,Centro
+2024-07-29,Cuchillos Chef Serie 5,Menaje,2,72.50,Oeste
+2024-07-30,Aspiradora Vento,Electrodomésticos,5,129.00,Sur
+2024-08-01,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-08-02,Batidora Mini Pop,Electrodomésticos,7,39.90,Este
+2024-08-03,Cafetera Industrial Aurora,Electrodomésticos,1,420.00,Oeste
+2024-08-06,Tarros Hermeticos Set 6,Menaje,8,18.90,Norte
+2024-08-08,Cuchillos Chef Serie 5,Menaje,2,72.50,Centro
+2024-08-08,Tarros Hermeticos Set 6,Menaje,2,18.90,Sur
+2024-08-09,Juego de Sartenes Roble,Menaje,5,54.00,Norte
+2024-08-09,Batidora Mini Pop,Electrodomésticos,1,39.90,Norte
+2024-08-10,Aspiradora Vento,Electrodomésticos,4,129.00,Oeste
+2024-08-10,Juego de Sartenes Roble,Menaje,6,54.00,Sur
+2024-08-11,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-08-12,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-08-14,Batidora Mini Pop,Electrodomésticos,6,39.90,Centro
+2024-08-15,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Centro
+2024-08-16,Juego de Sábanas Lino,Textil,5,48.00,Sur
+2024-08-17,Batidora Mini Pop,Electrodomésticos,7,39.90,Sur
+2024-08-17,Robot de Cocina Zeta,Electrodomésticos,1,289.00,Oeste
+2024-08-18,Toallas Algodón Pack 4,Textil,6,29.90,Este
+2024-08-18,Aspiradora Vento,Electrodomésticos,5,129.00,Centro
+2024-08-18,Tarros Hermeticos Set 6,Menaje,14,18.90,Norte
+2024-08-21,Juego de Sábanas Lino,Textil,4,48.00,Centro
+2024-08-22,Vajilla Costa 24 piezas,Menaje,3,86.00,Sur
+2024-08-22,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Centro
+2024-08-22,Batidora Mini Pop,Electrodomésticos,5,39.90,Norte
+2024-08-23,Tarros Hermeticos Set 6,Menaje,12,18.90,Este
+2024-08-23,Toallas Algodón Pack 4,Textil,14,29.90,Este
+2024-08-23,Tarros Hermeticos Set 6,Menaje,13,18.90,Oeste
+2024-08-23,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Norte
+2024-08-24,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Norte
+2024-08-24,Toallas Algodón Pack 4,Textil,9,29.90,Norte
+2024-08-24,Batidora Mini Pop,Electrodomésticos,4,39.90,Norte
+2024-08-25,Toallas Algodón Pack 4,Textil,10,29.90,Centro
+2024-08-25,Cuchillos Chef Serie 5,Menaje,3,72.50,Sur
+2024-08-26,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Este
+2024-08-27,Cuchillos Chef Serie 5,Menaje,6,72.50,Este
+2024-08-27,Edredón Nórdico Plus,Textil,2,95.00,Norte
+2024-08-27,Aspiradora Vento,Electrodomésticos,6,129.00,Oeste
+2024-08-29,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Sur
+2024-08-29,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Centro
+2024-08-30,Juego de Sartenes Roble,Menaje,3,54.00,Norte
+2024-08-30,Cortina Opaca Bruma,Textil,4,35.00,Norte
+2024-08-30,Cuchillos Chef Serie 5,Menaje,2,72.50,Este
+2024-08-31,Cuchillos Chef Serie 5,Menaje,6,72.50,Este
+2024-09-03,Juego de Sábanas Lino,Textil,7,48.00,Sur
+2024-09-04,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Este
+2024-09-04,Cortina Opaca Bruma,Textil,5,35.00,Sur
+2024-09-05,Juego de Sartenes Roble,Menaje,4,54.00,Centro
+2024-09-05,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Este
+2024-09-06,Horno Compacto Brisa,Electrodomésticos,3,199.00,Este
+2024-09-06,Tarros Hermeticos Set 6,Menaje,3,18.90,Oeste
+2024-09-06,Juego de Sartenes Roble,Menaje,2,54.00,Oeste
+2024-09-08,Aspiradora Vento,Electrodomésticos,4,129.00,Oeste
+2024-09-09,Edredón Nórdico Plus,Textil,1,95.00,Oeste
+2024-09-09,Toallas Algodón Pack 4,Textil,10,29.90,Sur
+2024-09-09,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Sur
+2024-09-10,Vajilla Costa 24 piezas,Menaje,3,86.00,Oeste
+2024-09-10,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Oeste
+2024-09-10,Horno Compacto Brisa,Electrodomésticos,4,199.00,Sur
+2024-09-12,Cuchillos Chef Serie 5,Menaje,2,72.50,Sur
+2024-09-13,Vajilla Costa 24 piezas,Menaje,6,86.00,Norte
+2024-09-13,Edredón Nórdico Plus,Textil,3,95.00,Sur
+2024-09-14,Vajilla Costa 24 piezas,Menaje,5,86.00,Este
+2024-09-15,Aspiradora Vento,Electrodomésticos,2,129.00,Este
+2024-09-16,Toallas Algodón Pack 4,Textil,9,29.90,Norte
+2024-09-17,Batidora Mini Pop,Electrodomésticos,6,39.90,Norte
+2024-09-18,Juego de Sartenes Roble,Menaje,8,54.00,Este
+2024-09-18,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Sur
+2024-09-20,Edredón Nórdico Plus,Textil,2,95.00,Este
+2024-09-21,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Este
+2024-09-22,Aspiradora Vento,Electrodomésticos,6,129.00,Centro
+2024-09-24,Juego de Sartenes Roble,Menaje,5,54.00,Oeste
+2024-09-24,Batidora Mini Pop,Electrodomésticos,6,39.90,Sur
+2024-09-25,Tarros Hermeticos Set 6,Menaje,5,18.90,Sur
+2024-09-25,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Centro
+2024-09-26,Vajilla Costa 24 piezas,Menaje,5,86.00,Este
+2024-09-28,Vajilla Costa 24 piezas,Menaje,3,86.00,Norte
+2024-09-28,Horno Compacto Brisa,Electrodomésticos,3,199.00,Sur
+2024-09-28,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Oeste
+2024-09-28,Juego de Sábanas Lino,Textil,4,48.00,Sur
+2024-09-29,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Centro
+2024-09-29,Horno Compacto Brisa,Electrodomésticos,2,199.00,Norte
+2024-09-29,Juego de Sábanas Lino,Textil,7,48.00,Centro
+2024-09-30,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Norte
+2024-09-30,Toallas Algodón Pack 4,Textil,10,29.90,Sur
+2024-10-01,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Norte
+2024-10-02,Aspiradora Vento,Electrodomésticos,3,129.00,Este
+2024-10-03,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Oeste
+2024-10-03,Tabla de Corte Bambú,Menaje,8,14.50,Sur
+2024-10-04,Batidora Mini Pop,Electrodomésticos,7,39.90,Norte
+2024-10-04,Juego de Sartenes Roble,Menaje,5,54.00,Este
+2024-10-05,Toallas Algodón Pack 4,Textil,6,29.90,Norte
+2024-10-05,Robot de Cocina Zeta,Electrodomésticos,2,289.00,Este
+2024-10-05,Juego de Sartenes Roble,Menaje,5,54.00,Centro
+2024-10-06,Tarros Hermeticos Set 6,Menaje,11,18.90,Sur
+2024-10-06,Toallas Algodón Pack 4,Textil,11,29.90,Oeste
+2024-10-06,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-10-06,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-10-07,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Norte
+2024-10-07,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Sur
+2024-10-07,Horno Compacto Brisa,Electrodomésticos,4,199.00,Oeste
+2024-10-09,Horno Compacto Brisa,Electrodomésticos,3,199.00,Centro
+2024-10-10,Edredón Nórdico Plus,Textil,3,95.00,Sur
+2024-10-11,Juego de Sábanas Lino,Textil,1,48.00,Este
+2024-10-11,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Centro
+2024-10-11,Horno Compacto Brisa,Electrodomésticos,2,199.00,Sur
+2024-10-11,Tabla de Corte Bambú,Menaje,11,14.50,Norte
+2024-10-13,Horno Compacto Brisa,Electrodomésticos,3,199.00,Centro
+2024-10-14,Batidora Mini Pop,Electrodomésticos,8,39.90,Sur
+2024-10-14,Vajilla Costa 24 piezas,Menaje,3,86.00,Centro
+2024-10-14,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-10-15,Vajilla Costa 24 piezas,Menaje,5,86.00,Norte
+2024-10-15,Tarros Hermeticos Set 6,Menaje,7,18.90,Este
+2024-10-15,Horno Compacto Brisa,Electrodomésticos,2,199.00,Oeste
+2024-10-16,Aspiradora Vento,Electrodomésticos,3,129.00,Sur
+2024-10-16,Toallas Algodón Pack 4,Textil,12,29.90,Este
+2024-10-16,Toallas Algodón Pack 4,Textil,8,29.90,Sur
+2024-10-17,Batidora Mini Pop,Electrodomésticos,4,39.90,Norte
+2024-10-18,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Norte
+2024-10-19,Edredón Nórdico Plus,Textil,4,95.00,Oeste
+2024-10-19,Horno Compacto Brisa,Electrodomésticos,5,199.00,Sur
+2024-10-20,Juego de Sartenes Roble,Menaje,6,54.00,Este
+2024-10-21,Batidora Mini Pop,Electrodomésticos,5,39.90,Sur
+2024-10-21,Batidora Mini Pop,Electrodomésticos,8,39.90,Este
+2024-10-23,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Este
+2024-10-24,Batidora Mini Pop,Electrodomésticos,10,39.90,Este
+2024-10-24,Horno Compacto Brisa,Electrodomésticos,4,199.00,Sur
+2024-10-24,Cuchillos Chef Serie 5,Menaje,2,72.50,Centro
+2024-10-24,Vajilla Costa 24 piezas,Menaje,5,86.00,Este
+2024-10-25,Tarros Hermeticos Set 6,Menaje,7,18.90,Sur
+2024-10-26,Aspiradora Vento,Electrodomésticos,4,129.00,Este
+2024-10-27,Cuchillos Chef Serie 5,Menaje,3,72.50,Norte
+2024-10-27,Cuchillos Chef Serie 5,Menaje,4,72.50,Norte
+2024-10-29,Juego de Sartenes Roble,Menaje,4,54.00,Sur
+2024-10-29,Horno Compacto Brisa,Electrodomésticos,5,199.00,Este
+2024-10-29,Horno Compacto Brisa,Electrodomésticos,4,199.00,Norte
+2024-10-29,Horno Compacto Brisa,Electrodomésticos,3,199.00,Norte
+2024-10-30,Cortina Opaca Bruma,Textil,7,35.00,Centro
+2024-10-30,Toallas Algodón Pack 4,Textil,10,29.90,Sur
+2024-10-30,Vajilla Costa 24 piezas,Menaje,3,86.00,Oeste
+2024-10-31,Aspiradora Vento,Electrodomésticos,3,129.00,Sur
+2024-11-02,Cafetera Industrial Aurora,Electrodomésticos,4,420.00,Este
+2024-11-02,Vajilla Costa 24 piezas,Menaje,4,86.00,Sur
+2024-11-02,Juego de Sábanas Lino,Textil,3,48.00,Oeste
+2024-11-03,Vajilla Costa 24 piezas,Menaje,2,86.00,Norte
+2024-11-03,Toallas Algodón Pack 4,Textil,4,29.90,Este
+2024-11-03,Tarros Hermeticos Set 6,Menaje,6,18.90,Centro
+2024-11-03,Juego de Sábanas Lino,Textil,2,48.00,Oeste
+2024-11-04,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Oeste
+2024-11-04,Toallas Algodón Pack 4,Textil,13,29.90,Sur
+2024-11-05,Tabla de Corte Bambú,Menaje,10,14.50,Este
+2024-11-05,Juego de Sartenes Roble,Menaje,2,54.00,Norte
+2024-11-07,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-11-08,Tabla de Corte Bambú,Menaje,9,14.50,Oeste
+2024-11-08,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Este
+2024-11-08,Aspiradora Vento,Electrodomésticos,3,129.00,Centro
+2024-11-09,Vajilla Costa 24 piezas,Menaje,5,86.00,Sur
+2024-11-09,Vajilla Costa 24 piezas,Menaje,3,86.00,Oeste
+2024-11-09,Cortina Opaca Bruma,Textil,3,35.00,Sur
+2024-11-10,Juego de Sartenes Roble,Menaje,7,54.00,Centro
+2024-11-10,Horno Compacto Brisa,Electrodomésticos,3,199.00,Oeste
+2024-11-11,Vajilla Costa 24 piezas,Menaje,7,86.00,Norte
+2024-11-11,Vajilla Costa 24 piezas,Menaje,6,86.00,Norte
+2024-11-12,Toallas Algodón Pack 4,Textil,10,29.90,Centro
+2024-11-13,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Sur
+2024-11-14,Edredón Nórdico Plus,Textil,3,95.00,Centro
+2024-11-14,Batidora Mini Pop,Electrodomésticos,6,39.90,Sur
+2024-11-16,Vajilla Costa 24 piezas,Menaje,4,86.00,Norte
+2024-11-16,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Este
+2024-11-17,Juego de Sartenes Roble,Menaje,5,54.00,Centro
+2024-11-17,Vajilla Costa 24 piezas,Menaje,5,86.00,Oeste
+2024-11-17,Vajilla Costa 24 piezas,Menaje,5,86.00,Centro
+2024-11-18,Cafetera Industrial Aurora,Electrodomésticos,5,420.00,Norte
+2024-11-18,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Sur
+2024-11-19,Toallas Algodón Pack 4,Textil,5,29.90,Centro
+2024-11-19,Aspiradora Vento,Electrodomésticos,4,129.00,Centro
+2024-11-20,Edredón Nórdico Plus,Textil,3,95.00,Norte
+2024-11-20,Juego de Sartenes Roble,Menaje,3,54.00,Centro
+2024-11-22,Edredón Nórdico Plus,Textil,4,95.00,Oeste
+2024-11-22,Cortina Opaca Bruma,Textil,5,35.00,Este
+2024-11-22,Aspiradora Vento,Electrodomésticos,5,129.00,Este
+2024-11-24,Horno Compacto Brisa,Electrodomésticos,4,199.00,Centro
+2024-11-25,Horno Compacto Brisa,Electrodomésticos,2,199.00,Norte
+2024-11-25,Cuchillos Chef Serie 5,Menaje,5,72.50,Norte
+2024-11-25,Horno Compacto Brisa,Electrodomésticos,2,199.00,Este
+2024-11-26,Horno Compacto Brisa,Electrodomésticos,4,199.00,Sur
+2024-11-26,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Oeste
+2024-11-27,Toallas Algodón Pack 4,Textil,8,29.90,Este
+2024-11-27,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-11-27,Vajilla Costa 24 piezas,Menaje,7,86.00,Norte
+2024-11-28,Batidora Mini Pop,Electrodomésticos,6,39.90,Este
+2024-11-28,Edredón Nórdico Plus,Textil,3,95.00,Oeste
+2024-11-29,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Oeste
+2024-11-30,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Centro
+2024-11-30,Juego de Sábanas Lino,Textil,2,48.00,Centro
+2024-11-30,Vajilla Costa 24 piezas,Menaje,3,86.00,Norte
+2024-11-30,Cafetera Industrial Aurora,Electrodomésticos,3,420.00,Este
+2024-11-30,Horno Compacto Brisa,Electrodomésticos,1,199.00,Norte
+2024-12-01,Horno Compacto Brisa,Electrodomésticos,5,199.00,Sur
+2024-12-02,Tarros Hermeticos Set 6,Menaje,7,18.90,Este
+2024-12-03,Tarros Hermeticos Set 6,Menaje,10,18.90,Sur
+2024-12-04,Cafetera Industrial Aurora,Electrodomésticos,5,420.00,Este
+2024-12-04,Tarros Hermeticos Set 6,Menaje,4,18.90,Este
+2024-12-05,Aspiradora Vento,Electrodomésticos,5,129.00,Oeste
+2024-12-05,Horno Compacto Brisa,Electrodomésticos,2,199.00,Este
+2024-12-06,Juego de Sábanas Lino,Textil,5,48.00,Sur
+2024-12-07,Horno Compacto Brisa,Electrodomésticos,2,199.00,Este
+2024-12-08,Tarros Hermeticos Set 6,Menaje,10,18.90,Norte
+2024-12-09,Horno Compacto Brisa,Electrodomésticos,2,199.00,Sur
+2024-12-10,Batidora Mini Pop,Electrodomésticos,9,39.90,Norte
+2024-12-10,Juego de Sartenes Roble,Menaje,1,54.00,Norte
+2024-12-11,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Este
+2024-12-12,Cortina Opaca Bruma,Textil,4,35.00,Norte
+2024-12-13,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Centro
+2024-12-13,Cortina Opaca Bruma,Textil,3,35.00,Este
+2024-12-14,Robot de Cocina Zeta,Electrodomésticos,3,289.00,Sur
+2024-12-15,Batidora Mini Pop,Electrodomésticos,3,39.90,Norte
+2024-12-15,Cafetera Industrial Aurora,Electrodomésticos,6,420.00,Este
+2024-12-15,Cuchillos Chef Serie 5,Menaje,4,72.50,Sur
+2024-12-16,Juego de Sábanas Lino,Textil,4,48.00,Oeste
+2024-12-16,Batidora Mini Pop,Electrodomésticos,6,39.90,Centro
+2024-12-18,Aspiradora Vento,Electrodomésticos,5,129.00,Centro
+2024-12-18,Aspiradora Vento,Electrodomésticos,4,129.00,Norte
+2024-12-19,Toallas Algodón Pack 4,Textil,7,29.90,Oeste
+2024-12-19,Tarros Hermeticos Set 6,Menaje,8,18.90,Este
+2024-12-19,Tarros Hermeticos Set 6,Menaje,13,18.90,Centro
+2024-12-19,Cafetera Industrial Aurora,Electrodomésticos,2,420.00,Oeste
+2024-12-19,Vajilla Costa 24 piezas,Menaje,2,86.00,Este
+2024-12-20,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Sur
+2024-12-21,Robot de Cocina Zeta,Electrodomésticos,5,289.00,Sur
+2024-12-21,Cuchillos Chef Serie 5,Menaje,2,72.50,Este
+2024-12-21,Juego de Sartenes Roble,Menaje,6,54.00,Oeste
+2024-12-22,Cuchillos Chef Serie 5,Menaje,4,72.50,Este
+2024-12-22,Aspiradora Vento,Electrodomésticos,3,129.00,Sur
+2024-12-23,Vajilla Costa 24 piezas,Menaje,6,86.00,Oeste
+2024-12-25,Juego de Sábanas Lino,Textil,3,48.00,Este
+2024-12-25,Tabla de Corte Bambú,Menaje,6,14.50,Oeste
+2024-12-25,Batidora Mini Pop,Electrodomésticos,8,39.90,Este
+2024-12-25,Edredón Nórdico Plus,Textil,4,95.00,Este
+2024-12-26,Toallas Algodón Pack 4,Textil,6,29.90,Centro
+2024-12-27,Edredón Nórdico Plus,Textil,1,95.00,Sur
+2024-12-28,Aspiradora Vento,Electrodomésticos,6,129.00,Centro
+2024-12-29,Robot de Cocina Zeta,Electrodomésticos,4,289.00,Sur
+2024-12-29,Tabla de Corte Bambú,Menaje,19,14.50,Norte
+2024-12-29,Batidora Mini Pop,Electrodomésticos,5,39.90,Oeste
+2024-12-30,Tarros Hermeticos Set 6,Menaje,11,18.90,Este
+2024-12-31,Vajilla Costa 24 piezas,Menaje,7,86.00,Norte
+2024-12-31,Cuchillos Chef Serie 5,Menaje,1,72.50,Sur

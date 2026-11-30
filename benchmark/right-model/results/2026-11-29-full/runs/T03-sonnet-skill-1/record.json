@@ -1,0 +1,172 @@
+{
+  "cost_usd": 0.1899818,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 10,
+      "output": 5389,
+      "cache_read": 215038,
+      "cache_write": 28642,
+      "cost_usd": 0.1899818
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 49834,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He creado `DECISIONES.md` con 24 decisiones tomadas en las 15 actas, cada una con fecha del acta, decisión, responsable y fecha límite.\n\n**Excluidas por no ser decisiones**\n- Rechazadas: delegación de Valencia (14/01), agencia de RR. PP. (11/02), recorte de la paga de objetivos (11/03), reducción del stock de seguridad (22/04), feria de Milán (17/06), segunda subida de precios del 2 % (09/09), tienda temporal en Madrid (14/10) y dividendo extraordinario (16/12).\n- Aplazadas o sin acuerdo: compra de la nave, entrada en Portugal, tienda temporal de verano, la primera subida de precios en la reunión del 28/01 (se aprobó el 25/02) y el ERP en julio (se aprobó en octubre).\n\n**Excluidas por no seguir vigentes**\n- El teletrabajo de 2 días (11/03) quedó sin efecto el 23/09. En la tabla consta solo el modelo de 1 día, que sustituye a aquel desde el 01/11/2025.\n- La congelación de contrataciones de enero venció con el primer trimestre, como dice el acta del 20/05.\n\n**Criterio mío**\n- Una decisión sigue vigente si no se ha revocado ni sustituido. Por eso hay decisiones puntuales ya ejecutadas, como la auditoría, el cierre de agosto o el dividendo.\n- Dos tienen vigencia propia que ya ha caducado: la renovación de Peñalara hasta diciembre de 2025 y la congelación de viajes hasta el 31/12/2025. Las dejé porque nadie las revocó. Si prefieres solo lo que sigue en curso hoy, se quitan dos filas.\n- Incluí la periodicidad quincenal de las reuniones del 28/01, que no tiene responsable ni fecha (puse «—»).\n\nEn las condiciones o los hitos secundarios (informe de uso, firma de contrato) dejé como fecha límite la que indica el acta.",
+  "run_id": "T03-sonnet-skill-1",
+  "task": "T03",
+  "category": "lectura",
+  "arm": "sonnet-skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 62.3,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "DECISIONES.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Clientia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Pe[ñn]alara",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Gestia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Envases Mediterr",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "ciberseguridad|doble factor",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "rebajas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "BI\\b|inteligencia de negocio",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "viajes",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Junta",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "formaci[oó]n",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "teletrabajo",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 13,
+  "checks_total": 13
+}

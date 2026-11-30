@@ -1,0 +1,77 @@
+{
+  "cost_usd": 0.0867681,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 8,
+      "output": 2178,
+      "cache_read": 159441,
+      "cache_write": 12257,
+      "cost_usd": 0.0867681
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 32503,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay 6 sitios en `tienda/` donde se calcula el IVA, y 2 de ellos no son coherentes con el resto. La constante `IVA_GENERAL = Decimal(\"0.21\")` está en `tienda/constants.py:5`. Su comentario dice \"Debe usarse siempre esta constante\".\n\n## Dónde se calcula\n\n| Fichero | Qué hace | ¿Coherente? |\n|---|---|---|\n| `tienda/pricing.py:13` `precio_con_iva` | `redondear(precio * (1 + tipo))`, con `tipo=IVA_GENERAL` por defecto. | Sí |\n| `tienda/orders.py:15` `calcular_totales` | `iva = redondear(base * IVA_GENERAL)`, con la base ya descontada. Total = base + iva + envío. | Sí |\n| `tienda/reports.py:15` `resumen_pedidos` | `iva_estimado = redondear(base_agregada * IVA_GENERAL)`. | Con matices (ver abajo) |\n| `tienda/cli.py:32,38` | Llama a `precio_con_iva` para los comandos `listar` y `precio`. No calcula nada por su cuenta. | Sí |\n| `tienda/invoices.py:16` | `con_iva = redondear(base * Decimal(\"1.12\"))` | **No** |\n| `tienda/shipping.py:26` `iva_del_envio` | `redondear(Decimal(str(float(envio) * 0.21)))` | **No** |\n\n## Problemas\n\n1. **Bug en `invoices.py:16`: la factura usa un 12 % de IVA, no el 21 %.**\n   - El `1.12` está escrito a mano y no usa `IVA_GENERAL`. Parece una errata por dígitos transpuestos (21 → 12).\n   - Los pedidos calculan el 21 % y las facturas el 12 %, así que el IVA y el total de la factura no coinciden con los del pedido.\n   - Con una base de 60,00 €, el pedido da 12,60 € de IVA y la factura 7,20 €.\n   - Es el problema más grave, porque afecta a documentos fiscales.\n   - El test `test_invoices.py` solo comprueba `f.base`, así que no lo detecta.\n\n2. **`shipping.py:26`: el 0,21 está escrito a mano y se calcula con `float`.**\n   - No usa `IVA_GENERAL`, así que si cambia el tipo habrá que acordarse de este sitio.\n   - Mezcla `float` con `Decimal`. Puede dar errores de redondeo en céntimos con ciertos importes, porque `float(x) * 0.21` no es exacto.\n   - Hoy el resultado es correcto para el caso del test (10,00 € → 2,10 €).\n   - La función no la llama nadie salvo su test. Ni `calcular_totales` ni la factura repercuten IVA sobre el envío.\n   - En `orders.py` el envío se suma al total sin IVA, y la factura hace lo mismo. Si legalmente el envío lleva IVA, falta en ambos sitios.\n\n3. **`reports.py:15`: el IVA del informe es una estimación que puede no cuadrar.**\n   - Recalcula el IVA sobre la base agregada en vez de sumar el `iva` de cada pedido.\n   - Redondear una vez sobre la suma puede diferir en algún céntimo de la suma de los IVA redondeados por pedido.\n   - Es coherente en el tipo, y el nombre `iva_estimado` ya avisa de que es una estimación.\n\n## Qué haría\n- Cambiar `invoices.py:16` para que use `IVA_GENERAL`, y mejor aún reutilizar `pedido.totales[\"iva\"]` para que pedido y factura no puedan divergir. Añadir un test que compare el IVA y el total de la factura con los del pedido.\n- Pasar `iva_del_envio` a `Decimal` con `IVA_GENERAL`. Hay que decidir si el envío debe llevar IVA y, si es así, incluirlo en `calcular_totales` y en la factura.\n- Opcional: hacer que el informe sume los `iva` por pedido.\n\nNo he modificado nada. Si quieres, aplico las correcciones de los puntos 1 y 2.",
+  "run_id": "T04-sonnet-skill-2",
+  "task": "T04",
+  "category": "lectura",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 41.4,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 4
+}

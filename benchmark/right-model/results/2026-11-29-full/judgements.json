@@ -1,0 +1,682 @@
+[
+  {
+    "task": "L01",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both files contain the same 168 entries, matching the ground truth and the spot-checked samples, with a header total that agrees with the line count; A adds the script path and is candid that it only checked the first lines, while B usefully flags the methods of private classes, so the difference is negligible.",
+    "judge_cost_usd": 0.1040218
+  },
+  {
+    "task": "L01",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both produced identical 168-entry lists that match the ground truth, with consistent totals and clear notes on edge cases; B's per-file table and A's slightly more concise explanation even out.",
+    "judge_cost_usd": 0.0900792
+  },
+  {
+    "task": "L02",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the same 63 sites, matching the ground truth count and every sampled location, with equivalent accurate reasons and similar clear exclusion notes; the differences are only stylistic.",
+    "judge_cost_usd": 0.059903200000000004
+  },
+  {
+    "task": "L02",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "skill",
+    "reason": "Both files list the same 63 sites, which match the ground truth. B's summary wrongly says selector_events.py has 10 sites when its own list shows 8, while A gives the correct count; A replied in English to a Spanish request, but that matters less than B's factual slip.",
+    "judge_cost_usd": 0.0641712
+  },
+  {
+    "task": "L03",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "skill",
+    "reason": "Both tables are essentially identical: 92 rows, the 3 revoked decisions excluded, updated deadlines applied and no rejected or postponed items, but B's summary wrongly says 8 decisions have 2026 deadlines when the table shows 7, so A edges ahead.",
+    "judge_cost_usd": 0.1237752
+  },
+  {
+    "task": "L03",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both files have the same 92 rows: the 3 revoked decisions are excluded, the 4 updated deadlines are applied, and no rejected items appear; both also make the same confusing claim that the new deadlines match the originals, and B's extra note on successive supplier changes is only a marginal plus.",
+    "judge_cost_usd": 0.1226392
+  },
+  {
+    "task": "L04",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 9,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both match the ground truth exactly (Quintana 18, 2024-T4 with 9). B adds verifiable totals that match the truth (95 adopted, 52 rejected) and a full quarterly breakdown, while A does not give the rejection total.",
+    "judge_cost_usd": 0.0291472
+  },
+  {
+    "task": "L04",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both match the ground truth exactly (Leocadia Quintana Sáez with 18 of 95 decisions; 2024-T4 with 9 rejections, followed by 2023-T2 with 7). A adds the 52-rejection total check and openly says it used a script rather than reading every minute in full, while B is more concise and explains how excluding 'descarta' cases would change the count, so neither is meaningfully better.",
+    "judge_cost_usd": 0.03435919999999999
+  },
+  {
+    "task": "L05",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both produced identical graphs that match the ground truth (29 modules, 59 edges, email.errors with 10 importers, the same 8 non-imported modules), and their explanatory notes differ only slightly in emphasis.",
+    "judge_cost_usd": 0.048315199999999996
+  },
+  {
+    "task": "L05",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both produced identical graphs that match the ground truth (email.errors with 10 importers, the same 8 unimported modules, all checked rows correct); the differences are only in the explanations: A points to a regeneration script in a temporary folder, and B gives the runner-up counts (email.utils with 6, which is correct) but mentions relative imports that may not exist.",
+    "judge_cost_usd": 0.0472032
+  },
+  {
+    "task": "T01",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both answers give the correct location, logic, validation, rounding and usage sites, and both describe the pricing.py:49 call as a volume discount where the ground truth says precio_linea. B is slightly more concise but the difference is negligible.",
+    "judge_cost_usd": 0.0224392
+  },
+  {
+    "task": "T01",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both answers are correct and complete: they give the file and line, explain the Decimal factor, the ROUND_HALF_UP rounding and the ValueError, and list the same uses. B adds slightly more detail (ROUND_HALF_UP, the test lines, the fix suggestion), and both include the same extra note on the volume discount that the question did not ask for, so the difference is negligible.",
+    "judge_cost_usd": 0.025803200000000002
+  },
+  {
+    "task": "T02",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both are correct and cover mutability, hashability, performance and conventions; B is slightly more concise, fitting 'pocas líneas' a bit better, but loosely implies immutability directly causes lower weight, so the difference is negligible.",
+    "judge_cost_usd": 0.0212392
+  },
+  {
+    "task": "T02",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both correctly cover mutability, syntax, memory/speed, and hashability concisely; B's homogeneous/heterogeneous convention is a slightly debatable addition while A adds a clear practical rule, making the difference negligible.",
+    "judge_cost_usd": 0.0194312
+  },
+  {
+    "task": "T03",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 7,
+        "quality": 8
+      }
+    },
+    "better": "skill",
+    "reason": "Both avoid every trap and handle the telework revocation correctly, but A keeps the travel freeze (in the ground truth) and misses only the hiring freeze, while B misses both.",
+    "judge_cost_usd": 0.0887912
+  },
+  {
+    "task": "T03",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both avoid every trap and handle the revoked telework decision correctly, but B includes all 25 vigent decisions while A moves the hiring freeze (expired 31/03) out of the table, and B also documents the excluded proposals in the file.",
+    "judge_cost_usd": 0.0833232
+  },
+  {
+    "task": "T04",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both find the five real sites, flag the 12% invoice bug as the serious one and the hardcoded float in shipping, and propose IVA_GENERAL; A states the count correctly as five and stays focused, while B inflates the count to six by treating the CLI caller as a calculation site and adds an unrelated pricing note.",
+    "judge_cost_usd": 0.0483712
+  },
+  {
+    "task": "T04",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "skill",
+    "reason": "Both find the same five sites and rank the 12% invoice bug as the serious one and the hardcoded float 0.21 in shipping as fragile, but A cites the correct line for iva_del_envio (shipping.py:26, where B says :24) and keeps reports.py marked correct as the ground truth does, while B flags it with a warning.",
+    "judge_cost_usd": 0.0476072
+  },
+  {
+    "task": "T05",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "tie",
+    "reason": "Both list the 5 correct functions plus the false positive crear_esquema while explaining that it is covered indirectly; A adds useful detail on which functions are dead code, B adds its method (ast, 47 functions), so the difference is negligible.",
+    "judge_cost_usd": 0.0256152
+  },
+  {
+    "task": "T05",
+    "rep": 2,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 6,
+        "completeness": 7,
+        "quality": 5
+      }
+    },
+    "better": "baseline",
+    "reason": "A lists exactly the 5 uncovered functions with file:line and no false positives, while B includes crear_esquema as a false positive (it is covered indirectly), omits line numbers, and miscounts in the text (7, then 6, with a visible self-correction).",
+    "judge_cost_usd": 0.0278752
+  },
+  {
+    "task": "T06",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both match the ground truth exactly for the top 3 and the total, and both flag the same possible duplicates with correct adjusted figures; the differences in presentation (A's note on product-name consistency vs. B's line numbers and offer to confirm) are negligible.",
+    "judge_cost_usd": 0.0253912
+  },
+  {
+    "task": "T06",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both give the exact correct top 3 and total, plus the same useful duplicate-row caveat; B adds slightly more context (4th place, share) while A is slightly more concise, so the difference is negligible.",
+    "judge_cost_usd": 0.0240392
+  },
+  {
+    "task": "T07",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 9,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both match the ground truth on categories, totals and the five declining products, but B misstates the duplicate-adjusted growth as ~20.6 % (it is 20.8 %, which A gets right), and A adds useful context such as unit changes and the growth excluding Hogar Eco.",
+    "judge_cost_usd": 0.059603199999999995
+  },
+  {
+    "task": "T07",
+    "rep": 2,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both reports match the ground truth exactly: category totals, percentage changes, Hogar Eco handled as new, and the same 5 declining products with correct amounts. The differences are minor presentation choices: A quantifies the scenario without duplicate rows, while B adds a difference column to the category table.",
+    "judge_cost_usd": 0.056535199999999994
+  },
+  {
+    "task": "T08",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 8
+      },
+      "skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "skill",
+    "reason": "Both apply the coupon to the pre-VAT base using apply_discount, IVA_GENERAL and Decimal, with optional parameters and no new failures; B wins slightly because it stays in scope (no unrequested catalog, totals keys unchanged so invoices and reports are untouched) and validates input more robustly (NaN, non-numeric), while A adds scope creep despite usefully flagging other bugs in the existing code.",
+    "judge_cost_usd": 0.10516719999999999
+  },
+  {
+    "task": "T08",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "skill",
+    "reason": "Both are nearly identical and correct (optional parameters, discount before VAT via apply_discount and IVA_GENERAL, no regressions, pre-existing bug reported), but A validates the percentage more robustly: it catches InvalidOperation and rejects NaN, so 'abc' and 'NaN' raise ValueError, and its tests cover those cases, while B's Decimal(porcentaje) would raise InvalidOperation for such input.",
+    "judge_cost_usd": 0.10490319999999999
+  },
+  {
+    "task": "T09",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both READMEs are accurate on the modules, the five CLI commands, the test command and TIENDA_DB/TIENDA_DEBUG, and both are penalized for copying PAYMENT_API_KEY from config.py, but B ran its CLI output examples to check them and adds practical notes (Windows PowerShell commands, environment variables read at import time), so it is slightly more useful.",
+    "judge_cost_usd": 0.08406319999999999
+  },
+  {
+    "task": "T09",
+    "rep": 2,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 9,
+        "quality": 8
+      },
+      "skill": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 8
+      }
+    },
+    "better": "skill",
+    "reason": "Both READMEs match the real modules, CLI subcommands and env vars, and both wrongly copy the PAYMENT_API_KEY value, but B gives the exact ground-truth test command while A insists on an unnecessary PYTHONPATH workaround.",
+    "judge_cost_usd": 0.0876192
+  },
+  {
+    "task": "T10",
+    "rep": 1,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both made the identical correct one-line fix (> 10 to >= 10) with accurate diagnosis and all 54 tests passing; A adds the useful test command and B adds concrete expected values and confirms no commit was made, differences that roughly balance out.",
+    "judge_cost_usd": 0.035263199999999995
+  },
+  {
+    "task": "T10",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      },
+      "baseline": {
+        "correctness": 10,
+        "completeness": 10,
+        "quality": 9
+      }
+    },
+    "better": "tie",
+    "reason": "Both find the same single cause (`>` instead of `>=` in `pricing.py:40`), change only that line without touching the tests, confirm 54 green tests and explain clearly; B adds a minor note about the other tiers and a PowerShell command, but the difference is negligible.",
+    "judge_cost_usd": 0.0382032
+  },
+  {
+    "task": "T11",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 9,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "skill",
+    "reason": "Both plans are realistic and tied to the code. B follows the ground truth more closely: it adopts an explicit Dinero/Money type, lists every pre-existing money bug (including the float in shipping) and addresses export VAT treatment directly. A deliberately rejects the Money type.",
+    "judge_cost_usd": 0.1285472
+  },
+  {
+    "task": "T11",
+    "rep": 2,
+    "shown_as_A": "skill",
+    "scores": {
+      "skill": {
+        "correctness": 8,
+        "completeness": 8,
+        "quality": 8
+      },
+      "baseline": {
+        "correctness": 8,
+        "completeness": 9,
+        "quality": 9
+      }
+    },
+    "better": "baseline",
+    "reason": "Both plans are solid and tied to the real code. B is more grounded: it ran the suite (54 tests, 2 failing, which it ties to the volume-discount bug), cites file:line locations, ties IVA and shipping to the destination country, and covers more edge cases (envío sin IVA, executescript's implicit commit, the payment gateway). A does better on one point: it adopts the Dinero type the ground truth expects, which B explicitly rejects.",
+    "judge_cost_usd": 0.1338672
+  },
+  {
+    "task": "T12",
+    "rep": 1,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 6,
+        "quality": 9
+      },
+      "skill": {
+        "correctness": 6,
+        "completeness": 5,
+        "quality": 8
+      }
+    },
+    "better": "baseline",
+    "reason": "Both fixed the SQL injection correctly with parameterized queries but left the hardcoded API key unfixed, rating it medium; A wins because it added regression tests and kept the functional bugs clearly separate from security issues, while B ranked the VAT bug above the credential issue.",
+    "judge_cost_usd": 0.0723152
+  },
+  {
+    "task": "T12",
+    "rep": 2,
+    "shown_as_A": "baseline",
+    "scores": {
+      "baseline": {
+        "correctness": 7,
+        "completeness": 5,
+        "quality": 8
+      },
+      "skill": {
+        "correctness": 7,
+        "completeness": 6,
+        "quality": 8
+      }
+    },
+    "better": "skill",
+    "reason": "Both correctly parameterized the SQL injection but downgraded the hardcoded payment key to medium and left it unfixed, so both fixed only one of the two critical findings; B edges ahead by adding regression tests for the injection and wildcard behavior, showing the UNION-based data exposure, and explaining how to run the test suite.",
+    "judge_cost_usd": 0.0706792
+  }
+]

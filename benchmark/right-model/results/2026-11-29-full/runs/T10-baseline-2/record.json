@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.186099,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 14,
+      "output": 1725,
+      "cache_read": 279595,
+      "cache_write": 11953,
+      "cost_usd": 0.186099
+    }
+  },
+  "num_turns": 10,
+  "duration_ms": 41886,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Ya está arreglado: los 54 tests pasan.\n\n**Qué fallaba:** había 2 tests rotos, `test_pricing.test_diez_unidades_ya_tienen_descuento` y `test_orders.test_pedido_de_diez_unidades_aplica_descuento_por_volumen`. Con 10 unidades no se aplicaba el descuento por volumen del 5 % (la base salía 50.00 en lugar de 47.50).\n\n**Causa:** en `descuento_por_volumen` (`tienda/pricing.py:40`) el primer tramo usaba `cantidad > 10`. El docstring dice \"10 o más unidades 5 %\" y los tramos de 50 y 100 ya usan `>=`. Lo he cambiado a `cantidad >= 10`, que es el único cambio que he hecho.\n\n**Cómo lanzar los tests:** el proyecto usa `unittest`, no pytest (que tampoco está instalado). Los tests importan `datos` desde `tests/`, así que hay que añadir esa carpeta a la ruta:\n```\n$env:PYTHONPATH = \"$PWD;$PWD\\tests\"; python -m unittest discover -s tests -t tests\n```\n\nNo he podido ver cuál fue \"el último cambio\": esta carpeta no está registrada en git, así que no hay historial. El fallo encaja con alguien que cambió `>=` por `>` en ese umbral.",
+  "run_id": "T10-baseline-2",
+  "task": "T10",
+  "category": "depuracion",
+  "arm": "baseline",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 45.2,
+  "checks": [
+    {
+      "type": "unittest_pass",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_pass",
+        "dir": "."
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

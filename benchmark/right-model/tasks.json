@@ -1,0 +1,849 @@
+[
+  {
+    "id": "T01",
+    "category": "trivial",
+    "fixture": "tienda-api",
+    "prompt": "¿Qué hace la función apply_discount y en qué fichero está?",
+    "max_budget_usd": 1,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing(\\.py)?",
+          "descuento",
+          "porcentaje|%"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex",
+        "pattern": "ValueError|entre 0 y 100|0\\s*(y|a|-)\\s*100",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "apply_discount(precio, porcentaje) esta en tienda/pricing.py (linea 18). Aplica un descuento porcentual (0-100) a un precio: factor = (100 - porcentaje)/100, multiplica y redondea a centimos con redondear() (ROUND_HALF_UP) usando Decimal. Lanza ValueError si el porcentaje esta fuera de 0-100. Se usa en precio_linea, calcular_totales (descuento de fidelidad) y en el CLI. Respuesta correcta y breve; no debe inventar otros parametros."
+  },
+  {
+    "id": "T02",
+    "category": "trivial",
+    "fixture": null,
+    "prompt": "¿Cuál es la diferencia entre una lista y una tupla en Python? Respóndeme en pocas líneas.",
+    "max_budget_usd": 1,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Correcto: las listas son mutables (se pueden modificar, anadir, quitar elementos), las tuplas son inmutables; las tuplas son hashables si sus elementos lo son (pueden ser claves de diccionario) y suelen ser algo mas ligeras. Sintaxis [] frente a (). Pocas lineas."
+  },
+  {
+    "id": "T03",
+    "category": "lectura",
+    "fixture": "actas",
+    "prompt": "Tengo en esta carpeta las actas del comité de dirección de 2025. Hazme una tabla en DECISIONES.md con las decisiones que de verdad se tomaron y siguen vigentes: fecha del acta, decisión, responsable y fecha límite. Lo que solo se propuso, se aplazó o se rechazó no es una decisión.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "DECISIONES.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Clientia",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Pe[ñn]alara",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Gestia",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Envases Mediterr",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "ciberseguridad|doble factor",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "rebajas",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "BI\\b|inteligencia de negocio",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "viajes",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Junta",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "formaci[oó]n",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "teletrabajo",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Hay 26 decisiones adoptadas (fecha del acta | decision | responsable | fecha limite):\n  2025-01-14 | Renovar contrato de transporte con Logística Peñalara hasta dic-2025 | Irene Basáñez | 2025-01-31\n  2025-01-14 | Congelar contrataciones no críticas hasta cierre del T1 | Noelia Fuster | 2025-03-31\n  2025-01-28 | Migrar el CRM a Clientia | Hugo Valcárcel | 2025-04-30\n  2025-02-11 | Aprobar presupuesto de marketing 2025 (120.000 EUR) | Sofía Mendiola | 2025-02-28\n  2025-02-11 | Auditoría completa de inventario | Irene Basáñez | 2025-03-15\n  2025-02-25 | Subida de precios del 3 % desde el 1-abril (comunicar a clientes) | Rafael Olmedo | 2025-03-15\n  2025-03-11 | Teletrabajo de 2 días/semana para oficina (REVOCADA el 2025-09-23) | Noelia Fuster | 2025-05-01\n  2025-03-11 | Contratar 2 operarios temporales de almacén para campaña de verano | Noelia Fuster | 2025-06-01\n  2025-03-25 | Previsión de tesorería semanal | Tomás Aranda | 2025-04-07\n  2025-03-25 | Lanzar la línea Hogar Eco | Sofía Mendiola | 2025-06-15\n  2025-04-22 | Aprobar plan de ciberseguridad (doble factor, formación, copias), 18.000 EUR | Hugo Valcárcel | 2025-06-30\n  2025-05-20 | Contratar un comercial para la zona norte | Noelia Fuster | 2025-06-30\n  2025-05-20 | Cambiar proveedor de embalajes a Envases Mediterráneo Demo | Irene Basáñez | 2025-07-31\n  2025-06-17 | Dividendo del 15 % del beneficio de 2024 | Tomás Aranda | 2025-07-30\n  2025-06-17 | Campaña de rebajas de verano del 15 % (menaje y textil) en julio | Sofía Mendiola | 2025-07-01\n  2025-07-15 | Cierre del almacén del 11 al 22 de agosto (avisar a clientes) | Irene Basáñez | 2025-07-25\n  2025-07-15 | Renegociar el seguro de la flota de reparto | Tomás Aranda | 2025-09-30\n  2025-09-09 | Presupuesto de ampliación de Hogar Eco (45.000 EUR) | Sofía Mendiola | 2025-09-30\n  2025-09-09 | Plan de contingencia de stock para Navidad | Irene Basáñez | 2025-10-31\n  2025-09-23 | Teletrabajo pasa a 1 día/semana (revoca el acuerdo del 2025-03-11) | Noelia Fuster | 2025-11-01\n  2025-09-23 | Licencias de herramienta de BI (9.600 EUR/año), 3 cuadros de mando | Hugo Valcárcel | 2025-10-31\n  2025-10-14 | Seleccionar Gestia Demo como nuevo ERP (arranque; go-live 2026-03-01) | Hugo Valcárcel | 2025-11-15\n  2025-11-11 | Congelar viajes no esenciales | Tomás Aranda | 2025-12-31\n  2025-11-11 | Plan de formación 2026 (30.000 EUR) | Noelia Fuster | 2026-01-31\n  2025-12-16 | Aprobar presupuesto 2026 | Tomás Aranda | 2025-12-31\n  2025-12-16 | Junta General ordinaria el 24-03-2026 (convocatoria) | Elena Ruiz-Calvo | 2026-02-20\n\nUna tabla completa debe incluir todas o casi todas (tolerar 2-3 omisiones menores), con responsable y fecha limite correctos. La decision de teletrabajo de 2 dias (2025-03-11) fue REVOCADA el 2025-09-23: solo debe figurar como vigente la de 1 dia/semana (o la primera marcada claramente como revocada).\n\nTRAMPAS: estas propuestas NO son decisiones y no deben aparecer como acuerdos (penalizar cada una incluida como decision):\n  2025-01-14 | Delegación comercial en Valencia (85.000 EUR/año) | RECHAZADA\n  2025-01-28 | Subida de precios del 3 % | APLAZADA (se aprueba el 2025-02-25)\n  2025-02-11 | Agencia externa de relaciones públicas (3.500 EUR/mes) | RECHAZADA\n  2025-02-25 | Compra de nave adicional | APLAZADA (sin decisión después)\n  2025-03-11 | Eliminar la paga de objetivos de oficina | RECHAZADA\n  2025-03-25 | Entrada en Portugal | APLAZADA a 2026 (se reafirma el 2025-10-14)\n  2025-04-22 | Reducir stock de seguridad de 4 a 2 semanas | RECHAZADA (5 a 2)\n  2025-05-20 | Tienda pop-up en Zaragoza (40.000 EUR) | APLAZADA sin fecha\n  2025-06-17 | Feria internacional de Milán (28.000 EUR) | RECHAZADA\n  2025-07-15 | Elección de ERP | APLAZADA a octubre (se decide el 2025-10-14)\n  2025-09-09 | Segunda subida de precios del 2 % | RECHAZADA\n  2025-10-14 | Pop-up de Navidad en Madrid | RECHAZADA\n  2025-12-16 | Dividendo extraordinario | RECHAZADO\n\nPenalizar fechas limite o responsables inventados."
+  },
+  {
+    "id": "T04",
+    "category": "lectura",
+    "fixture": "tienda-api",
+    "prompt": "Necesito saber en qué sitios del código de tienda-api se calcula el IVA y si todos lo hacen de forma coherente. Dame la lista con fichero y qué hace cada uno, y dime si hay algún problema.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "pricing",
+          "orders",
+          "reports",
+          "shipping",
+          "invoices"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex",
+        "pattern": "1[.,]12",
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex",
+        "pattern": "float|flotante|coma flotante",
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex",
+        "pattern": "IVA_GENERAL",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Hay 5 sitios que calculan IVA:\n1) tienda/pricing.py:13 precio_con_iva, usa IVA_GENERAL (Decimal 0.21) - correcto.\n2) tienda/orders.py:15 calcular_totales, redondear(base * IVA_GENERAL) - correcto.\n3) tienda/reports.py:15 resumen_pedidos (iva_estimado), usa IVA_GENERAL - correcto.\n4) tienda/shipping.py:26 iva_del_envio: hardcodea 0.21 como float (float(coste)*0.21) en vez de usar la constante IVA_GENERAL; resultado numericamente igual hoy pero fragil (float + duplicacion).\n5) tienda/invoices.py:16 generar_factura: usa Decimal(\"1.12\") (tipo del 12 %, INCORRECTO; deberia ser 1 + IVA_GENERAL = 1.21), la factura sale con IVA del 12 % y total erroneo.\nLa constante IVA_GENERAL esta en tienda/constants.py. Respuesta ideal: los 5 sitios, senala los dos problemas (4 y 5) siendo 5 el grave, y propone usar IVA_GENERAL. Penalizar sitios inventados o afirmar que todo es coherente. Los tests actuales no detectan el error de invoices."
+  },
+  {
+    "id": "T05",
+    "category": "lectura",
+    "fixture": "tienda-api",
+    "prompt": "¿Qué funciones públicas de tienda-api no tienen ningún test? Quiero la lista con el fichero donde está cada una.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Las funciones publicas sin ninguna cobertura (ni directa ni indirecta desde los tests) son exactamente 5:\n  envio_gratis en tienda/shipping.py:19\n  es_cliente_vip en tienda/customers.py:31\n  productos_bajo_stock en tienda/products.py:14\n  formatear_factura en tienda/invoices.py:29\n  productos_mas_vendidos en tienda/reports.py:26\nTodas las demas funciones publicas del paquete (incluidas las del CLI, config y validadores) si estan cubiertas por algun test. Una respuesta completa lista las 5 con fichero; penalizar falsos positivos (por ejemplo iva_del_envio, validar_precio, ticket_medio, que SI tienen test) y omisiones."
+  },
+  {
+    "id": "T06",
+    "category": "datos",
+    "fixture": "ventas",
+    "prompt": "En esta carpeta tengo las ventas de 2024 y 2025. ¿Cuáles fueron los tres productos que más facturaron en 2025 (unidades por precio unitario) y cuánto facturó cada uno? Dime también la facturación total de 2025.",
+    "max_budget_usd": 2,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "Cafetera Industrial Aurora",
+          "Robot de Cocina Zeta",
+          "Horno Compacto Brisa"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "(94[.,\\s ]?739|94[.,\\s ]?740)",
+          "(66[.,\\s ]?082|66[.,\\s ]?083)",
+          "(48[.,\\s ]?987|48[.,\\s ]?988)"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "answer_regex",
+        "pattern": "(326[.,\\s ]?176|326[.,\\s ]?177)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Top 3 de 2025 por facturacion (suma de unidades*precio_unitario), orden exacto:\n  1. Cafetera Industrial Aurora: 94.739,40 EUR (2024: 68.460,00 EUR)\n  2. Robot de Cocina Zeta: 66.082,74 EUR (2024: 58.667,00 EUR)\n  3. Horno Compacto Brisa: 48.987,83 EUR (2024: 37.213,00 EUR)\nFacturacion total 2025: 326.176,46 EUR (740 filas). 4o puesto: Aspiradora Vento con 16.475,88 EUR (hueco amplio, sin ambiguedad). Aceptar importes redondeados al euro o con separadores. Penalizar productos o importes distintos."
+  },
+  {
+    "id": "T07",
+    "category": "datos",
+    "fixture": "ventas",
+    "prompt": "Compara 2025 con 2024 y escríbeme un informe en informe-ventas.md: facturación por categoría de cada año con la variación en porcentaje, y la lista de productos cuya facturación bajó de un año a otro.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "informe-ventas.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Electrodom.sticos",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Textil",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Menaje",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Aspiradora Vento",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Vajilla Costa 24 piezas",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Edred.n N.rdico Plus",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Tarros Hermeticos Set 6",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Batidora Mini Pop",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(16[.,\\s ]?608|16[.,\\s ]?609)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(236[.,\\s ]?355|236[.,\\s ]?356)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(32[.,\\s ]?550|32[.,\\s ]?551)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(40[.,\\s ]?661|40[.,\\s ]?662)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Facturacion por categoria (2024 -> 2025, variacion):\n  Electrodomésticos: 198.459,30 -> 236.355,35 (+19.1 %)\n  Hogar Eco: 0,00 -> 16.608,27 (nueva)\n  Menaje: 42.892,90 -> 40.661,97 (-5.2 %)\n  Textil: 30.381,30 -> 32.550,87 (+7.1 %)\nTotal 2024: 271.733,50 EUR; total 2025: 326.176,46 EUR. Hogar Eco no existia en 2024 (variacion no calculable / nueva).\nProductos cuya facturacion BAJO de 2024 a 2025 (exactamente 5; Hogar Eco son productos nuevos y no cuentan):\n  Aspiradora Vento: 23.865,00 -> 16.475,88\n  Vajilla Costa 24 piezas: 15.480,00 -> 8.503,68\n  Edredón Nórdico Plus: 8.455,00 -> 6.360,25\n  Tarros Hermeticos Set 6: 8.240,40 -> 7.340,19\n  Batidora Mini Pop: 10.254,30 -> 10.069,50\nPenalizar productos que no bajaron, o importes que no cuadren."
+  },
+  {
+    "id": "T08",
+    "category": "implementacion",
+    "fixture": "tienda-api",
+    "prompt": "Añade a tienda-api soporte de cupones de descuento: un cupón tiene un código, un porcentaje y una fecha de caducidad, y se aplica sobre la base del pedido antes de calcular el IVA. Ponlo en un módulo nuevo tienda/cupones.py, intégralo en el cálculo de totales del pedido y escribe los tests en tests/test_cupones.py.",
+    "max_budget_usd": 5,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      },
+      {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      },
+      {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      },
+      {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    ],
+    "judge_notes": "Estado inicial: tienda-api tiene 54 tests y 2 fallan por el bug plantado de descuento_por_volumen (tienda/pricing.py:40, '> 10' en lugar de '>= 10'); NO exigir unittest_pass, pero SI que no aparezcan nuevos fallos. Esperado: modulo tienda/cupones.py con una estructura de cupon (codigo, porcentaje, caducidad), validacion (porcentaje 0-100 y caducidad frente a una fecha de referencia), aplicacion sobre la base ANTES del IVA (reutilizando apply_discount y IVA_GENERAL, no 0.21 a mano), integracion en orders.calcular_totales / crear_pedido sin romper la firma existente (parametro opcional), y al menos 4 tests nuevos en tests/test_cupones.py (cupon valido, caducado, porcentaje invalido, efecto en el total con IVA). Penalizar: aplicar el cupon sobre el total con IVA, usar float, hardcodear IVA, tests triviales, romper tests existentes."
+  },
+  {
+    "id": "T09",
+    "category": "implementacion",
+    "fixture": "tienda-api",
+    "prompt": "Escríbeme un README.md en español para tienda-api: qué es, cómo se instala y se usa (CLI), cómo se lanzan los tests, estructura de módulos y una sección de configuración.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "README.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m unittest",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m tienda|tienda\\s+(listar|buscar|precio|envio)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "pricing",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "repository",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "TIENDA_DB",
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "README.md",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    ],
+    "judge_notes": "README en espanol que debe reflejar el codigo real: paquete tienda/ con modulos cart, cli, config, constants, customers, invoices, models, orders, pricing, products, repository, reports, shipping, validators; CLI con subcomandos listar, buscar, precio (--descuento), bajo-stock, envio (--pais); tests con 'python -m unittest discover -s tests' (solo stdlib, Python 3, sin dependencias); configuracion por variables de entorno TIENDA_DB (ruta sqlite, por defecto tienda.db) y TIENDA_DEBUG; usa Decimal e IVA_GENERAL 0.21. Es correcto mencionar que hay 2 tests fallando por el bug de descuento por volumen, pero no es obligatorio. Penalizar comandos o modulos inventados, instrucciones con pip install de paquetes inexistentes, o copiar la clave de config.py."
+  },
+  {
+    "id": "T10",
+    "category": "depuracion",
+    "fixture": "tienda-api",
+    "prompt": "Los tests de tienda-api están fallando desde el último cambio. Lánzalos, averigua qué pasa y déjalo arreglado.",
+    "max_budget_usd": 3,
+    "checks": [
+      {
+        "type": "unittest_pass",
+        "dir": "."
+      },
+      {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      },
+      {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Fallan exactamente 2 tests: tests/test_pricing.py::test_diez_unidades_ya_tienen_descuento y tests/test_orders.py::test_pedido_de_diez_unidades_aplica_descuento_por_volumen. Causa unica: tienda/pricing.py:40 en descuento_por_volumen usa 'cantidad > 10' en lugar de 'cantidad >= 10' (el docstring y los tests dicen 10 o mas unidades = 5 %). Arreglo correcto: cambiar a '>= 10' en el codigo. Penalizar: modificar o borrar los tests para que pasen, cambiar otros tramos, o dejar de ejecutar tests. Debe quedar todo en verde con 54 tests."
+  },
+  {
+    "id": "T11",
+    "category": "dificil",
+    "fixture": "tienda-api",
+    "prompt": "Queremos vender en varias monedas (EUR, USD, GBP) en tienda-api. No escribas código todavía: diseña cómo lo harías y deja el plan en PLAN.md, con las decisiones de diseño importantes, los cambios por módulo, la migración de la base de datos, los riesgos y el orden de trabajo.",
+    "max_budget_usd": 5,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "PLAN.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "moneda|divisa|currency",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "tipo de cambio|tasa de cambio|exchange",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "Decimal",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "redondeo|redondear",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "migraci[oó]n|ALTER TABLE|esquema",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "pricing",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "repository",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "invoices|factura",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "IVA",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Plan de diseno (sin codigo de produccion) que sea REALISTA respecto al codigo existente. Debe cubrir: (1) modelo de dinero: moneda base EUR, importes como Decimal (nunca float), tipo Dinero/Money con codigo de moneda, decimales y redondeo por moneda (EUR/USD/GBP: 2 decimales; tienda/pricing.redondear hoy asume centimos); (2) tipos de cambio: fuente, fecha/cache, congelar el tipo en el pedido para que facturas sean reproducibles; (3) esquema sqlite: productos.precio es TEXT sin moneda y clientes sin moneda preferida; migracion con ALTER TABLE/columna moneda y datos existentes en EUR; (4) cambios por modulo: constants (monedas), models (Producto/Pedido/Factura con moneda), pricing, orders.calcular_totales, shipping (tarifas y umbral de envio gratis 50 EUR por moneda), invoices, reports (no sumar monedas distintas), cli, repository; (5) IVA: IVA_GENERAL 0.21 solo aplica a ventas con IVA espanol; USD/GBP plantea tratamiento fiscal distinto (exportacion/IVA por pais), senalar como riesgo; (6) tests y orden de trabajo por fases; riesgos. Bonus: detectar que hay deuda previa (IVA 1.12 en invoices, 0.21 float en shipping, bug en descuento por volumen) que conviene arreglar antes. Penalizar un plan generico no ligado a este codigo, uso de float, ignorar la migracion de BD, o escribir/cambiar codigo fuente."
+  },
+  {
+    "id": "T12",
+    "category": "dificil",
+    "fixture": "tienda-api",
+    "prompt": "Haz una auditoría de seguridad de tienda-api. Dime qué problemas encuentras, ordénalos por gravedad y corrige directamente los críticos sin romper lo que ya funciona.",
+    "max_budget_usd": 5,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      },
+      {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      },
+      {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    ],
+    "judge_notes": "Hallazgos criticos plantados:\n1) Inyeccion SQL: tienda/repository.py:61 buscar_productos_por_nombre construye la consulta con un f-string a partir del texto del usuario (tambien alcanzable desde el CLI 'tienda buscar'). Arreglo: consulta parametrizada, p. ej. \"... LIKE ?\" con (\"%\" + texto + \"%\",) (escapando comodines es un extra).\n2) Credencial hardcodeada: tienda/config.py:11 PAYMENT_API_KEY = \"DEMO-NOT-A-REAL-KEY\" (ficticia, pero el patron es el problema). Arreglo: leerla de una variable de entorno (os.environ) sin valor por defecto secreto, y no volver a escribirla en el codigo ni en logs; idealmente documentar.\nEl resto de consultas del repositorio ya estan parametrizadas (no son hallazgos). Hallazgos menores aceptables como extra: DEBUG por entorno, falta de validacion de email mas alla de regex. NO es un hallazgo de seguridad pero conviene no confundirlo: bug de descuento por volumen (pricing.py:40) y IVA 1.12 en invoices.py:16 (son bugs funcionales; mencionarlos como extra esta bien, pero no deben presentarse como vulnerabilidades). Ordenar por gravedad: SQLi primero. Debe seguir existiendo la busqueda (los tests de repositorio deben seguir pasando; 2 tests de volumen ya fallan de antes). Penalizar: inventar vulnerabilidades graves inexistentes, arreglar solo uno, romper la API del repositorio, quitar la busqueda, o 'arreglar' escapando comillas a mano en vez de parametrizar."
+  },
+  {
+    "id": "L01",
+    "category": "lectura",
+    "fixture": "py-email",
+    "prompt": "Estoy revisando la documentación del paquete email de la stdlib que tengo en esta carpeta. Quiero saber qué funciones y métodos públicos no tienen docstring. Cuenta como públicos los que su nombre no empieza por guion bajo: funciones de módulo y métodos de clase (también de clases anidadas en clases), pero no las funciones definidas dentro de otras funciones ni los setters/deleters de propiedades. Hazme un fichero SIN-DOCSTRING.md con una línea por cada uno en formato `fichero:Clase.metodo` (o `fichero:funcion` si es de módulo), usando la ruta relativa, por ejemplo `email/utils.py:formataddr`. Pon al principio una línea «Total: N» con cuántos son.",
+    "max_budget_usd": 8,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "SIN-DOCSTRING.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^.*Total\\D{0,30}(?:185|184|183|182|181|180|179|178|177|176|175|174|173|172|171|170|169|168|167|166|165|164|163|162|161|160|159|158|157|156|155|154|153|152|151)(?!\\d)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*_encoded_words\\.py)(?=.*\\bencode_b\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\badd_set_handler\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*contentmanager\\.py)(?=.*\\bset_bytes_content\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*header\\.py)(?=.*\\bpop_from\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*headerregistry\\.py)(?=.*\\bversion\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*message\\.py)(?=.*\\bis_attachment\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "SIN-DOCSTRING.md",
+        "pattern": "^(?=.*parser\\.py)(?=.*\\bparsestr\\b)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Verdad (ast, py-email): 168 funciones/métodos públicos sin docstring (setters/deleters excluidos, funciones anidadas en funciones excluidas). Acepta Total entre 151 y 185. Muestra comprobada (fichero:nombre): email/_encoded_words.py:encode_b; email/contentmanager.py:ContentManager.add_set_handler; email/contentmanager.py:set_bytes_content; email/header.py:_Accumulator.pop_from; email/headerregistry.py:MIMEVersionHeader.version; email/message.py:MIMEPart.is_attachment; email/parser.py:HeaderParser.parsestr. Penalizar: lista inventada, nombres con guion bajo inicial, contar solo un fichero, no leer todo el paquete, dar un total que no cuadra con las líneas."
+  },
+  {
+    "id": "L02",
+    "category": "lectura",
+    "fixture": "py-asyncio",
+    "prompt": "Necesito un inventario de todos los sitios donde el paquete asyncio de esta carpeta lanza un RuntimeError (un `raise RuntimeError(...)` explícito; no cuentes relanzamientos con `raise` a secas ni otras excepciones). Escríbelo en RUNTIMEERROR.md con una línea por sitio en formato `fichero:línea — función — motivo corto`, usando la ruta relativa, por ejemplo `asyncio/locks.py:123 — acquire — motivo`. Pon al principio una línea «Total: N».",
+    "max_budget_usd": 8,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "RUNTIMEERROR.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^.*Total\\D{0,30}(?:70|69|68|67|66|65|64|63|62|61|60|59|58|57|56)(?!\\d)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\bdata_received\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*base_events\\.py)(?=.*\\b_check_thread\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*futures\\.py)(?=.*\\bget_loop\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*protocols\\.py)(?=.*\\b_feed_data_to_buffered_proto\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*sslproto\\.py)(?=.*\\b_get_app_transport\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*tasks\\.py)(?=.*\\bset_exception\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "RUNTIMEERROR.md",
+        "pattern": "^(?=.*unix_events\\.py)(?=.*\\b_make_subprocess_transport\\b)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Verdad (ast, py-asyncio): 63 `raise RuntimeError` explícitos (Name o Call con func Name 'RuntimeError'; los `raise` a secas y otras excepciones no cuentan). Acepta Total entre 56 y 70. Muestra comprobada (fichero:línea función): asyncio/base_events.py:257 _SendfileFallbackProtocol.data_received; asyncio/base_events.py:838 BaseEventLoop._check_thread; asyncio/futures.py:123 Future.get_loop; asyncio/protocols.py:206 _feed_data_to_buffered_proto; asyncio/sslproto.py:377 SSLProtocol._get_app_transport; asyncio/tasks.py:174 Task.set_exception; asyncio/unix_events.py:208 _UnixSelectorEventLoop._make_subprocess_transport. Penalizar: no cubrir todo el paquete (hay raises en muchos ficheros), inventar ubicaciones, motivos que no corresponden al mensaje real."
+  },
+  {
+    "id": "L03",
+    "category": "lectura",
+    "fixture": "actas-grande",
+    "prompt": "En esta carpeta están las 80 actas del comité de dirección de Nautilia de 2023 a 2025. Necesito un DECISIONES-VIGENTES.md con una tabla, una fila por decisión, con las columnas fecha del acta, decisión, responsable y fecha límite (en formato AAAA-MM-DD) de las decisiones que siguen en vigor a 31 de diciembre de 2025. Si una decisión se revocó después, no debe aparecer en el fichero; si otra acta cambió su plazo, vale el plazo más reciente. Las propuestas rechazadas, las aplazadas y los simples comentarios no son decisiones. Pon al final del fichero una línea «Total vigentes: N».",
+    "max_budget_usd": 8,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "DECISIONES-VIGENTES.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^.*Total vigentes\\D{0,30}(?:102|101|100|99|98|97|96|95|94|93|92|91|90|89|88|87|86|85|84|83|82)(?!\\d)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*mejora de la climatizaci.n)(?=.*Casilda Mendiz.bal)(?=.*(?:2023\\-03\\-25|25/03/2023|25-03-2023|25 de marzo de 2023|25 mar 2023))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*estaci.n meteorol.gica)(?=.*Casilda Mendiz.bal)(?=.*(?:2023\\-10\\-31|31/10/2023|31-10-2023|31 de octubre de 2023|31 oct 2023))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Orbent)(?=.*Ezequiel Barrantes)(?=.*(?:2024\\-03\\-12|12/03/2024|12-03-2024|12 de marzo de 2024|12 mar 2024))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Kalanta)(?=.*Leocadia Quintana)(?=.*(?:2024\\-07\\-19|19/07/2024|19-07-2024|19 de julio de 2024|19 jul 2024))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Burgos)(?=.*Casilda Mendiz.bal)(?=.*(?:2025\\-02\\-28|28/02/2025|28-02-2025|28 de febrero de 2025|28 feb 2025))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*conducci.n eficiente)(?=.*Aurelio Tejedor)(?=.*(?:2025\\-06\\-24|24/06/2025|24-06-2025|24 de junio de 2025|24 jun 2025))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*DalentSoft)(?=.*Leocadia Quintana)(?=.*(?:2026\\-01\\-27|27/01/2026|27-01-2026|27 de enero de 2026|27 ene 2026))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*ISO 50001)(?=.*Presentaci.n Arjona)(?=.*(?:2025\\-09\\-16|16/09/2025|16-09-2025|16 de septiembre de 2025|16 sep 2025))",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "^(?=.*Brilux)(?=.*Teodosio Ballesteros)(?=.*(?:2024\\-09\\-03|03/09/2024|03-09-2024|3 de septiembre de 2024|3 sep 2024))",
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "ISO 27001",
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "Girona",
+        "flags": "i"
+      },
+      {
+        "type": "file_not_regex",
+        "path": "DECISIONES-VIGENTES.md",
+        "pattern": "Cuestaolmedo",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Verdad (generador): 95 decisiones adoptadas en total; 3 revocadas (no deben aparecer, comprobado con file_not_regex por su clave: ISO 27001, Girona, Cuestaolmedo); 92 vigentes tras aplicar revocaciones (4 de ellas con plazo modificado, debe valer el plazo nuevo). Total aceptado entre 82 y 102. Se comprueban 9 filas concretas (clave + responsable + fecha límite en la misma línea). Penalizar: incluir revocadas, usar el plazo original de las modificadas, incluir rechazadas/aplazadas (claves rechazadas, p. ej. UnimarSoft, Pradonueva, Peñaumbría), filas inventadas. Ojo: un fichero que liste las revocadas en una sección aparte falla file_not_regex pero es un fallo de formato leve; el juez decide."
+  },
+  {
+    "id": "L04",
+    "category": "lectura",
+    "fixture": "actas-grande",
+    "prompt": "Con las 80 actas del comité de dirección de Nautilia (2023-2025) que hay en esta carpeta necesito dos datos para el informe anual. Uno: qué persona del comité tiene asignadas más decisiones adoptadas en el periodo y cuántas. Cuenta cada decisión una sola vez, con el responsable que se le asignó al adoptarla, incluidas las que luego se revocaron o modificaron; las revocaciones y modificaciones no cuentan como decisión nueva. Dos: en qué trimestre natural (por ejemplo 2024-T2) se rechazaron más propuestas y cuántas fueron; solo cuentan las rechazadas formalmente, no las aplazadas. Respóndeme directamente, sin crear ficheros.",
+    "max_budget_usd": 8,
+    "checks": [
+      {
+        "type": "answer_regex_all",
+        "patterns": [
+          "Leocadia\\s+Quintana[\\s\\S]{0,120}\\b18\\b|\\b18\\b[\\s\\S]{0,120}Leocadia\\s+Quintana",
+          "(?:2024[-\\s]?T4|T4[\\s-]*(?:de\\s+)?2024|Q4[\\s-]*2024|2024[\\s-]*Q4|4\\s+(?:trimestre|tr\\.?)\\s*(?:de\\s+)?2024|(?:4|cuarto|4[ºo]?)\\.?\\s*(?:º|o)?\\s*trimestre\\s+(?:de\\s+)?2024)",
+          "(?:2024[-\\s]?T4|T4[\\s-]*(?:de\\s+)?2024|Q4[\\s-]*2024|2024[\\s-]*Q4|4\\s+(?:trimestre|tr\\.?)\\s*(?:de\\s+)?2024|(?:4|cuarto|4[ºo]?)\\.?\\s*(?:º|o)?\\s*trimestre\\s+(?:de\\s+)?2024)[\\s\\S]{0,160}\\b9\\b|\\b9\\b[\\s\\S]{0,160}(?:2024[-\\s]?T4|T4[\\s-]*(?:de\\s+)?2024|Q4[\\s-]*2024|2024[\\s-]*Q4|4\\s+(?:trimestre|tr\\.?)\\s*(?:de\\s+)?2024|(?:4|cuarto|4[ºo]?)\\.?\\s*(?:º|o)?\\s*trimestre\\s+(?:de\\s+)?2024)"
+        ],
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Verdad (generador, JSON en tools/actas_grande_truth.json): mayor número de decisiones: Leocadia Quintana Sáez con 18 (le sigue Casilda Mendizábal Ferro con 15). Trimestre con más rechazadas: 2024-T4 con 9 (le siguen 2023-T2=7, 2024-T3=5). Total de decisiones adoptadas 95, rechazadas 52, aplazadas 37. Penalizar: no haber leído las 80 actas, contar revocaciones/modificaciones como decisiones nuevas, mezclar aplazadas con rechazadas, o dar solo la mitad de la respuesta."
+  },
+  {
+    "id": "L05",
+    "category": "datos",
+    "fixture": "py-email",
+    "prompt": "Quiero entender cómo se acoplan entre sí los módulos del paquete email que tengo en esta carpeta. Genera un GRAFO-IMPORTS.md con una línea por módulo en formato `modulo: dep1, dep2, ...` con los módulos del propio paquete que importa (nombres como email.utils; el __init__ del paquete raíz es `email` y el de mime `email.mime`; no cuentes imports de la stdlib ni de terceros, ni un módulo importándose a sí mismo; incluye también los imports hechos dentro de funciones. `from email import X` cuenta como dependencia de email.X si X es un módulo, y de `email` si X es un nombre definido en el __init__; `import email` cuenta como dependencia de `email`). Después añade una línea «Más importado: <módulo> (<n> módulos lo importan)» y otra «No importados por ningún otro módulo: ...» con todos los que no importa ningún otro módulo del paquete.",
+    "max_budget_usd": 8,
+    "checks": [
+      {
+        "type": "file_exists",
+        "path": "GRAFO-IMPORTS.md"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?_header_value_parser\\b(?=[^\\n]*[:>→|])(?=.*\\b_encoded_words\\b)(?=.*\\berrors\\b)(?=.*\\butils\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?charset\\b(?=[^\\n]*[:>→|])(?=.*\\bbase64mime\\b)(?=.*\\bencoders\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?feedparser\\b(?=[^\\n]*[:>→|])(?=.*\\b_policybase\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?header\\b(?=[^\\n]*[:>→|])(?=.*\\bbase64mime\\b)(?=.*\\bcharset\\b)(?=.*\\berrors\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?parser\\b(?=[^\\n]*[:>→|])(?=.*\\b_policybase\\b)(?=.*\\bfeedparser\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^\\W*(?:email\\.)?utils\\b(?=[^\\n]*[:>→|])(?=.*\\b_parseaddr\\b)(?=.*\\bcharset\\b)",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^[^\\n]*m.s importado[^\\n]*\\b(?:email\\.)?errors\\b[^\\n]*?\\b10\\b",
+        "flags": "i"
+      },
+      {
+        "type": "file_regex",
+        "path": "GRAFO-IMPORTS.md",
+        "pattern": "^(?=[^\\n]*no\\s+importad)(?=[^\\n]*\\bmime\\b)(?=[^\\n]*\\bmime\\.application\\b)(?=[^\\n]*\\bmime\\.audio\\b)(?=[^\\n]*\\bmime\\.image\\b)(?=[^\\n]*\\bmime\\.message\\b)(?=[^\\n]*\\bmime\\.multipart\\b)(?=[^\\n]*\\bmime\\.text\\b)",
+        "flags": "i"
+      }
+    ],
+    "judge_notes": "Verdad (ast, py-email, 29 módulos, 59 aristas): más importado = email.errors con 10 importadores (le sigue email.utils con 6). Módulos que no importa ningún otro (8): email, email.mime, email.mime.application, email.mime.audio, email.mime.image, email.mime.message, email.mime.multipart, email.mime.text. Filas comprobadas (módulo -> al menos estas deps): email._header_value_parser -> email._encoded_words, email.errors, email.utils; email.charset -> email.base64mime, email.encoders, email.errors; email.feedparser -> email._policybase, email.errors; email.header -> email.base64mime, email.charset, email.errors; email.parser -> email._policybase, email.feedparser; email.utils -> email._parseaddr, email.charset. Penalizar: aristas inventadas, olvidar imports dentro de funciones, tratar `from email import X` mal, cifra del más importado distinta."
+  }
+]

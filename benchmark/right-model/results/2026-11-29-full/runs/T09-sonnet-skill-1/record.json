@@ -1,0 +1,105 @@
+{
+  "cost_usd": 0.13489790000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 4397,
+      "cache_read": 293839,
+      "cache_write": 15379,
+      "cost_usd": 0.13489790000000002
+    }
+  },
+  "num_turns": 7,
+  "duration_ms": 40933,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Ya está escrito el `README.md` en la raíz del proyecto. Lo que contiene:\n\n- **Qué es:** una API interna de una tienda online ficticia, hecha en Python estándar y sin dependencias.\n- **Instalación:** no hay `setup.py` ni `pyproject.toml`, así que se clona el repositorio y se ejecuta con `python -m tienda`.\n- **Uso por CLI:** las cinco órdenes (`listar`, `buscar`, `precio`, `bajo-stock`, `envio`) con ejemplos y las reglas de envío e IVA. Probé `precio 100 --descuento 10`, que da `108.90 EUR`, y `envio 60`, que da `gratis`.\n- **Tests:** se lanzan con `python -m unittest discover -s tests`. Hay que usar `-s tests` porque los tests importan `datos.py`.\n- **Estructura:** un árbol de módulos con una línea por cada uno y el ciclo de vida de un pedido.\n- **Configuración:** las variables `TIENDA_DB` y `TIENDA_DEBUG`, más los valores fijados en el código. Incluyo un aviso de no guardar `PAYMENT_API_KEY` en el código en un uso real.\n\nCosas que debes saber:\n\n- **Tests en rojo:** de 54 tests, 2 fallan ahora mismo, y lo dejé anotado en el README. Son `test_diez_unidades_ya_tienen_descuento` y `test_pedido_de_diez_unidades_aplica_descuento_por_volumen`. Esperan un 5 % de descuento por volumen a partir de 10 unidades y el código no lo aplica en ese umbral. No toqué el código. Si prefieres, quita esa nota del README una vez lo arregles.\n- **Versión de Python:** puse «Python 3.8 o superior» sin comprobarlo. No hay ningún fichero que lo indique, así que ajústalo a tu versión real.\n- **URL del repositorio:** `<url-del-repositorio>` es un marcador que debes rellenar.\n- **Limpieza:** mis pruebas de la CLI crearon un `tienda.db` en la raíz y lo borré.",
+  "run_id": "T09-sonnet-skill-1",
+  "task": "T09",
+  "category": "implementacion",
+  "arm": "sonnet-skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 44.6,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "README.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "python -m tienda|tienda\\s+(listar|buscar|precio|envio)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "pricing",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "repository",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "README.md",
+        "pattern": "TIENDA_DB",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "README.md",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

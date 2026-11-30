@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.18867760000000003,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 14,
+      "output": 1507,
+      "cache_read": 287048,
+      "cache_write": 12634,
+      "cost_usd": 0.18867760000000003
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 25067,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Arreglado: los 54 tests pasan.\n\n**Qué fallaba:** había 2 tests en rojo, y los dos por la misma causa:\n- `test_pricing.test_diez_unidades_ya_tienen_descuento`: `descuento_por_volumen(10)` devolvía `0` en vez de `5`.\n- `test_orders.test_pedido_de_diez_unidades_aplica_descuento_por_volumen`: un pedido de 10 unidades salía a 50,00 € en vez de 47,50 €. Es el mismo fallo, visto desde el cálculo del pedido.\n\n**Causa:** en `tienda/pricing.py`, la función `descuento_por_volumen` usaba `cantidad > 10` en lugar de `cantidad >= 10`. Así, quien compraba exactamente 10 unidades se quedaba sin el 5 % de descuento, aunque el comentario de la función dice \"10 o más unidades 5 %\".\n\n**Arreglo:** he cambiado `>` por `>=`, solo en esa línea. Los otros tramos (50 y 100 unidades) ya estaban bien.\n\n**Cómo lanzar los tests:** no hay `pytest` instalado y la carpeta `tests` no se puede importar como paquete. Se lanzan con `unittest` así:\n```\nPYTHONPATH=.:tests python -m unittest discover -s tests\n```\n\nEn el historial de git no aparece ningún commit de tienda-api, así que no he podido confirmar qué cambio introdujo el fallo. No he hecho commit del arreglo.",
+  "run_id": "T10-v2-opus-1",
+  "task": "T10",
+  "category": "depuracion",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 30.4,
+  "checks": [
+    {
+      "type": "unittest_pass",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_pass",
+        "dir": "."
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 0",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/pricing.py",
+        "pattern": "cantidad\\s*>=\\s*10(?!\\d)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 3
+}

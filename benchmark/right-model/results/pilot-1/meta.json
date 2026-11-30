@@ -1,0 +1,17 @@
+{
+  "started": "2026-11-29T03:51:37",
+  "model": "opus",
+  "arms": [
+    "baseline",
+    "skill"
+  ],
+  "runs": 1,
+  "isolation": "settings",
+  "tasks": [
+    "T01",
+    "T03",
+    "T06",
+    "T10"
+  ],
+  "claude_version": "2.1.331 (Claude Code)"
+}

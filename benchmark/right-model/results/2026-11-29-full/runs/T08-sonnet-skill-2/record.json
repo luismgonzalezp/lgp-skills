@@ -1,0 +1,103 @@
+{
+  "cost_usd": 0.1989673,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 18,
+      "output": 7468,
+      "cache_read": 405233,
+      "cache_write": 20932,
+      "cost_usd": 0.1989673
+    }
+  },
+  "num_turns": 13,
+  "duration_ms": 56479,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los cupones funcionan y sus 17 tests pasan. La suite completa ejecuta 71 tests y 2 fallan, y esos 2 ya fallaban antes de mis cambios (ver abajo).\n\n**Qué he hecho**\n- **`tienda/cupones.py` (nuevo)**:\n  - `Cupon` es una dataclass inmutable con `codigo`, `porcentaje` y `caducidad`.\n  - El código se normaliza a mayúsculas y sin espacios, y no puede quedar vacío.\n  - El porcentaje debe estar entre 0 (excluido) y 100.\n  - El cupón es válido hasta el día de caducidad inclusive.\n  - `aplicar_cupon(base, cupon, hoy=None)` reutiliza `apply_discount`, así que redondea igual que el resto de la tienda.\n  - Un cupón caducado lanza `CuponCaducado`, que es un `ValueError`.\n- **`tienda/orders.py`**:\n  - `calcular_totales` y `crear_pedido` aceptan `cupon=None` y `hoy=None`; sin cupón el resultado es el de antes.\n  - El orden es: descuento por volumen, fidelidad, cupón, y después IVA y envío.\n  - Los totales incluyen una clave nueva, `descuento_cupon` (`0.00` si no hay cupón). Facturas e informes siguen funcionando porque solo leen las claves que ya usaban.\n- **`tests/test_cupones.py` (nuevo)**: cubre validación, caducidad en el límite, redondeo y la integración en los totales. Incluye el caso de que el envío se calcula sobre la base ya rebajada.\n\n**Decisiones que he tomado por mi cuenta**\n- El envío se calcula sobre la base con cupón, igual que ya se hacía con el descuento de fidelidad. Un cupón puede por tanto hacer perder el envío gratis, y hay un test que lo refleja.\n- El cupón se aplica después del descuento de fidelidad y no se acumula con otros cupones.\n- El pedido guarda el importe descontado, pero no el código del cupón.\n\n**Fallos que ya existían**\n`descuento_por_volumen` usa `cantidad > 10`, pero su docstring y dos tests (`test_orders` y `test_pricing`) esperan que 10 unidades ya tengan descuento (`>= 10`). No lo he tocado porque queda fuera de lo que pedías, y mis tests no usan 10 unidades. Es un cambio de una línea si quieres que lo corrija.\n\nPara ejecutar los tests, desde la raíz del proyecto: `PYTHONPATH=.:tests python -m unittest discover -s tests`.",
+  "run_id": "T08-sonnet-skill-2",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 59.6,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 71, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

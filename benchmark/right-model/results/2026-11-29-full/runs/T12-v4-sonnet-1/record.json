@@ -1,0 +1,95 @@
+{
+  "cost_usd": 0.374001,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 24,
+      "output": 4945,
+      "cache_read": 570116,
+      "cache_write": 25648,
+      "cost_usd": 0.2091016
+    },
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2664,
+      "cache_read": 169247,
+      "cache_write": 15546,
+      "cost_usd": 0.16489940000000003
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 23159,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "He corregido la vulnerabilidad crítica, la inyección SQL. Los 2 tests que ya fallaban antes de tocar nada siguen fallando, y no he arreglado los otros problemas porque pedías solo los críticos. Quedan 56 tests (54 originales y 2 nuevos), con esos 2 fallos.\n\n## Problemas encontrados, de más a menos grave\n\n| # | Gravedad | Problema | Estado |\n|---|---|---|---|\n| 1 | **Alta/crítica (seguridad)** | Inyección SQL en `repository.py`, función `buscar_productos_por_nombre`. El texto del usuario (`tienda buscar <texto>`) iba concatenado en la consulta. Permitía leer otras tablas con `UNION` o alterar los resultados. | **Corregido** |\n| 2 | Alta (dinero, no seguridad) | `invoices.py:16` calcula el IVA con `1.12` en vez del 21 %. La factura no coincide con el pedido. Puede haber facturas ya emitidas con el 12 %, que habría que rectificar. | Pendiente |\n| 3 | Media (lógica) | `descuento_por_volumen` usa `> 10`, pero el docstring y los tests dicen «10 o más». Es la causa de los 2 tests que ya fallaban. | Pendiente |\n| 4 | Baja | `validar_precio` acepta `Infinity`. | Pendiente |\n| 5 | Baja | La CLI (`precio`, `envio`, `--descuento`) muestra un traceback si recibe un número inválido. | Pendiente |\n| 6 | Baja | `shipping.iva_del_envio` calcula con `float`, que puede dar errores de redondeo en dinero. | Pendiente |\n| 7 | Informativo | `PAYMENT_API_KEY` está escrita en `config.py`. Es ficticia y no se usa, pero conviene leerla del entorno cuando sea real. | Pendiente |\n\nNo hay `eval`, `subprocess`, `pickle`, `open` ni más SQL concatenado. El resto de las consultas ya usan parámetros.\n\n## Qué cambié\n- **`tienda/repository.py`**: la búsqueda usa una consulta parametrizada con `LIKE ? ESCAPE '\\'`. También escapo `%`, `_` y `\\`, de modo que el texto buscado se trata como literal.\n- **`tests/test_repository.py`**: añadí 2 tests, uno con payloads de inyección y otro con un apóstrofo en el nombre.\n\nEl director (Opus) revisó mis hallazgos y confirmó el arreglo antes de aplicarlo. Su valoración fue que la inyección es «alta» más que «crítica», porque es una CLI local y SQLite no admite varias sentencias en una llamada.\n\n## Decisión para ti\nLos puntos 2, 3, 5 y 6 son arreglos pequeños. Para el 2, la propuesta es usar `t[\"iva\"]` y `t[\"total\"]` del pedido, en vez de recalcular. Para el 3, cambiar a `>= 10`, lo que además dejaría los tests en verde. Dime si los aplico.",
+  "run_id": "T12-v4-sonnet-1",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "v4-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 87.8,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 56, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

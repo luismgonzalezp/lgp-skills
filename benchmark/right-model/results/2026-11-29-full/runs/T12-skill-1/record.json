@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.36511560000000004,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 20,
+      "output": 4219,
+      "cache_read": 481278,
+      "cache_write": 23050,
+      "cost_usd": 0.36511560000000004
+    }
+  },
+  "num_turns": 11,
+  "duration_ms": 57128,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Encontré un solo problema crítico, una inyección SQL en la búsqueda de productos, y ya está corregido. El resto son problemas medios o bajos, y algunos son errores de cálculo más que de seguridad. Después del cambio pasan los mismos 52 de 54 tests que antes: los 2 que fallan ya fallaban antes de tocar nada y no tienen que ver con seguridad.\n\n## Problemas, de más grave a menos\n\n| # | Gravedad | Dónde | Problema |\n|---|---|---|---|\n| 1 | **Crítica** ✅ corregida | `tienda/repository.py:61` | **Inyección SQL.** `buscar_productos_por_nombre` metía el texto del usuario directamente en la consulta. Lo comprobé antes de corregirlo: con `tienda buscar \"' UNION SELECT ... FROM sqlite_master--\"` se podía leer cualquier tabla. Como se usa `sqlite3.Row`, es fácil sacar datos a través de los campos de `Producto`. |\n| 2 | Alta (en el dinero, no en la seguridad) | `tienda/invoices.py:16` | La factura calcula el IVA al **12 %** (`base * 1.12`) en vez de usar `IVA_GENERAL` (21 %). Por eso el total de la factura no cuadra con el del pedido (`orders.calcular_totales`). |\n| 3 | Media | `tienda/config.py:11` | La clave de la pasarela de pagos está escrita en el código. Ahora es ficticia, pero con este patrón una clave real acabaría en git. Debería leerse de una variable de entorno, como ya se hace con `DB_PATH`. |\n| 4 | Media | `tienda/repository.py:42,67` | `INSERT OR REPLACE` sobrescribe en silencio un producto o cliente que ya existe con el mismo `id`. Si esto llega a recibir datos externos, cualquiera podría pisar registros ajenos. |\n| 5 | Media | `tienda/cli.py:37,43` y `pricing.py` | No se valida el precio ni el subtotal: se aceptan valores negativos, y `NaN`/`Infinity` hacen que el programa falle con un error de Python sin controlar. Ya existe `validar_precio`, pero no se usa. |\n| 6 | Baja | `tienda/orders.py` y `tienda/products.py` | Se puede crear un pedido sin comprobar que hay stock. Además, el pedido guarda sus totales al crearse, así que si alguien cambia las líneas después, los totales quedan desfasados y nada lo avisa. |\n| 7 | Baja | `tienda/shipping.py:26` | `iva_del_envio` calcula con `float`, lo que puede dar errores de redondeo en importes de dinero. Además repite el 21 % en vez de usar `IVA_GENERAL`. |\n| 8 | Baja (error de cálculo) | `tienda/pricing.py:40` | Se pone `> 10` donde debería ser `>= 10`: 10 unidades no reciben el 5 % de descuento por volumen. Es la causa de los 2 tests que ya fallaban. |\n\n## Qué cambié\n\nSolo el punto 1, en `tienda/repository.py`:\n- La búsqueda ahora pasa el texto del usuario como parámetro de la consulta y no pegado dentro de ella.\n- Si el usuario escribe `%` o `_`, se buscan como caracteres normales, para que no actúen como comodines.\n\nLo comprobé así:\n- **Ataque:** la búsqueda maliciosa de antes ahora devuelve 0 resultados.\n- **Búsqueda normal:** `cafe` sigue encontrando \"Cafetera\".\n- **Caracteres especiales:** `100%` encuentra el producto que lleva ese texto en el nombre.\n\nNo he tocado el resto porque ninguno es crítico. Además, corregir el 2 y el 8 cambia importes, y eso conviene que lo decidas tú. Si quieres, preparo esas correcciones a continuación.",
+  "run_id": "T12-skill-1",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 60.3,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

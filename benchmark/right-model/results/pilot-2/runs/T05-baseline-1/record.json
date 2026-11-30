@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.29667,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2094,
+      "cache_read": 191750,
+      "cache_write": 27050,
+      "cost_usd": 0.29667
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 30210,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Revisé todas las funciones y métodos públicos (los que no empiezan por `_`) de `tienda/` y miré si algún fichero de `tests/` los llama por su nombre. Hay 6 sin ningún test directo:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py:31` |\n| `formatear_factura` | `tienda/invoices.py:29` |\n| `productos_bajo_stock` | `tienda/products.py:14` |\n| `productos_mas_vendidos` | `tienda/reports.py:26` |\n| `envio_gratis` | `tienda/shipping.py:19` |\n| `crear_esquema` | `tienda/repository.py:15` |\n\nAlgunas sí se ejecutan de forma indirecta, aunque ningún test comprueba lo que devuelven:\n- **`crear_esquema`** se ejecuta en cada test de `test_repository.py`, porque lo llama `conectar()`. Es la que menos falta hace probar por separado.\n- **`envio_gratis` y `productos_bajo_stock`** se usan en la línea de comandos (las órdenes `envio` y `bajo-stock`), pero el único test de la línea de comandos solo prueba la orden `precio`, así que nunca llegan a ejecutarse.\n\nEl resto está cubierto: todos los métodos de `Carrito` en `cart.py`, y todo `pricing.py`, `orders.py` y `validators.py`. También `config.cargar_config` y `cli.main`.\n\nAl leer el código vi otras cosas que no forman parte de tu pregunta, pero conviene saberlas:\n- **Inyección SQL:** `buscar_productos_por_nombre` (`tienda/repository.py:61`) mete el texto del usuario directamente en la consulta SQL con un f-string.\n- **IVA de factura incorrecto:** `generar_factura` calcula el IVA con 1.12 en vez de usar `IVA_GENERAL` (21 %). Su test no comprueba el IVA, así que no lo detecta.\n- **Descuento por volumen:** `descuento_por_volumen` usa `> 10`, pero tanto el docstring como `test_diez_unidades_ya_tienen_descuento` dicen 10 o más. Ese test debería estar fallando; no he ejecutado la suite para confirmarlo.",
+  "run_id": "T05-baseline-1",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "baseline",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 34.0,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

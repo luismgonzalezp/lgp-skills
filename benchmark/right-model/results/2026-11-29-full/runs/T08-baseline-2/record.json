@@ -1,0 +1,103 @@
+{
+  "cost_usd": 0.36295540000000004,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 18,
+      "output": 6930,
+      "cache_read": 390777,
+      "cache_write": 18266,
+      "cost_usd": 0.36295540000000004
+    }
+  },
+  "num_turns": 12,
+  "duration_ms": 68249,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Los cupones ya funcionan y se aplican en el cálculo de totales del pedido. Los 20 tests nuevos de `tests/test_cupones.py` pasan. En la suite completa fallan 2 tests de 74, los dos por un error que ya estaba antes y que no he tocado (lo explico al final).\n\n**Lo que he hecho**\n- **`tienda/cupones.py`** (nuevo): el cupón tiene código, porcentaje y fecha de caducidad. El código se guarda sin espacios y en mayúsculas, y el porcentaje tiene que ser mayor que 0 y como mucho 100. Hay funciones para comprobar si un cupón está vigente, aplicarlo a la base y buscarlo por código sin distinguir mayúsculas. Un cupón caducado o inexistente lanza `CuponNoValido`, que hereda de `ValueError`.\n- **`tienda/orders.py`**: `calcular_totales` y `crear_pedido` aceptan ahora `cupon=None` y `hoy=None`. Sin cupón, todo funciona igual que antes. El parámetro `hoy` sirve para fijar la fecha en los tests.\n\n**Decisiones que he tomado yo**, por si quieres otro criterio:\n- **Orden:** el cupón se aplica después del descuento de fidelidad y se acumula con él (60 € → 58,80 → 52,92), y antes del IVA, como pediste.\n- **Envío:** el umbral de envío gratis se compara con la base ya rebajada por el cupón, igual que se hacía con la fidelidad. Así, un cupón puede hacer que un pedido pase a pagar envío; un test cubre ese caso.\n- **Caducidad:** el cupón sigue valiendo el mismo día en que caduca.\n\n**Error que ya estaba antes:** `descuento_por_volumen` en `tienda/pricing.py` usa `cantidad > 10`, pero su docstring y los tests dicen \"10 o más\". Por eso fallan `test_pedido_de_diez_unidades_aplica_descuento_por_volumen` y `test_diez_unidades_ya_tienen_descuento`. Arreglarlo es cambiar el `>` por `>=`. Si quieres, lo hago aparte.\n\nLos tests se lanzan con `PYTHONPATH=\".;tests\" python -m unittest discover -s tests`, porque pytest no está instalado.",
+  "run_id": "T08-baseline-2",
+  "task": "T08",
+  "category": "implementacion",
+  "arm": "baseline",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 70.9,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tienda/cupones.py"
+      }
+    },
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "tests/test_cupones.py"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "class\\s+Cupon|def\\s+\\w*cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/cupones.py",
+        "pattern": "caduc|expir|vencim|fecha",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tests/test_cupones.py",
+        "pattern": "unittest",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/orders.py",
+        "pattern": "cupon",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 74, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 58
+      }
+    }
+  ],
+  "checks_passed": 7,
+  "checks_total": 7
+}

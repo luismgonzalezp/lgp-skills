@@ -1,0 +1,183 @@
+{
+  "cost_usd": 0.29103520000000005,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 16,
+      "output": 4984,
+      "cache_read": 336176,
+      "cache_write": 15507,
+      "cost_usd": 0.29103520000000005
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 64450,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He escrito el informe en `informe-ventas.md`. La facturación total sube un **20,04 %**, de 271.733,50 € a 326.176,46 €.\n\n| Categoría | 2024 | 2025 | Variación |\n|---|---:|---:|---:|\n| Electrodomésticos | 198.459,30 € | 236.355,35 € | +19,10 % |\n| Menaje | 42.892,90 € | 40.661,97 € | **−5,20 %** |\n| Textil | 30.381,30 € | 32.550,87 € | +7,14 % |\n| Hogar Eco | sin ventas | 16.608,27 € | categoría nueva |\n\nHogar Eco no existía en 2024. Sin contarla, las categorías que ya había crecen un 13,92 %.\n\n**Productos que facturan menos en 2025:**\n\n| Producto | Variación |\n|---|---:|\n| Aspiradora Vento | −30,96 % |\n| Vajilla Costa 24 piezas | −45,07 % |\n| Edredón Nórdico Plus | −24,78 % |\n| Tarros Hermeticos Set 6 | −10,92 % |\n| Batidora Mini Pop | −1,80 % |\n\nEn los cinco se venden menos unidades. El precio sube un poco, pero no compensa la caída.\n\n**Una decisión que he tomado:** cada fichero tiene 2 filas exactamente iguales. Como no hay número de pedido, no se puede saber si son duplicados o dos ventas reales idénticas, así que las he contado como ventas. Si las quitas, el crecimiento total pasa del 20,04 % al 20,78 % y la lista de productos que bajan no cambia. El informe lo explica en una nota.",
+  "run_id": "T07-v2-opus-1",
+  "task": "T07",
+  "category": "datos",
+  "arm": "v2-opus",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 71.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "informe-ventas.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Electrodom.sticos",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Textil",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Menaje",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Aspiradora Vento",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Vajilla Costa 24 piezas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Edred.n N.rdico Plus",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Tarros Hermeticos Set 6",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "Batidora Mini Pop",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(16[.,\\s ]?608|16[.,\\s ]?609)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(236[.,\\s ]?355|236[.,\\s ]?356)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(32[.,\\s ]?550|32[.,\\s ]?551)",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "informe-ventas.md",
+        "pattern": "(40[.,\\s ]?661|40[.,\\s ]?662)",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 14,
+  "checks_total": 14
+}

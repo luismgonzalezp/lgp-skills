@@ -1,0 +1,38 @@
+{
+  "started": "2026-11-29",
+  "model": "opus",
+  "arms": [
+    "baseline",
+    "skill",
+    "sonnet",
+    "sonnet-skill",
+    "v2-opus",
+    "v2-sonnet",
+    "v3-opus",
+    "v3-sonnet",
+    "v4-sonnet"
+  ],
+  "runs": 2,
+  "isolation": "settings",
+  "tasks": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05"
+  ],
+  "claude_version": "2.1.331 (Claude Code)",
+  "note_arms": "Runs were added in batches on 2026-11-29 and 2026-11-30 with the same tasks and Claude Code version; each batch overwrote this file, so it was merged by hand. v3-opus ran only the large tasks (L01-L05). Runs from v3-sonnet and later work in a private temporary folder (see RESULTS.md, Limitations)."
+}

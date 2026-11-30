@@ -1,0 +1,139 @@
+{
+  "cost_usd": 0.6730282,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 14,
+      "output": 15108,
+      "cache_read": 327021,
+      "cache_write": 38176,
+      "cost_usd": 0.6730282
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 149445,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "He dejado el plan en `PLAN.md`, en la raíz del proyecto. No he tocado código. Antes de escribirlo leí todos los módulos y los tests, y pasé la suite: 54 tests, de los que 2 ya fallan.\n\n**Decisiones principales:**\n- **Una moneda por documento:** cada carrito, pedido y factura tiene una sola moneda, fijada al crearse y sin cambio posible después. Los importes siguen siendo `Decimal`, así que los cálculos y los tests actuales apenas cambian. Las monedas solo se pueden mezclar al sumar varios documentos (informes, gasto acumulado del cliente), y ahí se agrupa por moneda o se convierte a euros.\n- **Precios fijados por moneda, sin conversión al vender:** cada producto tiene su precio en EUR, USD y GBP. Si a un producto le falta el precio en una moneda, no se puede vender en ella.\n- **Moneda independiente del país:** el IVA y el envío dependen del país de destino, no de la moneda en que se paga.\n- **Tipo de cambio fijado en cada pedido:** el euro es la moneda contable y cada pedido guarda el tipo de cambio del momento en que se creó. Las cifras en euros (informes, gasto del cliente) usan ese tipo, nunca el del día.\n- **Redondeo según la moneda, en un único módulo nuevo** (`money.py`).\n- **Activación gradual:** con `MONEDAS_ACTIVAS` en la configuración, se despliega todo con solo EUR activo y USD y GBP se activan más tarde.\n\n**Migración de la base de datos:** hoy no hay control de versiones del esquema, así que primero hay que crearlo. Después, la migración añade:\n- una tabla de monedas;\n- una tabla de precios por producto y moneda, rellenada con los precios actuales como EUR;\n- la columna `clientes.moneda`, con EUR para todos los clientes existentes;\n- una tabla de tipos de cambio.\n\nLa columna de precio actual se mantiene y se sigue escribiendo durante la transición, para poder volver atrás. Se elimina en una migración posterior.\n\n**Problemas que ya existen en el código:** recomiendo arreglarlos antes, porque el trabajo multimoneda toca justo esas líneas:\n- Las facturas calculan el IVA con un 12 % fijo en lugar del 21 % (`invoices.py:16`).\n- El IVA del envío se calcula con números de coma flotante, con riesgo de errores de redondeo.\n- El descuento por volumen no se aplica a 10 unidades exactas, aunque la documentación y los tests dicen que sí. Son los 2 tests que fallan.\n- La búsqueda de productos por nombre admite inyección SQL (`repository.py:61`).\n- Los pedidos no se guardan en la base de datos. Cuando se guarden, sus tablas deben incluir la moneda desde el principio.\n\n**Antes de vender en USD y GBP**, la asesoría fiscal tiene que confirmar el tratamiento de las ventas a Reino Unido y EE. UU. Hoy se aplica el 21 % de IVA español a todo el mundo, y el plan no cambia las reglas fiscales: solo deja el tipo de IVA en una única función para poder cambiarlo luego. Al final del documento hay más preguntas pendientes para negocio, como el precio del envío y el umbral de envío gratis en USD y GBP.\n\nEl orden de trabajo son 13 pasos. Hasta la activación, ninguno cambia lo que ve el usuario y la suite debe quedar en verde en cada uno.",
+  "run_id": "T11-baseline-2",
+  "task": "T11",
+  "category": "dificil",
+  "arm": "baseline",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 153.0,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "PLAN.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "moneda|divisa|currency",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "tipo de cambio|tasa de cambio|exchange",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "Decimal",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "redondeo|redondear",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "migraci[oó]n|ALTER TABLE|esquema",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "pricing",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "repository",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "invoices|factura",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "PLAN.md",
+        "pattern": "IVA",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10
+}

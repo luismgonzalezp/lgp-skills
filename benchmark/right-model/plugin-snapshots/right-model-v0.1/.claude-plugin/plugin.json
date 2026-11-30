@@ -1,0 +1,13 @@
+{
+  "name": "right-model",
+  "version": "0.1.0",
+  "description": "Runs Claude like a company: the main conversation acts as CEO and hands each piece of work to the cheapest model that can do it well (Opus directors, Sonnet managers, Haiku workers) with short briefs and compressed reports. Measured with a public benchmark.",
+  "author": {
+    "name": "Luis González Peralta",
+    "url": "https://luisgonzalezperalta.com/"
+  },
+  "homepage": "https://github.com/luismgonzalezp/lgp-skills",
+  "repository": "https://github.com/luismgonzalezp/lgp-skills",
+  "license": "MIT",
+  "keywords": ["cost", "tokens", "models", "delegation", "subagents", "haiku", "sonnet", "opus"]
+}

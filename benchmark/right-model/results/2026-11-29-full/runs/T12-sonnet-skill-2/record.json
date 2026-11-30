@@ -1,0 +1,86 @@
+{
+  "cost_usd": 0.14955020000000002,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 14,
+      "output": 4078,
+      "cache_read": 309062,
+      "cache_write": 19459,
+      "cost_usd": 0.14955020000000002
+    }
+  },
+  "num_turns": 8,
+  "duration_ms": 43933,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Auditoría hecha. Encontré un problema crítico, la inyección SQL, y ya lo he corregido. Los tests siguen igual que antes: 52 pasan y 2 fallan, los mismos 2 que fallaban antes de mi cambio.\n\n## Problemas por gravedad\n\n**Crítico (corregido)**\n- **Inyección SQL en `repository.py`, función `buscar_productos_por_nombre`.** El texto del usuario se metía con un f-string dentro del `LIKE`. Llega directamente desde el comando `tienda buscar <texto>` de la CLI.\n  - **Qué permitía:** con `' OR '1'='1` se saltaba el filtro, y se podían leer o alterar tablas con otras sentencias.\n  - **Corrección:** ahora usa una consulta parametrizada. Además escapo `%`, `_` y `\\`, para que se busquen como texto literal y no como comodines.\n  - **Verificación:** probé `' OR '1'='1` y `'; DROP TABLE productos;--` y no devuelven nada ni dañan la tabla. Buscar `100%` o `_` encuentra solo los productos que contienen ese carácter.\n\n**Bajo**\n- **Clave de pasarela de pago en `config.py`.** Está escrita en el código como `PAYMENT_API_KEY`. Es claramente ficticia (`DEMO-NOT-A-REAL-KEY`), así que no es una fuga. Si pasa a ser real, hay que leerla de una variable de entorno.\n- **Entradas numéricas de la CLI sin controlar.** `Decimal(args.precio)` y `Decimal(args.subtotal)` lanzan un traceback si el valor no es un número. Es un problema de robustez, no una vulnerabilidad.\n- **`INSERT OR REPLACE` en productos y clientes.** Sobrescribe en silencio un registro con el mismo id y no avisa.\n- **Falta de validación en el modelo.** Nada impide un precio negativo en un `Producto`, y `registrar_compra` acepta importes negativos. Esto solo importa si esos datos vienen de fuera.\n\n**Bugs funcionales que encontré, sin relación con la seguridad (no los toqué)**\n- **`pricing.py`, función `descuento_por_volumen`:** usa `> 10`, pero el docstring dice \"10 o más\". Es lo que hace fallar los 2 tests que ya fallaban.\n- **`invoices.py`, función `generar_factura`:** calcula el IVA con `1.12` fijo en vez de `IVA_GENERAL` (0.21). Las facturas salen con un IVA del 12 % en vez del 21 %. Es el más grave de los funcionales, porque afecta a importes facturados.\n- **`shipping.py`, función `iva_del_envio`:** usa `float` en un cálculo con dinero.\n\nPuedo corregir los tres bugs funcionales si quieres. El de las facturas cambia importes, así que primero conviene revisarlo contigo.",
+  "run_id": "T12-sonnet-skill-2",
+  "task": "T12",
+  "category": "dificil",
+  "arm": "sonnet-skill",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 48.2,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "inyecci[oó]n|injection|SQLi",
+          "repository",
+          "config"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/repository.py",
+        "pattern": "f\\\"SELECT|\\{texto\\}"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "tienda/repository.py",
+        "pattern": "LIKE\\s*\\?",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_not_regex",
+      "ok": false,
+      "note": "",
+      "spec": {
+        "type": "file_not_regex",
+        "path": "tienda/config.py",
+        "pattern": "DEMO-NOT-A-REAL-KEY"
+      }
+    },
+    {
+      "type": "unittest_min_tests",
+      "ok": true,
+      "note": "ran 54, exit 1",
+      "spec": {
+        "type": "unittest_min_tests",
+        "dir": ".",
+        "min": 54
+      }
+    }
+  ],
+  "checks_passed": 4,
+  "checks_total": 5
+}

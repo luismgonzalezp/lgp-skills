@@ -1,0 +1,44 @@
+{
+  "cost_usd": 0.028371,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 243,
+      "cache_read": 33330,
+      "cache_write": 5651,
+      "cost_usd": 0.028371
+    }
+  },
+  "num_turns": 1,
+  "duration_ms": 6418,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "**Lista** (`[1, 2, 3]`): mutable. Puedes añadir, quitar o modificar elementos después de crearla.\n\n**Tupla** (`(1, 2, 3)`): inmutable. Una vez creada, no se puede cambiar.\n\nOtras diferencias:\n- Las tuplas son algo más rápidas y ligeras en memoria.\n- Al ser inmutables (y hashables si sus elementos lo son), las tuplas pueden usarse como claves de diccionario o elementos de un conjunto; las listas no.\n- Convención: listas para colecciones homogéneas que cambian; tuplas para datos fijos y heterogéneos (p. ej., coordenadas `(x, y)`).",
+  "run_id": "T02-sonnet-2",
+  "task": "T02",
+  "category": "trivial",
+  "arm": "sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 9.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 1,
+  "checks_total": 1
+}

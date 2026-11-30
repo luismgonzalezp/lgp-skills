@@ -1,0 +1,44 @@
+{
+  "cost_usd": 0.0562576,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 2,
+      "output": 221,
+      "cache_read": 33388,
+      "cache_write": 5644,
+      "cost_usd": 0.0562576
+    }
+  },
+  "num_turns": 1,
+  "duration_ms": 5633,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "- **Lista** (`[1, 2, 3]`): es mutable. Puedes añadir, quitar o cambiar elementos después de crearla.\n- **Tupla** (`(1, 2, 3)`): es inmutable. Una vez creada no se puede modificar.\n\nConsecuencias prácticas: las tuplas ocupan algo menos de memoria y son algo más rápidas. Si todo lo que contienen es inmutable, sirven como claves de diccionario o elementos de un `set`. Se suelen usar para datos fijos y heterogéneos, como coordenadas o registros. Las listas se usan para colecciones homogéneas que cambian.",
+  "run_id": "T02-baseline-2",
+  "task": "T02",
+  "category": "trivial",
+  "arm": "baseline",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 9.5,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "mutable|modificable",
+          "inmutable|no\\s+(se\\s+puede|es)\\s+modific|no\\s+mutable"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 1,
+  "checks_total": 1
+}

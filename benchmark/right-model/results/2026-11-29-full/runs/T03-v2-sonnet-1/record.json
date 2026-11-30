@@ -1,0 +1,181 @@
+{
+  "cost_usd": 0.46337290000000003,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 18,
+      "output": 8461,
+      "cache_read": 466645,
+      "cache_write": 32605,
+      "cost_usd": 0.26173050000000003
+    },
+    "claude-opus-5-5": {
+      "input": 6,
+      "output": 2449,
+      "cache_read": 88717,
+      "cache_write": 26979,
+      "cost_usd": 0.2016424
+    }
+  },
+  "num_turns": 6,
+  "duration_ms": 21777,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 1,
+  "subagents_by_type": {
+    "right-model:director": 1
+  },
+  "permission_denials": 0,
+  "answer": "He creado `DECISIONES.md` en la carpeta de las actas, con 24 decisiones en orden cronológico. Cada fila tiene fecha del acta, decisión, responsable y fecha límite. Un agente revisó cada fila contra las 15 actas y no encontró errores de datos.\n\n- **Sustituido:** el teletrabajo de 2 días (11/03) quedó sin efecto el 23/09. Solo aparece el modelo de 1 día, en vigor desde el 01/11.\n- **Caducadas por sí mismas:** la congelación de contrataciones (venció con el primer trimestre, según el acta del 20/05) y la de viajes no esenciales (hasta el 31/12/2025). No las incluí. Eran restricciones con duración propia y ya terminaron.\n- **No son decisiones:** las rechazadas (Valencia, agencia de relaciones públicas, recorte de la paga de objetivos, stock de seguridad, feria de Milán, 2.ª subida de precios, pop-up de Madrid, dividendo extraordinario) y las aplazadas (nave, Portugal, pop-up de verano, ERP en julio). Todas están listadas al final del archivo.\n- **Casos dudosos que incluí:** las reuniones quincenales (28/01), la renegociación del seguro de flota (15/07, \"se le encarga\") y la aprobación de las cuentas de 2024 (25/02). Esta última no tiene responsable ni fecha límite explícitos, así que puse a Tomás Aranda como implícito y lo indiqué en la fila.\n- **Decisiones puntuales con plazo ya vencido:** las mantuve, porque ningún acta las revoca. Las actas no dicen cuáles se cumplieron.\n\nSi prefieres que \"vigente\" excluya también lo que ya pasó, por ejemplo la campaña de julio o el cierre de agosto, dímelo y lo recorto.",
+  "run_id": "T03-v2-sonnet-1",
+  "task": "T03",
+  "category": "lectura",
+  "arm": "v2-sonnet",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 97.1,
+  "checks": [
+    {
+      "type": "file_exists",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_exists",
+        "path": "DECISIONES.md"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Clientia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Pe[ñn]alara",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Gestia",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Envases Mediterr",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Hogar Eco",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "ciberseguridad|doble factor",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "rebajas",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "BI\\b|inteligencia de negocio",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "viajes",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "Junta",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "formaci[oó]n",
+        "flags": "i"
+      }
+    },
+    {
+      "type": "file_regex",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "file_regex",
+        "path": "DECISIONES.md",
+        "pattern": "teletrabajo",
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 13,
+  "checks_total": 13
+}

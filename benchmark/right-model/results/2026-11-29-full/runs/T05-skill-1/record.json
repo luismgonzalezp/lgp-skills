@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.1724734,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2243,
+      "cache_read": 198827,
+      "cache_write": 10976,
+      "cost_usd": 0.1724734
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 28521,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay **6 funciones públicas** en `tienda/` que ningún test llama directamente:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py:31` |\n| `formatear_factura` | `tienda/invoices.py:29` |\n| `productos_bajo_stock` | `tienda/products.py:14` |\n| `productos_mas_vendidos` | `tienda/reports.py:26` |\n| `crear_esquema` | `tienda/repository.py:15` |\n| `envio_gratis` | `tienda/shipping.py:19` |\n\n- **`crear_esquema`** no tiene test propio, pero se ejecuta igualmente: `conectar()` la llama, y `tests/test_repository.py` usa `conectar()`. Las otras cinco no se ejecutan en ningún test.\n- **`productos_bajo_stock`** y **`envio_gratis`** se usan en `tienda/cli.py` (órdenes `bajo-stock` y `envio`). El único test de la CLI solo prueba la orden `precio`, así que esas dos ramas tampoco se ejecutan.\n\nCómo lo he calculado: he analizado el código con `ast` y he listado las funciones públicas (las que no empiezan por `_`) definidas en los módulos y en las clases, 47 en total. Después he comprobado cuáles aparecen en `tests/`. No hay nombres repetidos entre módulos, así que no puede haber falsos positivos por coincidencia de nombres.",
+  "run_id": "T05-skill-1",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "skill",
+  "rep": 1,
+  "exit_code": 0,
+  "wall_s": 32.4,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

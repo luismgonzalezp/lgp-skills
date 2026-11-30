@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.20198680000000002,
+  "models": {
+    "claude-opus-5-5": {
+      "input": 10,
+      "output": 2117,
+      "cache_read": 203474,
+      "cache_write": 14864,
+      "cost_usd": 0.20198680000000002
+    }
+  },
+  "num_turns": 5,
+  "duration_ms": 103032,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Hay 6 funciones públicas que ningún test llama directamente:\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py:31` |\n| `formatear_factura` | `tienda/invoices.py:29` |\n| `productos_bajo_stock` | `tienda/products.py:14` |\n| `productos_mas_vendidos` | `tienda/reports.py:26` |\n| `crear_esquema` | `tienda/repository.py:15` |\n| `envio_gratis` | `tienda/shipping.py:19` |\n\nCómo lo he medido: he tomado todas las funciones y métodos de `tienda/` cuyo nombre no empieza por `_`, y he buscado en `tests/test_*.py` las llamadas a cada una, sin contar las líneas de `import`. Las dataclasses de `models.py` no tienen métodos propios, así que no entran en la lista.\n\nMatices sobre la cobertura indirecta:\n- **`crear_esquema` sí se ejecuta en los tests**, aunque ninguno la llama. `conectar()` la invoca (`repository.py:11`) y `test_repository.py` usa `conectar`. Lo que le falta es un test propio.\n- **`productos_bajo_stock` y `envio_gratis` solo las usa `cli.main`**, en los subcomandos de stock y envío. El único test de la CLI ejecuta el subcomando `precio`, así que no se ejecutan en ningún momento.\n- `es_cliente_vip`, `formatear_factura` y `productos_mas_vendidos` no aparecen en ningún test, ni directa ni indirectamente.\n\nLas demás funciones públicas aparecen en al menos un test, aunque varias en una sola llamada, como `redondear`, `iva_del_envio`, `numero_factura` o `reponer_stock`. Si quieres medir la cobertura por líneas, puedo pasar `coverage`.",
+  "run_id": "T05-v2-opus-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "v2-opus",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 110.1,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

@@ -1,0 +1,63 @@
+{
+  "cost_usd": 0.12047530000000001,
+  "models": {
+    "claude-sonnet-5-5": {
+      "input": 12,
+      "output": 3057,
+      "cache_read": 248413,
+      "cache_write": 16260,
+      "cost_usd": 0.12047530000000001
+    }
+  },
+  "num_turns": 9,
+  "duration_ms": 207940,
+  "is_error": false,
+  "terminal_reason": "completed",
+  "subagents_spawned": 0,
+  "subagents_by_type": {},
+  "permission_denials": 0,
+  "answer": "Seis funciones públicas de `tienda` no tienen ningún test que las llame, ni directa ni a propósito. Las he buscado por nombre en `tests/`, así que no he ejecutado la suite ni medido cobertura.\n\n| Función | Fichero |\n|---|---|\n| `es_cliente_vip` | `tienda/customers.py:31` |\n| `formatear_factura` | `tienda/invoices.py:29` |\n| `productos_bajo_stock` | `tienda/products.py:14` |\n| `productos_mas_vendidos` | `tienda/reports.py:26` |\n| `envio_gratis` | `tienda/shipping.py:19` |\n| `crear_esquema` | `tienda/repository.py:15` |\n\n- **`crear_esquema`:** se ejecuta a través de `repository.conectar()`, que sí tiene test, así que algo de código se recorre. Ningún test lo llama ni comprueba el esquema que crea.\n- **`productos_bajo_stock` y `envio_gratis`:** solo las usa `tienda/cli.py`. El único test del CLI, en `tests/test_validators_config_cli.py:43`, ejecuta el subcomando `precio`, así que los subcomandos que las usan tampoco están probados.\n- **`envio_gratis`:** en `tests/test_orders.py` aparece su nombre en `test_totales_cliente_nuevo_envio_gratis`, pero es solo el nombre del test, que no llama a la función.\n\nEl resto de funciones aparecen en al menos un test. Para `cargar_config`, `cli.main` y `Carrito.lineas` solo he comprobado que se llaman en algún test, no cuántos casos cubren.",
+  "run_id": "T05-v2-sonnet-2",
+  "task": "T05",
+  "category": "lectura",
+  "arm": "v2-sonnet",
+  "rep": 2,
+  "exit_code": 0,
+  "wall_s": 239.8,
+  "checks": [
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "envio_gratis",
+          "es_cliente_vip",
+          "productos_bajo_stock",
+          "formatear_factura",
+          "productos_mas_vendidos"
+        ],
+        "flags": "i"
+      }
+    },
+    {
+      "type": "answer_regex_all",
+      "ok": true,
+      "note": "",
+      "spec": {
+        "type": "answer_regex_all",
+        "patterns": [
+          "shipping",
+          "customers",
+          "products",
+          "invoices",
+          "reports"
+        ],
+        "flags": "i"
+      }
+    }
+  ],
+  "checks_passed": 2,
+  "checks_total": 2
+}

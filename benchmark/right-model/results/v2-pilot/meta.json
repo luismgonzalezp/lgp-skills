@@ -1,0 +1,15 @@
+{
+  "started": "2026-11-29T09:53:34",
+  "model": "opus",
+  "arms": [
+    "v2-sonnet"
+  ],
+  "runs": 1,
+  "isolation": "settings",
+  "tasks": [
+    "T11",
+    "T12",
+    "L03"
+  ],
+  "claude_version": "2.1.331 (Claude Code)"
+}
