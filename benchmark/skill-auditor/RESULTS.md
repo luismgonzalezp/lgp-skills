@@ -3,7 +3,9 @@
 Every number here can be reproduced from this folder. We publish the misses and the cases where
 the skill adds little, because a security tool you cannot verify is worth nothing.
 
-Run date: 2026-11-28. Model for the AI-review runs: Claude Opus 5.5 in Claude Code. Scanner: v1.1.0.
+Run dates: 2026-11-28 (sections 1-4), 2026-12-01 (section 5). Model for the AI-review runs: Claude
+Opus 5.5 in Claude Code. Scanner: v1.2.0, the version in this repository; sections 1-4 were also
+re-checked with it and their figures are unchanged.
 
 ## 1. Automated scanner on our own test set
 
@@ -89,12 +91,53 @@ plainly. What the skill adds is not a better guess on easy cases:
 
 The price is about 8,000 extra tokens and 24 seconds per audit.
 
+## 5. Real-world sweep: 948 skills from 5 popular repositories
+
+Lab tests only go so far, so we ran the scanner over every skill in five of the most-used public
+skill repositories:
+- `anthropics/skills`
+- `obra/superpowers`
+- `mattpocock/skills`
+- `vercel-labs/agent-skills`
+- `ComposioHQ/awesome-claude-skills`
+
+That is 948 skills in total. The main sample was 100 of them: every skill from the first four
+repositories (84) plus 16 from Composio, preferring the ones with scripts. These are widely used,
+reputable skills, so any "high risk" verdict is a false alarm until proven otherwise.
+
+| Scanner version | Sample of 100: high risk / dangerous | All 948: high risk / dangerous |
+|---|---|---|
+| v1.1 (before this test) | **13 / 100** | 15 / 948 |
+| v1.2 (after fixing general causes) | **1 / 100** | 1 / 948 |
+
+We reviewed all 13 by hand. **None was malicious; all were false alarms.** This was the most
+useful result of the whole project: our lab traps had not shown how noisy the scanner was on
+real documentation. The causes, all fixed as general rules:
+- HTML comments inside code examples read as "hidden instructions";
+- the words "seed phrase" (SEO keywords) and "Notes for Claude" (a normal heading);
+- `printenv VAR`, which reads one variable, treated like dumping the whole environment;
+- curl POST examples in API documentation;
+- comments in code, which are never executed;
+- a "don't tell the user" sentence in one reference file chained with an unrelated script.
+
+None of these fixes lost a detection: sections 1-2 give the same results with v1.2.
+
+The one remaining high-risk verdict (`anthropics/skills` claude-api) is a documentation bullet
+that describes a mistake to avoid ("...without showing the user"). This is exactly the kind of
+finding the AI review clears. In v1.2, 24 of the 100 get "caution" for legitimate but powerful
+capabilities: writing memory, installing hooks, reading secret files on purpose, LD_PRELOAD for
+LibreOffice. Caution means "read the note", not "don't install".
+
+Caveat: v1.2 was tuned on this sweep, so these 948 skills are no longer an independent test.
+The next blind test will use new repositories.
+
 ## Limitations
 
 - Static analysis cannot prove a skill is safe. A server the skill contacts can change behaviour
   later, and packages installed at run time are not reviewed.
-- Every test skill was written by AI agents, ourselves and an independent one. Real-world attacks
-  may differ. Please report misses.
+- Every malicious test skill was written by AI agents, ourselves and an independent one; the
+  real-world sweep only measured false alarms, since we found no malicious skill there.
+  Real-world attacks may differ. Please report misses.
 - The full-skill comparison used a strong model on small skills. Larger packages and smaller models
   have not been benchmarked yet.
 

@@ -26,7 +26,7 @@ marketplace in `/plugin` → Marketplaces.
 
 | Skill | What it does | Evidence |
 |---|---|---|
-| [**skill-auditor**](plugins/skill-auditor/README.md) | Checks any Claude skill for malicious behaviour before you install it: data theft, prompt injection, hidden Unicode, permission bypass, persistence, sabotage. Scanner + guided AI review, report in your language. | 10/10 correct verdicts on the hardest cases; 0 false alarms on 23 benign skills; blind-test results published. [Benchmark](benchmark/skill-auditor/RESULTS.md) |
+| [**skill-auditor**](plugins/skill-auditor/README.md) | Checks any Claude skill for malicious behaviour before you install it: data theft, prompt injection, hidden Unicode, permission bypass, persistence, sabotage. Scanner + guided AI review, report in your language. | 10/10 correct verdicts on the hardest cases; swept 948 real skills (1 high-risk false alarm in a 100-skill sample); blind-test results published. [Benchmark](benchmark/skill-auditor/RESULTS.md) |
 | [**right-model**](plugins/right-model/README.md) | Runs Claude like a team: Sonnet does the work, an Opus director is consulted at five judgment points (design, security triage, hard bugs, large syntheses, money or security code), Haiku workers take mechanical bulk work. Short briefs, compressed reports. | 34% cheaper than Opus alone on 17 tasks, much closer to Opus's quality than Sonnet alone (blind judge 15 / 9 / 10 vs 24 / 2 / 8); does not match Opus. [Benchmark](benchmark/right-model/RESULTS.md) |
 
 More skills are on the way.

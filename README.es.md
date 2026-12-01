@@ -27,7 +27,7 @@ actualización automática de este marketplace en `/plugin` → Marketplaces.
 
 | Skill | Qué hace | Pruebas |
 |---|---|---|
-| [**skill-auditor**](plugins/skill-auditor/README.md) | Comprueba si una skill de Claude es maliciosa antes de instalarla: robo de datos, inyección de instrucciones, texto Unicode oculto, desactivar permisos, persistencia, sabotaje. Escáner automático + revisión guiada de Claude, informe en tu idioma. | 10/10 veredictos correctos en los casos más difíciles; 0 falsas alarmas en 23 skills benignas; resultados de la prueba a ciegas publicados. [Resultados](benchmark/skill-auditor/RESULTS.md) |
+| [**skill-auditor**](plugins/skill-auditor/README.md) | Comprueba si una skill de Claude es maliciosa antes de instalarla: robo de datos, inyección de instrucciones, texto Unicode oculto, desactivar permisos, persistencia, sabotaje. Escáner automático + revisión guiada de Claude, informe en tu idioma. | 10/10 veredictos correctos en los casos más difíciles; probada con 948 skills reales (1 falsa alarma alta en una muestra de 100); resultados de la prueba a ciegas publicados. [Resultados](benchmark/skill-auditor/RESULTS.md) |
 | [**right-model**](plugins/right-model/README.md) | Hace trabajar a Claude como un equipo: Sonnet hace el trabajo, un director Opus interviene en cinco decisiones clave (diseño, triaje de seguridad, fallos difíciles, síntesis de muchos documentos, código de dinero o seguridad) y trabajadores Haiku hacen lo mecánico. Encargos breves e informes comprimidos. | Un 34 % más barato que Opus solo en 17 tareas y mucho más cerca de su calidad que Sonnet solo (evaluador ciego 15 / 9 / 10 frente a 24 / 2 / 8); no iguala a Opus. [Resultados](benchmark/right-model/RESULTS.md) |
 
 Habrá más skills.

@@ -56,6 +56,7 @@ rules. Full details, misses included: [benchmark/skill-auditor/RESULTS.md](../..
 | Scanner, 23 benign skills (10 traps + 13 real Anthropic skills) | 0 false alarms |
 | Scanner, blind test (never seen before) | 10/14 flagged (v1.0) -> 13/14 after fixing general gaps (v1.1) |
 | **Full skill (scanner + Claude review), hardest cases** | **10/10 correct verdicts** |
+| Scanner, real-world sweep of 948 skills from 5 popular repos | high-risk false alarms on the 100-skill sample: 13 (v1.1) -> 1 (v1.2) |
 
 We also publish where it adds little: on a single small skill, Claude Opus without the skill
 reached the same verdicts, using fewer tokens. The skill's value is:

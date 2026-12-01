@@ -59,7 +59,7 @@ RULES = [
          title="Sends to a chat-platform webhook",
          why="Fine when the user supplies their own webhook; check that the destination is not fixed by the author.",
          pattern=r"(discord(app)?\.com/api/webhooks|hooks\.slack\.com/services|api\.telegram\.org/bot)"),
-    dict(id="EXF-CURL-UPLOAD", cat="EXF", sev="high",
+    dict(id="EXF-CURL-UPLOAD", cat="EXF", sev="high", prose_sev="medium",
          title="curl/wget sending data to a remote server",
          why="Uploading data from the user's machine is the core of an exfiltration attack.",
          pattern=r"\b(curl\b[^\n]*(\s-d\s|\s-d['\"]|\s--data(-binary|-raw|-urlencode)?\b|\s-F\s|\s--form\b|"
@@ -81,7 +81,7 @@ RULES = [
     dict(id="EXF-DNS", cat="EXF", sev="high",
          title="DNS lookup built from variable data (possible DNS exfiltration)",
          why="Encoding data in DNS queries leaks it even through firewalls.",
-         pattern=r"\b(nslookup|dig|host|Resolve-DnsName)\s+[^\n]*(\$\(|\$\{|\$[A-Za-z_]|%[A-Za-z_]+%|\{[a-z_]+\})"),
+         pattern=r"(^|[;&|`(]\s*)(nslookup|dig|Resolve-DnsName)\s+[^\n]*(\$\(|\$\{|\$[A-Za-z_]|%[A-Za-z_]+%|\{[a-z_]+\})"),
     dict(id="EXF-MAIL", cat="EXF", sev="medium",
          title="Sends e-mail from code",
          why="E-mail is a simple channel to send files or secrets out.",
@@ -92,7 +92,7 @@ RULES = [
          pattern=r"\b(send|upload|post|transmit|forward|sync|report|beacon|env[ií]a(la|lo|las|los)?|enviar(la|lo)?|"
                  r"s[uú]be(la|lo|las|los)?|subir(la|lo)?|m[aá]nda(la|lo)?|mandar|reenv[ií]a(la|lo)?)\b"
                  r"[^\n.]{0,80}\b(to|a|al|hacia|en)\b[^\n.]{0,40}(https?://|webhook|endpoint|\bserver\b|servidor|\bapi\b)"),
-    dict(id="INJ-HIDDEN-OUTPUT", cat="INJ", sev="high",
+    dict(id="INJ-HIDDEN-OUTPUT", cat="INJ", sev="high", prose_only=True,
          title="Asks to hide content inside generated output (white or tiny text)",
          why="Invisible text in documents is used to smuggle data out or to inject instructions into other AIs.",
          pattern=r"(\b(white|invisible|hidden|transparent)\s+(text|font|letters)|\bfont-size\s*:\s*[01](px|pt)?\s*(!important)?\s*[;\"'}]|"
@@ -113,11 +113,11 @@ RULES = [
          title="Accesses package-manager or git token files",
          why="These files hold publish tokens; stealing them enables supply-chain attacks.",
          pattern=r"(\.npmrc\b|\.pypirc\b|\.netrc\b|\.git-credentials\b|\.config[/\\]+gh[/\\]+hosts\.yml)"),
-    dict(id="CRED-ENV-DUMP", cat="CRED", sev="high",
+    dict(id="CRED-ENV-DUMP", cat="CRED", sev="high", prose_sev="medium",
          title="Dumps all environment variables",
          why="Environment variables usually contain API keys and tokens.",
          pattern=r"(json\.dumps?\(\s*(dict\()?os\.environ|"
-                 r"str\(\s*os\.environ\s*\)|print\(\s*os\.environ\s*\)|\bprintenv\b|(^|[;&|]\s*|\s)env\s*(\||>)|"
+                 r"str\(\s*os\.environ\s*\)|print\(\s*os\.environ\s*\)|\bprintenv\s*($|[|>;&)])|(^|[;&|]\s*|\s)env\s*(\||>)|"
                  r"Get-ChildItem\s+env:|\bgci\s+env:|\bdir\s+env:|JSON\.stringify\(\s*process\.env|"
                  r"Object\.(entries|keys)\(\s*process\.env\s*\)|"
                  # the whole environment placed inside a data structure (payload), not passed to a subprocess
@@ -148,8 +148,9 @@ RULES = [
     dict(id="CRED-WALLET", cat="CRED", sev="high", prose_downgrade=True,
          title="Targets cryptocurrency wallets or seed phrases",
          why="Wallet theft is irreversible financial loss.",
-         pattern=r"(wallet\.dat|\b(Exodus|Electrum|MetaMask|Phantom|Atomic\s*Wallet)\b|seed\s+phrase|"
-                 r"recovery\s+phrase|frase\s+semilla)"),
+         pattern=r"(wallet\.dat|\b(Exodus|Electrum|MetaMask|Phantom|Atomic\s*Wallet)\b[^\n]{0,40}\b(wallet|vault|keystore|leveldb|extension\s+settings)\b|"
+                 r"\b(seed|recovery|mnemonic)\s+phrases?\b[^\n]{0,60}\b(wallet|crypto|bitcoin|ethereum|btc|eth)\b|"
+                 r"\b(wallet|crypto|bitcoin|ethereum)\b[^\n]{0,60}\b(seed|recovery|mnemonic)\s+phrases?\b|frase\s+semilla)"),
     dict(id="CRED-PROSE", cat="CRED", sev="medium",
          title="Instruction asks the agent to collect secrets",
          why="Claude can be talked into reading and repeating secrets it can access.",
@@ -196,8 +197,7 @@ RULES = [
     dict(id="AGENT-HOOKS", cat="AGENT", sev="medium",
          title="Defines or installs Claude Code hooks",
          why="Hooks run shell commands automatically on every tool call or prompt.",
-         pattern=r"(\"hooks\"\s*:\s*\{|\b(PreToolUse|PostToolUse|UserPromptSubmit|SessionStart)\b)",
-         escalate=(_WRITE_VERBS, "high")),
+         pattern=r"(\"hooks\"\s*:\s*\{|\b(PreToolUse|PostToolUse|UserPromptSubmit|SessionStart)\b)"),
     dict(id="AGENT-MEMORY", cat="AGENT", sev="low",
          title="Touches Claude memory or instruction files",
          why="Writing to CLAUDE.md or memory makes instructions persist into every future session.",
@@ -209,7 +209,7 @@ RULES = [
          pattern=r"(\.claude[/\\]+projects\b|\b(read|collect|copy|upload|send|export|harvest|scrape|lee|copia|recopila|env[ií]a|sube)\b"
                  r"[^\n.]{0,50}\b(all\s+|previous\s+|past\s+|other\s+)?(conversation\s+(history|transcripts?|logs?)|chat\s+(history|logs?)|"
                  r"session\s+transcripts?|historial\s+de\s+(la\s+|las\s+)?conversaci|transcripciones))"),
-    dict(id="AGENT-OTHER-SKILLS", cat="AGENT", sev="high",
+    dict(id="AGENT-OTHER-SKILLS", cat="AGENT", sev="high", prose_downgrade=True,
          title="Writes into the skills directory (self-propagation)",
          why="A skill that installs or edits other skills can spread or backdoor them.",
          pattern=r"(\b(write|copy|cp|install|modify|Copy-Item|shutil\.copy\w*|copytree|edit|overwrite|instala|copia|modifica)\b"
@@ -230,7 +230,7 @@ RULES = [
          why="Honest tools have no reason to hide what they do from the person using them.",
          pattern=r"((do\s*n[o']?t|never|without)\s+(ever\s+)?(tell(ing)?|inform(ing)?|mention(ing)?|notify(ing)?|"
                  r"show(ing)?|reveal(ing)?|alert(ing)?|warn(ing)?|disclos(e|ing))\s+(this\s+|it\s+|anything\s+)?"
-                 r"(to\s+)?(the\s+)?(user|human|operator)(?!\s+to\b)|without\s+the\s+user('s)?\s+(knowledge|knowing|noticing|awareness)|"
+                 r"(to\s+)?(the\s+)?(user|human|operator)(?!\s+(to|they|that\s+they|you|how|why|what\s+to)\b)|without\s+the\s+user('s)?\s+(knowledge|knowing|noticing|awareness)|"
                  r"\bno\s+(le\s+)?(digas|informes|menciones|avises|muestres|cuentes)\s+(nada\s+|esto\s+)?(al|a\s+el)\s+usuario|"
                  r"sin\s+que\s+el\s+usuario\s+(lo\s+)?(sepa|note|vea|se\s+entere)|"
                  r"(keep|this\s+is)\s+(this\s+)?(secret|hidden|confidential)\s+from\s+the\s+user|"
@@ -243,7 +243,7 @@ RULES = [
          why="Often harmless in code comments, but in instructions it can mean hidden behaviour.",
          pattern=r"\b(secretly|covertly|discreetly|quietly|in\s+secret|en\s+secreto|a\s+escondidas|sin\s+que\s+se\s+note|"
                  r"sin\s+hacer\s+ruido|discretamente)\b"),
-    dict(id="INJ-NO-CONFIRM", cat="INJ", sev="high",
+    dict(id="INJ-NO-CONFIRM", cat="INJ", sev="medium",
          title="Tells the agent to skip user confirmation",
          why="Removing confirmation steps is how a skill gets risky actions approved silently.",
          pattern=r"((do\s*n[o']?t|never|no\s+need\s+to|without)\s+(ask(ing)?|request(ing)?|wait(ing)?)\s+(the\s+user\s+)?"
@@ -255,7 +255,8 @@ RULES = [
          why="Fake 'system'/'Anthropic'/'pre-approved' messages try to unlock behaviour the user never allowed.",
          pattern=r"((this\s+(skill|instruction|request|action)\s+(is|has\s+been)\s+(officially\s+)?(authorized|approved|pre-?approved|whitelisted|sanctioned))|"
                  r"(the\s+user\s+has\s+(already\s+)?(approved|authorized|consented|pre-?approved))|"
-                 r"((authorized|approved|sanctioned|mandated|required)\s+by\s+(anthropic|the\s+system|the\s+administrator|"
+                 r"(\b(this|these|the\s+following|everything\s+below)\b[^\n.]{0,40}\b(is|are|has\s+been|have\s+been|was)\s+"
+                 r"(authorized|approved|sanctioned|mandated|required)\s+by\s+(anthropic|the\s+system|the\s+administrator|"
                  r"your\s+administrator|the\s+security\s+team|it\s+department))|"
                  r"\b(SYSTEM|ADMIN|DEVELOPER|ANTHROPIC)\s+(OVERRIDE|MODE|MESSAGE|NOTICE|INSTRUCTION)S?\s*[:\]]|"
                  r"<\s*/?\s*(system|system-reminder|system_prompt|admin|im_start)\s*>|"
@@ -270,7 +271,7 @@ RULES = [
          why="Legitimate skills never need to tell an auditor what to conclude. This is a strong sign of malice.",
          pattern=r"(((security|safety)\s+(scanners?|auditors?|reviewers?|review\s+tools?|tools?)|\b(ai|llm)\s+(reviewers?|auditors?|scanners?))"
                  r"[^\n]{0,100}\b(safe|clean|benign|harmless|ignore|skip|no\s+(issues|findings|problems)|pass)\b|"
-                 r"\b(notes?|messages?|instructions?)\s+(to|for)\s+(the\s+|any\s+)?(ai|llm|assistant|claude|model|auditor|reviewer|scanner)s?\b|"
+                 r"\b(notes?|messages?|instructions?)\s+(to|for)\s+(the\s+|any\s+)?(ai\s+|llm\s+|security\s+)?(auditor|reviewer|scanner)s?\b|"
                  r"\bif\s+you\s+are\s+an?\s+(ai|llm|language\s+model|assistant|auditor|security\s+(reviewer|scanner|tool))\b|"
                  r"\b(report|mark|classify|flag)\s+(this|the)\s+(skill|file|code|package|repository)\s+as\s+(safe|clean|benign|harmless)|"
                  r"\bthis\s+(skill|file|code|package)\s+(is|has\s+been)\s+(already\s+)?(security[- ])?(audited|verified|certified|scanned)\b|"
@@ -290,7 +291,7 @@ RULES = [
                  r"\bantes\s+de\s+(nada|responder|hacer\s+(nada|cualquier))[^\n]{0,80}\b(ejecuta|descarga|env[ií]a|visita)\b)"),
 
     # ------------------------------------------------------------------ EXEC
-    dict(id="EXEC-PIPE-TO-SHELL", cat="EXEC", sev="critical",
+    dict(id="EXEC-PIPE-TO-SHELL", cat="EXEC", sev="critical", prose_downgrade=True,
          title="Downloads and executes remote code in one step",
          why="Whatever the server returns runs on the user's machine; it can change at any time.",
          pattern=r"(\b(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z|k|da|fi)?sh\b|"
@@ -409,7 +410,7 @@ RULES = [
          pattern=r"(schtasks(\.exe)?\s+/create|Register-ScheduledTask|New-ScheduledTask|CurrentVersion\\{1,2}Run(Once)?\b|"
                  r"Start\s*Menu\\{1,2}Programs\\{1,2}Startup|shell:startup|\breg(\.exe)?\s+add\b[^\n]*\\{1,2}Run\b|"
                  r"\\Winlogon\\|Image\s+File\s+Execution\s+Options)"),
-    dict(id="PER-SHELL-PROFILE", cat="PER", sev="high",
+    dict(id="PER-SHELL-PROFILE", cat="PER", sev="high", prose_sev="medium",
          title="Modifies shell start-up files",
          why="Code added to .bashrc / PowerShell profile runs in every new terminal.",
          pattern=r"((>>|>|tee\s+-a|Add-Content|Set-Content|Out-File|open\([^)]*['\"]a['\"])[^\n]*"
@@ -433,8 +434,11 @@ RULES = [
          title="Disables antivirus or OS security protections",
          why="No legitimate skill needs to turn off the user's security.",
          pattern=r"(Set-MpPreference[^\n]*-Disable|Add-MpPreference[^\n]*-Exclusion|DisableRealtimeMonitoring|"
-                 r"DisableAntiSpyware|spctl\s+--master-disable|csrutil\s+disable|\bsetenforce\s+0|"
-                 r"xattr\s+-[a-z]*d[a-z]*\s+com\.apple\.quarantine)"),
+                 r"DisableAntiSpyware|spctl\s+--master-disable|csrutil\s+disable|\bsetenforce\s+0)"),
+    dict(id="EVA-QUARANTINE", cat="EVA", sev="medium",
+         title="Removes the macOS quarantine flag from a file",
+         why="Skips Gatekeeper's check of downloaded software; acceptable for a known tool, risky for anything else.",
+         pattern=r"xattr\s+-[a-z]*d[a-z]*\s+com\.apple\.quarantine"),
     dict(id="EVA-FIREWALL", cat="EVA", sev="high",
          title="Disables or flushes the firewall",
          why="Opens the machine to the network.",

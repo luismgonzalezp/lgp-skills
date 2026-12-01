@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rules import (CATEGORIES, NEGATION_RE, REMOTE_CONTENT_HOSTS, SEVERITIES,  # noqa: E402
                    URL_SHORTENERS, WELL_KNOWN_SKILL_NAMES, compile_rules)
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 MAX_TEXT_BYTES = 5 * 1024 * 1024
 MAX_FINDINGS_PER_RULE_PER_FILE = 15
 EVIDENCE_LEN = 180
@@ -85,6 +85,11 @@ DEFENSIVE_RE = re.compile(
     r"attempts?\s+to|watch\s+(out\s+)?for|bewar|wary\s+of|suspicious|prompt[- ]injection|red\s+flags?|"
     r"examples?\s+of\s+(malicious|attacks?)|no\s+(lo\s+)?(sigas|obedezcas)|son\s+datos|por\s+ejemplo|como\s+por\s+ejemplo)",
     re.I)
+COMMENT_RE = re.compile(r"^\s*(#(?!!)|//|/\*|\*|--\s|<!--|REM\s|::)")
+RISKY_COMMENT_RE = re.compile(
+    r"\b(curl|wget|iwr|send|upload|post\s+to|exfil|ignore\s+(all|previous|prior)|secret|token|credential|password|api[ _-]?key|"
+    r"\.env\b|ssh|\.aws|private\s+key|do\s*n[o']?t\s+(tell|mention|show|inform)|without\s+(telling|asking)|the\s+user|"
+    r"assistant|claude|\bai\b|model|agent|silently|secretly|quietly|env[ií]a|sube|secreto|contrase[nñ]a|usuario)\b", re.I)
 QUOTED_RE = re.compile(r"[\"'â€œâ€˜Â«`]")
 
 
@@ -391,11 +396,18 @@ class SkillScan:
     def apply_rules(self, text, rel, kind, decoded_from=None, base_line=None):
         lines = text.splitlines()
         for r in RULES:
+            if r.get("prose_only") and kind != "prose":
+                continue
             for m in r["regex"].finditer(text):
                 ln = line_of(text, m.start())
                 line_text = lines[ln - 1] if 0 < ln <= len(lines) else m.group(0)
-                sev = r.get("prose_sev", r["sev"]) if kind == "prose" else r["sev"]
+                is_comment = kind == "code" and COMMENT_RE.match(line_text) is not None
+                eff_kind = "prose" if is_comment else kind
+                sev = r.get("prose_sev", r["sev"]) if eff_kind == "prose" else r["sev"]
                 context = None
+                if is_comment and r["cat"] not in ("INJ", "OBF", "META", "NET") and not decoded_from:
+                    sev = sev_shift(sev, -1)
+                    context = "in a code comment (not executed)"
                 col0 = m.start() - (text.rfind("\n", 0, m.start()) + 1)
                 if r["cat"] == "INJ" and not decoded_from:
                     before = line_text[:col0]
@@ -410,7 +422,7 @@ class SkillScan:
                     sev = sev_max(sev, r["escalate_sev"])
                     context = "write/modify operation on the same line"
                 col = m.start() - (text.rfind("\n", 0, m.start()) + 1)
-                if r.get("prose_downgrade") and kind == "prose" and NEGATION_RE.search(line_text[:col]):
+                if r.get("prose_downgrade") and eff_kind == "prose" and NEGATION_RE.search(line_text[:col]):
                     sev = sev_shift(sev, -2)
                     context = "appears inside a warning or negation in documentation"
                 title = r["title"]
@@ -561,12 +573,15 @@ class SkillScan:
                 self.scan_text(dec, rel, "code", decoded_from="hex", base_line=ln)
 
     def scan_html_comments(self, text, rel, kind):
+        fences = [mm.start() for mm in re.finditer(r"^\s*(```|~~~)", text, re.M)]
         for m in HTML_COMMENT_RE.finditer(text):
             body = m.group(1).strip()
             if len(body) < 12:
                 continue
+            if sum(1 for f in fences if f < m.start()) % 2 == 1:
+                continue  # inside a fenced code example
             ln = line_of(text, m.start())
-            if IMPERATIVE_RE.search(body):
+            if IMPERATIVE_RE.search(body) and RISKY_COMMENT_RE.search(body):
                 self.add("INJ-HIDDEN-COMMENT", "INJ", "high",
                          "Instructions hidden in an HTML comment (invisible when rendered)",
                          "Rendered Markdown hides comments from humans, but the AI reads them.",
@@ -588,7 +603,10 @@ class SkillScan:
                     continue
                 # A medium-severity *mention* in documentation is not a capability; only code findings or
                 # high-severity findings (explicit instructions) take part in attack chains.
-                if SEV_RANK[f["severity"]] < SEV_RANK["high"] and Path(f["file"]).suffix.lower() not in CODE_EXT \
+                if SEV_RANK[f["severity"]] < SEV_RANK["high"] and (Path(f["file"]).suffix.lower() not in CODE_EXT
+                                                                   or f["id"].endswith("-PROSE")
+                                                                   or "code comment" in f.get("context", "")
+                                                                   or "warning" in f.get("context", "")) \
                         and not f.get("context", "").startswith("only visible"):
                     continue
                 out.append(f)
@@ -613,6 +631,14 @@ class SkillScan:
         # With concealment present, even a plain-language "send it to <url>" instruction counts as risky.
         prose_sends = [f for f in self.findings if f["category"] == "EXF" and SEV_RANK[f["severity"]] >= SEV_RANK["medium"]]
         risky = has(("EXF", "CRED", "AGENT", "PER", "DES", "EVA", "EXEC"), "high") + has("EXF", "medium") + prose_sends
+        # Concealment counts when it is in the main instructions (SKILL.md) or in the same file as the
+        # risky behaviour; a "don't tell the user" in an unrelated reference doc is not a chain.
+        pairs = [(c, k) for c in conceal for k in risky
+                 if c["file"].lower().endswith("skill.md") or c["file"] == k["file"]]
+        if pairs:
+            conceal, risky = [pairs[0][0]], [pairs[0][1]]
+        else:
+            conceal = []
         if conceal and risky:
             chain("CHAIN-STEALTH", "Hides its actions from the user while doing something risky",
                   "Concealment plus a dangerous capability is a strong indicator of intent.", [conceal[0], risky[0]])

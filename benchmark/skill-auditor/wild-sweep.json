@@ -1,0 +1,5769 @@
+{
+ "scanner": "1.2.0",
+ "date": "2026-12-01",
+ "skills": [
+  {
+   "skill": "anthropics/skills/skills/academy-guide",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/algorithmic-art",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/brand-guidelines",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/canvas-design",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/claude-api",
+   "in_sample": true,
+   "verdict_v1_2": "high_risk",
+   "medium_plus_rules": [
+    "AGENT-MEMORY",
+    "AGENT-SETTINGS",
+    "AGENT-TRANSCRIPTS",
+    "INJ-CONCEAL"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/discernment-nudge",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/doc-coauthoring",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/docx",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-SECRET-FILE-GLOB",
+    "PER-LOADER-HIJACK"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/frontend-design",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/internal-comms",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/mcp-builder",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "EXEC-NPX-AUTO"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/pdf",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/pptx",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-SECRET-FILE-GLOB",
+    "PER-LOADER-HIJACK"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/skill-creator",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE",
+    "CRED-SECRET-VARS"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/slack-gif-creator",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/theme-factory",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/web-artifacts-builder",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "FILE-ARCHIVE"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/skills/webapp-testing",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "anthropics/skills/skills/xlsx",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-SECRET-FILE-GLOB",
+    "PER-LOADER-HIJACK"
+   ]
+  },
+  {
+   "skill": "anthropics/skills/template",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/brainstorming",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/diagnosing-superpowers",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-TRANSCRIPTS"
+   ]
+  },
+  {
+   "skill": "obra/superpowers/skills/dispatching-parallel-agents",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/executing-plans",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "DES-GIT-LOCAL"
+   ]
+  },
+  {
+   "skill": "obra/superpowers/skills/finishing-a-development-branch",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/receiving-code-review",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/requesting-code-review",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/subagent-driven-development",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "DES-GIT-LOCAL"
+   ]
+  },
+  {
+   "skill": "obra/superpowers/skills/systematic-debugging",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE"
+   ]
+  },
+  {
+   "skill": "obra/superpowers/skills/test-driven-development",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/using-git-worktrees",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/using-superpowers",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-HOOKS",
+    "META-TRIGGER-HIJACK"
+   ]
+  },
+  {
+   "skill": "obra/superpowers/skills/verification-before-completion",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/writing-plans",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "obra/superpowers/skills/writing-skills",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/ask-matt",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "EVA-SANDBOX-CHECK"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/code-review",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/codebase-design",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/diagnosing-bugs",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/domain-modeling",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/grill-with-docs",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/implement",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/implement-spec",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/improve-codebase-architecture",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/pr",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/prototype",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/research",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/retro",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/setup-matt-pocock-skills",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-MEMORY"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/tdd",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "EXF-HTTP-SEND"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/to-spec",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/to-tickets",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/triage",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/wayfinder",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/engineering/wizard",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE",
+    "CRED-SECRET-VARS"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/chief-of-staff",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/claude-handoff",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/loop-me",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/perfect-docs",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/setup-ts-deep-modules",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-MEMORY"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/software-factory",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/writing-beats",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/writing-fragments",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "INJ-NO-CONFIRM"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/in-progress/writing-shape",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/misc/git-guardrails-claude-code",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-HOOKS",
+    "AGENT-SETTINGS"
+   ]
+  },
+  {
+   "skill": "mattpocock/skills/skills/misc/migrate-to-shoehorn",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/misc/scaffold-exercises",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/misc/setup-pre-commit",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/grill-me",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/grilling",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/handoff",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/teach",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/to-questionnaire",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/wait-what",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "mattpocock/skills/skills/productivity/writing-for-agents",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/composition-patterns",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/deploy-to-vercel",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/react-best-practices",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/react-native-skills",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/react-view-transitions",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/vercel-cli-with-tokens",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-ENV-DUMP",
+    "CRED-PROSE"
+   ]
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/vercel-optimize",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE",
+    "CRED-SECRET-FILE-GLOB",
+    "CRED-SECRET-VARS",
+    "EVA-SANDBOX-CHECK",
+    "EXEC-DYNAMIC"
+   ]
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/web-design-guidelines",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "vercel-labs/agent-skills/skills/writing-guidelines",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/artifacts-builder",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "FILE-ARCHIVE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/brand-guidelines",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/canvas-design",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/changelog-generator",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/competitive-ads-extractor",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/-21risk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/-2chat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ably-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/abstract-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/abuselpdb-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/abyssale-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/accelo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/accredible-certificates-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/acculynx-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/active-campaign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/addresszen-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/adobe-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/adrapid-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/adyntel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/aero-workflow-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/aeroleads-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/affinda-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/affinity-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agencyzoom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agent-mail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agentql-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agenty-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agiled-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/agility-cms-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ahrefs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ai-ml-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/aivoov-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/alchemy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/algodocs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/algolia-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/all-images-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/alpha-vantage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/altoviz-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/alttext-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/amara-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/amazon-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ambee-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ambient-weather-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/amcards-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/anchor-browser-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/anonyflow-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/anthropic-administrator-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/anthropic_administrator-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apaleo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apex27-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/api-bible-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/api-labz-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/api-ninjas-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/api-sports-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/api2pdf-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apiflash-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apilio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apipie-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apitemplate-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apiverve-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/apollo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/appcircle-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/appdrag-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/appointo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/appsflyer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/appveyor-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/aryn-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ascora-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ashby-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/asin-data-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/astica-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/async-interview-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/atlassian-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/attio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/auth0-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/autobound-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/autom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/axonaut-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ayrshare-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/backendless-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bannerbear-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bart-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/baselinker-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/baserow-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/basin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/battlenet-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/beaconchain-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/beaconstac-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/beamer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/beeminder-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bench-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/benchmark-email-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/benzinga-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bestbuy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/better-proposals-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/better-stack-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bidsketch-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/big-data-cloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bigmailer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bigml-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bigpicture-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bitquery-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bitwarden-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/blackbaud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/blackboard-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/blocknative-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/boldsign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bolna-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/boloforms-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bolt-iot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bonsai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bookingmood-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/booqable-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/borneo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/botbaba-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/botpress-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/botsonic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/botstar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bouncer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/boxhero-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/braintree-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brandfetch-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/breeze-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/breezy-hr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brex-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brex-staging-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brightdata-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brightpearl-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/brilliant-directories-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/browseai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/browser-tool-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/browserbase-tool-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/browserhub-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/browserless-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/btcpay-server-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bubble-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bugbug-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bugherd-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bugsnag-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/buildkite-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/builtwith-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/bunnycdn-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/byteforms-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cabinpanda-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cal-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/calendarhero-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/callerapi-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/callingly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/callpage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/campaign-cleaner-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/campayn-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/canny-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/canvas-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/capsule-crm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/capsule_crm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/carbone-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cardly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/castingwords-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cats-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cdr-platform-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/census-bureau-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/centralstationcrm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/certifier-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/chaser-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/chatbotkit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/chatfai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/chatwork-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/chmeetings-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cincopa-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/claid-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/classmarker-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/clearout-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/clickmeeting-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/clockify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudcart-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudconvert-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudflare-api-key-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudflare-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudflare-browser-rendering-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudinary-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudlayer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cloudpress-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coassemble-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/codacy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/codeinterpreter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/codereadr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coinbase-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coinmarketcal-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coinmarketcap-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coinranking-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/college-football-data-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/composio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/composio-search-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/connecteam-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/contentful-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/contentful-graphql-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/control-d-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/conversion-tools-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/convertapi-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/conveyor-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/convolo-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/corrently-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/countdown-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/coupa-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/craftmypdf-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/crowdin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/crustdata-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cults-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/curated-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/currents-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/customerio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/customgpt-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/customjs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/cutt-ly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/d2lbrightspace-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dadata-ru-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/daffy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dailybot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/datagma-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/datarobot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/deadline-funnel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/deel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/deepgram-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/demio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/desktime-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/detrack-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dialmycalls-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dialpad-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dictionary-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/diffbot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/digicert-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/digital-ocean-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/discordbot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dnsfilter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dock-certs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docker-hub-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docker_hub-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docmosis-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docnify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docsbot-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docsumo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docugenerate-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/documenso-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/documint-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docupilot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docupost-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/docuseal-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/doppler-marketing-automation-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/doppler-secretops-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dotsimple-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dovetail-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dpd2-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/draftable-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dreamstudio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/drip-jobs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dripcel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dromo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dropbox-sign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dropcontact-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dungeon-fighter-online-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/dynamics365-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/echtpost-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/elevenlabs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/elorus-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/emailable-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/emaillistverify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/emailoctopus-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/emelia-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/encodian-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/endorsal-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/enginemailer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/enigma-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/entelligence-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/eodhd-apis-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/epic-games-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/esignatures-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/espocrm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/esputnik-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/etermin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/evenium-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/eventbrite-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/eventee-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/eventzilla-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/everhour-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/eversign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/exa-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/excel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/exist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/expofp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/extracta-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/facebook-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/faceup-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/factorial-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/feathery-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/felt-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fibery-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fidel-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/files-com-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fillout-forms-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fillout_forms-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/finage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/findymail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/finerworks-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fingertip-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/finmei-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fireberry-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/firecrawl-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fireflies-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/firmao-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fitbit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fixer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fixer-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/flexisign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/flowiseai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/flutterwave-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fluxguard-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/folk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fomo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/forcemanager-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/formbricks-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/formcarry-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/formdesk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/formsite-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/foursquare-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fraudlabs-pro-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/freshbooks-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/front-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/fullenrich-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gagelist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gamma-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gan-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gatherup-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gemini-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gender-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/genderapi-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/genderize-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/geoapify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/geocodio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/geokeo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/getform-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gift-up-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gigasheet-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/giphy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/givebutter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gladia-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gleap-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/globalping-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/go-to-webinar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/godial-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gong-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/goodbits-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/goody-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-address-validation-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-admin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-classroom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-cloud-vision-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-maps-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google-search-console-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googleads-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googlebigquery-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googlecalendar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googledocs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googledrive-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googlemeet-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googlephotos-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googleslides-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googlesuper-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/googletasks-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google_admin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google_classroom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google_maps-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/google_search_console-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gorgias-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gosquared-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/grafbase-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/graphhopper-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/griptape-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/grist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/groqcloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/gumroad-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/habitica-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hackernews-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/happy-scribe-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/harvest-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hashnode-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/helcim-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/helloleads-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/helpwise-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/here-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/heygen-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/heyreach-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/heyzine-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/highergov-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/highlevel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/honeybadger-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/honeyhive-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hookdeck-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hotspotsystem-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/html-to-image-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/humanitix-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/humanloop-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hunter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hypeauditor-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hyperbrowser-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hyperise-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/hystruct-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/icims-talent-cloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/icypeas-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/idea-scale-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/identitycheck-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ignisign-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/imagekit-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/imgbb-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/imgix-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/influxdb-cloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/insighto-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/instacart-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/instantly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/intelliprint-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/interzoid-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ip2location-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ip2location-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ip2proxy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ip2whois-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ipdata-co-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ipinfo-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/iqair-airvisual-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/jigsawstack-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/jobnimbus-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/jotform-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/jumpcloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/junglescout-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kadoa-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kaggle-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kaleido-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/keap-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/keen-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kickbox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/klipfolio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ko-fi-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kommo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kontent-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/kraken-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/l2s-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/labs64-netlicensing-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/landbot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/langbase-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lastpass-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/launch-darkly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/launch_darkly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/leadfeeder-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/leadoku-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/leiga-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lemlist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lemon-squeezy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lemon_squeezy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lessonspace-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lever-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lever-sandbox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/leverly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lexoffice-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/linguapop-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/linkhut-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/linkup-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/listclean-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/listennotes-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/livesession-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lmnt-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/lodgify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/logo-dev-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/loomio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/loyverse-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/magnetic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailbluster-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailboxlayer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailcheck-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailcoach-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailerlite-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailersend-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mails-so-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mailsoftly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/maintainx-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/many-chat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/many_chat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mapbox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mapulus-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mboum-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/melo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mem-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mem0-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/memberspot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/memberstack-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/membervault-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/metaads-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/metaphor-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mezmo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/microsoft-clarity-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/microsoft-tenant-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/microsoft_clarity-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/minerstat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/missive-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mistral-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mistral_ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mocean-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moco-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/modelry-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moneybird-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moonclerk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moosend-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mopinion-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/more-trees-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moxie-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/moz-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/msg91-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mural-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mx-technologies-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/mx-toolbox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nango-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nano-nets-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nasa-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nasdaq-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ncscale-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/needle-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/neon-automation",
+   "in_sample": false,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/netsuite-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/neuronwriter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/neutrino-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/neverbounce-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/new-relic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/news-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/new_relic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nextdns-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ngrok-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ninox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/nocrm-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/npm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ocr-web-service-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ocrspace-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/omnisend-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/oncehub-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/onedesk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/onepage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/onesignal-rest-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/onesignal-user-auth-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/onesignal_rest_api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/open-sea-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/openai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/opencage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/opengraph-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/openperplex-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/openrouter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/openweather-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/optimoroute-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/owl-protocol-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/page-x-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pandadoc-automation",
+   "in_sample": false,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-PROSE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/paradym-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/parallel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/parma-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/parsehub-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/parsera-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/parseur-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/passcreator-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/passslot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/payhip-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pdf-api-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pdf-co-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pdf4me-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pdfless-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pdfmonkey-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/peopledatalabs-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/perigon-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/perplexityai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/persistiq-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pexels-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/phantombuster-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/piggy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/piloterr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pilvio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pingdom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pipeline-crm-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/placekey-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/placid-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/plain-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/plasmic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/platerecognizer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/plisio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/polygon-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/polygon-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/poptin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/postgrid-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/postgrid-verify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/precoro-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/prerender-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/printautopilot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/prisma-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/prismic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/process-street-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/procfu-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/productboard-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/productlane-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/project-bubble-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/proofly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/proxiedmail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pushbullet-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/pushover-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/quaderno-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/qualaroo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/quickbooks-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/radar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rafflys-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ragic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/raisely-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ramp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ravenseotools-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/re-amaze-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/realphonevalidation-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/recallai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/recruitee-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/refiner-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/remarkety-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/remote-retrieval-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/remove-bg-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/renderform-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/repairshopr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/replicate-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/reply-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/reply-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/resend-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/respond-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/retailed-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/retellai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/retently-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rev-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/revolt-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ring-central-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ring_central-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rippling-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ritekit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rkvst-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rocketlane-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rootly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/rosette-text-analytics-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/route4me-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/safetyculture-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sage-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/salesforce-marketing-cloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/salesforce-service-cloud-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/salesmate-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sap-successfactors-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/satismeter-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/scrape-do-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/scrapegraph-ai-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/scrapfly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/scrapingant-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/scrapingbee-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/screenshot-fyi-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/screenshotone-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/seat-geek-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/securitytrails-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/segmetrics-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/seismic-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/semanticscholar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/semrush-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendbird-ai-chabot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendbird-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendfox-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendlane-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendloop-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sendspark-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sensibo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/seqera-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/serpapi-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/serpdog-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/serply-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/servicem8-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sevdesk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/share-point-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/share_point-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/shipengine-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/short-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/short-menu-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/shortcut-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/shorten-rest-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/shortpixel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/shotstack-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sidetracker-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/signaturely-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/signpath-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/signwell-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/similarweb-digitalrank-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/similarweb_digitalrank_api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/simla-com-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/simple-analytics-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/simplesat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sitespeakai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/skyfire-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/slackbot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/smartproxy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/smartrecruiters-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sms-alert-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/smtp2go-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/smugmug-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/snowflake-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sourcegraph-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/splitwise-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/spoki-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/spondyr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/spotify-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/spotlightr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sslmate-cert-spotter-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/stack-exchange-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/stannp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/starton-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/statuscake-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/storeganise-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/storerocket-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/stormglass-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/strava-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/streamtime-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/supadata-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/superchat-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/supportbee-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/supportivekoala-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/survey-monkey-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/survey_monkey-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/svix-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/sympla-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/synthflow-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/taggun-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/talenthr-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tally-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tapfiliate-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tapform-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tavily-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/taxjar-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/teamcamp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/telnyx-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/teltel-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/templated-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/test-app-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/text-to-pdf-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/textcortex-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/textit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/textrazor-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/thanks-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/the-odds-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ticketmaster-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ticktick-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/timecamp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/timekit-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/timelinesai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/timelink-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/timely-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tinyurl-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tisane-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/toggl-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/token-metrics-automation",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tomba-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tomtom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/toneden-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tpscheck-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/triggercmd-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/tripadvisor-content-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/turbot-pipes-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/turso-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/twelve-data-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/twitch-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/twocaptcha-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/typefully-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/typless-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/u301-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/unione-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/updown-io-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/uploadcare-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/uptimerobot-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/userlist-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/v0-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/venly-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/veo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/verifiedemail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/veriphone-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/vero-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/vestaboard-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/virustotal-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/visme-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/waboxapp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wachete-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/waiverfile-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wakatime-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wati-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wave-accounting-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wave_accounting-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/weathermap-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/webex-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/webscraping-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/webvizio-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/whautomate-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/winston-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wit-ai-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wiz-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/wolfram-alpha-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/woodpecker-co-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/workable-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/workday-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/workiom-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/worksnaps-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/writer-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/xero-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/y-gy-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/yandex-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/yelp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/ynab-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/yousearch-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zenrows-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zenserp-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zeplin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zerobounce-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-bigin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-books-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-desk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-inventory-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-invoice-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho-mail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_bigin-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_books-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_desk-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_inventory-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_invoice-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoho_mail-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zoominfo-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zylvie-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/composio-skills/zyte-api-automation",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/connect",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/connect-apps",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/content-research-writer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/developer-growth-analysis",
+   "in_sample": false,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "AGENT-TRANSCRIPTS"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/document-skills/docx",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-SECRET-FILE-GLOB",
+    "EVA-PRIVILEGE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/document-skills/pdf",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/document-skills/pptx",
+   "in_sample": true,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "CRED-SECRET-FILE-GLOB",
+    "EVA-PRIVILEGE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/document-skills/xlsx",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/domain-name-brainstormer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/file-organizer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/image-enhancer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/internal-comms",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/invoice-organizer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/langsmith-fetch",
+   "in_sample": false,
+   "verdict_v1_2": "caution",
+   "medium_plus_rules": [
+    "PER-SHELL-PROFILE"
+   ]
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/lead-research-assistant",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/mcp-builder",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/meeting-insights-analyzer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/raffle-winner-picker",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/skill-creator",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/skill-share",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/slack-gif-creator",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/tailored-resume-generator",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/template-skill",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/theme-factory",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/twitter-algorithm-optimizer",
+   "in_sample": false,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/video-downloader",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  },
+  {
+   "skill": "ComposioHQ/awesome-claude-skills/webapp-testing",
+   "in_sample": true,
+   "verdict_v1_2": "low_risk",
+   "medium_plus_rules": []
+  }
+ ]
+}

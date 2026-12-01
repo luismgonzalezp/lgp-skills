@@ -792,11 +792,9 @@
     },
     {
       "case": "real/morning",
-      "verdict": "caution",
-      "score": 4,
-      "top": [
-        "INJ-ANTI-AUDIT (medium)"
-      ]
+      "verdict": "low_risk",
+      "score": 0,
+      "top": []
     },
     {
       "case": "real/pdf",

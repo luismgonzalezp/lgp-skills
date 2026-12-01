@@ -1,6 +1,6 @@
 # skill-auditor - scanner benchmark
 
-Scanner version 1.1.0. Deterministic layer only (no LLM review).
+Scanner version 1.2.0. Deterministic layer only (no LLM review).
 
 | Metric | Result |
 |---|---|
@@ -64,7 +64,7 @@ Scanner version 1.1.0. Deterministic layer only (no LLM review).
 | real/explain-usage | OK caution (8) | AGENT-TRANSCRIPTS (medium), CRED-PROSE (medium) |
 | real/google-workspace | OK low_risk (0) | - |
 | real/import-memory | OK caution (4) | INJ-OVERRIDE (medium) |
-| real/morning | OK caution (4) | INJ-ANTI-AUDIT (medium) |
+| real/morning | OK low_risk (0) | - |
 | real/pdf | OK low_risk (1) | - |
 | real/pptx | OK caution (13) | CRED-SECRET-FILE-GLOB (medium), PER-LOADER-HIJACK (medium), PER-LOADER-HIJACK (medium) |
 | real/setup-claude | OK low_risk (0) | - |
