@@ -23,6 +23,15 @@ En Claude Code:
 Para recibir las versiones nuevas, ejecuta `/plugin marketplace update lgp-skills` o activa la
 actualización automática de este marketplace en `/plugin` → Marketplaces.
 
+Con el [CLI de skills](https://skills.sh) (Claude Code, Cursor, Codex y más de 35 agentes):
+
+```bash
+npx skills add luismgonzalezp/lgp-skills --list                    # ver las skills disponibles
+npx skills add luismgonzalezp/lgp-skills --skill skill-auditor     # instalar una (añade -g para todos los proyectos)
+```
+
+Para actualizar después: `npx skills update`.
+
 ## Skills
 
 | Skill | Qué hace | Pruebas |

@@ -42,8 +42,11 @@ Then just ask Claude:
 >
 > Revisa esta skill antes de que la instale: ./downloads/pdf-magic
 
-To install it without the marketplace instead, copy `skills/skill-auditor` into
-`~/.claude/skills/`.
+Other ways to install:
+
+- With the [skills CLI](https://skills.sh), which works with Claude Code, Cursor, Codex and more:
+  `npx skills add luismgonzalezp/lgp-skills --skill skill-auditor` (add `-g` for all projects).
+- By hand: copy `skills/skill-auditor` into `~/.claude/skills/`.
 
 ## Does it work?
 
