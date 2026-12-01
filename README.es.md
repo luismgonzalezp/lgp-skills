@@ -1,5 +1,7 @@
 # lgp-skills
 
+![lgp-skills: skills de Claude probadas y medidas](.github/social-preview.png)
+
 [![tests](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml)
 [![audited by skill-auditor](https://img.shields.io/badge/audited%20by-skill--auditor-2ea44f)](plugins/skill-auditor/README.md)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
