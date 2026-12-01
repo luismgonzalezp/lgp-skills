@@ -1,0 +1,22 @@
+name: Bug or idea
+description: Something does not work, or a suggestion for a skill in this collection.
+labels: ["triage"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options: ["skill-auditor", "right-model", "The collection / a new skill"]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what you propose
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Agent (Claude Code, Cursor...), version, OS, how you installed it.

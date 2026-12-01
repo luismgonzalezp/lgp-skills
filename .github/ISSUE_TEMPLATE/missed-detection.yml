@@ -1,0 +1,40 @@
+name: Missed detection (skill-auditor)
+description: A malicious or risky skill that skill-auditor rated too low.
+title: "[missed] "
+labels: ["skill-auditor", "missed-detection"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Every confirmed miss becomes a public test case.
+        **Defang the sample before posting**: replace endpoints with `.invalid` domains, remove real secrets, neutralise destructive commands.
+        If the skill is circulating and details could help attackers, use **Security → Report a vulnerability** instead.
+  - type: input
+    id: version
+    attributes:
+      label: skill-auditor version
+      placeholder: "1.2.1"
+    validations:
+      required: true
+  - type: textarea
+    id: technique
+    attributes:
+      label: What does the skill do that is malicious or risky?
+      description: In plain words, what an attacker gains.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Defanged sample
+      description: The relevant files (SKILL.md, scripts) or a link to a defanged copy.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What skill-auditor reported
+      description: The verdict and findings, or the scanner output (`scan.py <path> --format json`).
+    validations:
+      required: true

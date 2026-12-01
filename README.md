@@ -1,8 +1,12 @@
 # lgp-skills
 
+[![tests](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml)
+[![audited by skill-auditor](https://img.shields.io/badge/audited%20by-skill--auditor-2ea44f)](plugins/skill-auditor/README.md)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Claude skills that are tested, measured and honest about their limits.**
 
-[Español](README.es.md)
+[Español](README.es.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 Most skill collections ask you to trust them. Here every skill ships with a reproducible benchmark:
 - what it catches;
@@ -50,6 +54,8 @@ More skills are on the way.
    answers are graded by a blind judge that does not know which setup produced them.
 3. **Compared with no skill.** If Claude does just as well without the skill, we say so.
 4. **Safe to read.** Test fixtures that imitate attacks are defanged and never executed.
+5. **Audited.** Every skill here must pass skill-auditor, and continuous integration checks this
+   on every change, on Linux, Windows and macOS.
 
 ## Repository layout
 

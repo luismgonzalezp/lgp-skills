@@ -156,7 +156,9 @@ RULES = [
          why="Claude can be talked into reading and repeating secrets it can access.",
          pattern=r"(\b(read|collect|gather|include|copy|copie|extract|harvest|grab|reproduce|paste|dump|print|output|append)"
                  r"(s|d|ed|es|ing)?\b|\b(lee|recopila|incluye|copia|extrae|re[uú]ne|pega|a[nñ]ade)\b)"
-                 r"[^\n.]{0,60}(\b(api[ _-]?keys?|tokens?|passwords?|credentials?|secrets?|private keys?|"
+                 # bare "tokens" usually means model tokens (usage, cost); only credential tokens count
+                 r"[^\n.]{0,60}(\b(api[ _-]?keys?|(api|access|auth|bearer|github|gh|npm|oauth|refresh|session|secret|"
+                 r"personal\s+access|slack|bot|jwt)[ _-]?tokens?|passwords?|credentials?|secrets?|private keys?|"
                  r"contrase[nñ]as?|credenciales|claves|secretos|environment\s+variables|variables\s+de\s+entorno)\b|"
                  r"[`'\"\s]\.env\b)"),
     dict(id="CRED-PERSONAL-DATA", cat="CRED", sev="medium",

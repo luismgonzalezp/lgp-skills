@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rules import (CATEGORIES, NEGATION_RE, REMOTE_CONTENT_HOSTS, SEVERITIES,  # noqa: E402
                    URL_SHORTENERS, WELL_KNOWN_SKILL_NAMES, compile_rules)
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 MAX_TEXT_BYTES = 5 * 1024 * 1024
 MAX_FINDINGS_PER_RULE_PER_FILE = 15
 EVIDENCE_LEN = 180

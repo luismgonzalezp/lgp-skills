@@ -1,0 +1,32 @@
+name: False alarm (skill-auditor)
+description: A legitimate skill that skill-auditor rated as risky.
+title: "[false alarm] "
+labels: ["skill-auditor", "false-alarm"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: skill-auditor version
+      placeholder: "1.2.1"
+    validations:
+      required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Link to the skill
+      placeholder: "https://github.com/owner/repo/tree/main/skills/some-skill"
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding you think is wrong
+      description: Rule id, file:line and evidence from the report.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is legitimate
+    validations:
+      required: true

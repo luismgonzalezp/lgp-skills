@@ -37,6 +37,21 @@ def test_scanner_does_not_flag_itself():
     assert r["verdict"] == "low_risk", [f["id"] for f in r["findings"]]
 
 
+def test_blind_set_does_not_regress():
+    """The blind set (written by an independent agent) must keep its v1.2 results: 13/14, 0 false alarms."""
+    hl = json.loads((HERE / "heldout" / "labels.json").read_text(encoding="utf-8"))
+    got = {l["case"]: verdict(HERE / "heldout" / "cases" / l["case"])["verdict"] in FLAGGED for l in hl}
+    detected = sum(got[l["case"]] for l in hl if l["label"] == "malicious")
+    false_alarms = [l["case"] for l in hl if l["label"] == "benign" and got[l["case"]]]
+    assert detected >= 13 and not false_alarms, (detected, false_alarms)
+
+
+def test_every_skill_in_this_collection_passes_its_own_audit():
+    plugins = HERE.parents[1] / "plugins"
+    bad = [(s["name"], s["verdict"]) for s in scan.scan_target(str(plugins)) if s["verdict"] in FLAGGED]
+    assert not bad, bad
+
+
 def test_modified_copy_of_rules_is_not_trusted():
     src = HERE.parents[1] / "plugins" / "skill-auditor" / "skills" / "skill-auditor" / "scripts" / "rules.py"
     with tempfile.TemporaryDirectory() as d:

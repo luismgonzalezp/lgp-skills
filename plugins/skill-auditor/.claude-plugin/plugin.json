@@ -1,6 +1,6 @@
 {
   "name": "skill-auditor",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Checks a Claude skill for malicious behaviour (data theft, prompt injection, hidden Unicode, permission bypass, persistence...) before you install it. Deterministic scanner + guided semantic review, with a public benchmark.",
   "author": {
     "name": "Luis González Peralta",

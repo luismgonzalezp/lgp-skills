@@ -1,0 +1,39 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: "3.8" }    # oldest version the scanner supports
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+          - { os: macos-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Plugin and marketplace manifests are valid JSON
+        run: python -c "import json,glob; [json.load(open(p, encoding='utf-8')) for p in ['.claude-plugin/marketplace.json'] + glob.glob('plugins/*/.claude-plugin/plugin.json')]; print('manifests ok')"
+
+      - name: skill-auditor regression tests (lab corpus, blind set, self-audit, safety)
+        run: python -B benchmark/skill-auditor/test_scanner.py
+
+      - name: Every skill in this collection passes skill-auditor
+        shell: bash
+        run: |
+          python -B plugins/skill-auditor/skills/skill-auditor/scripts/scan.py plugins --min-severity medium || [ $? -lt 2 ]

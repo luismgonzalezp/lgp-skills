@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/luismgonzalezp/lgp-skills/security/advisories/new
+    about: For ways to make skill-auditor execute code or miss attacks that are already circulating.

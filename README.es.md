@@ -1,8 +1,12 @@
 # lgp-skills
 
+[![tests](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml/badge.svg)](https://github.com/luismgonzalezp/lgp-skills/actions/workflows/tests.yml)
+[![audited by skill-auditor](https://img.shields.io/badge/audited%20by-skill--auditor-2ea44f)](plugins/skill-auditor/README.md)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Skills de Claude probadas, medidas y honestas sobre sus límites.**
 
-[English](README.md)
+[English](README.md) · [Cambios](CHANGELOG.md) · [Cómo contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md)
 
 La mayoría de colecciones de skills te piden que confíes en ellas. Aquí cada skill viene con una
 prueba reproducible:
@@ -51,6 +55,8 @@ Habrá más skills.
    las respuestas las puntúa un evaluador a ciegas que no sabe qué configuración las produjo.
 3. **Comparada con no usarla.** Si Claude lo hace igual de bien sin la skill, lo decimos.
 4. **Segura de leer.** Los ejemplos que imitan ataques están desactivados y nunca se ejecutan.
+5. **Auditada.** Cada skill de la colección tiene que pasar skill-auditor, y las pruebas automáticas
+   lo comprueban en cada cambio, en Linux, Windows y macOS.
 
 ## Autor
 
